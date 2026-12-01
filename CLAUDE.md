@@ -1,0 +1,50 @@
+# CNG website (cngpowers.com) — project brief
+
+**Read also:** `docs/company-profile.md` (what the business does, heritage, positioning, voice; use it for all site copy) and `PRIVATE-CONTEXT.md` if present (confidential background; git-ignored; never commit it or put any of it on the site).
+
+## The company
+- **CNG** is a new power and water infrastructure company. Its operating base is in **Mali (Bamako)**, and it plans to grow across West Africa and beyond.
+- Services: **conventional power** (containerized diesel gensets, rental fleets, independent power plants), **hybrid / solar + battery storage**, **water technology** (reverse osmosis, wastewater, water-from-air), and **operations & maintenance**.
+- Audiences: utilities and governments, mining and industrial sites, investors and development partners (DFIs, financiers), plus partners and future hires.
+- Operating model: **hub-and-spoke**, with a regional hub keeping equipment, spares and crews close to remote sites.
+
+## Brand decisions (settled)
+- Name on the site: **CNG** (wordmark). Not "CNG Energies" or "CNG Energy".
+- Tagline: **"CNG powers progress."** The "CNG powers …" device repeats through the page ("CNG powers cities / mines / growth").
+- Domain: **cngpowers.com** (purchased). Contact address on the site: info@cngpowers.com. Email on the domain may not be set up yet.
+- Look: clean, light, corporate. Navy `#0A2540`, blue accent `#0B63CE`, green for status `#0E7A4D`, light grey sections `#F5F8FB`. Type: Space Grotesk (headings) + Inter (body), self-hosted via @fontsource.
+- Visuals: custom SVG illustrations of on-site power (gensets, fuel tank, transformer, power line, mine, solar), animated subtly. No stock photos yet.
+
+## Content rules (owner's instructions; follow them)
+- **Mention Africa sparingly.** It currently appears once, in the Footprint section. Don't add it to headlines or every section.
+- **Never show generation figures** (MW installed, MW online, m³/day, etc.). The owner considers them private. Stats are projects delivered, countries served, years of experience and team size.
+- **No invented facts.** Every unknown number, name, project or contact is a [bracketed placeholder] until the owner supplies the real one.
+- **Don't mention any predecessor company (SES), acquisition or transaction history** on the site until the owner confirms what is public. The heritage facts in docs/company-profile.md are ready for when that happens.
+- **Never commit PRIVATE-CONTEXT.md.** Check `git status` before the first commit and confirm it's ignored.
+
+## Tech
+- React 19 + Vite + TypeScript. Static site, `base: './'`.
+- **GSAP** (ScrollTrigger, SplitText, DrawSVG; free under the GSAP Standard "No Charge" license), **Lenis** smooth scroll (synced to GSAP's ticker), **React Bits** components (SplitText, SpotlightCard; MIT + Commons Clause).
+- All motion turns off under `prefers-reduced-motion`.
+- `npm run dev` · `npm run build` → `dist/`. `PREVIEW=1 npx vite build` → `dist-preview/` with fonts inlined (for single-document hosts).
+
+## File map
+- `src/App.tsx`: every section and all copy (header, hero, stats, solutions, on-site power, who we serve, how we work, footprint, projects, CTA, footer).
+- `src/useMotion.ts`: Lenis setup and every GSAP animation, one block per section.
+- `src/art/hero.ts`, `hub.ts`, `projects.ts`: SVG illustrations as strings. `g-*` / `hub-*` classes are GSAP hooks; SMIL handles ambient loops.
+- `src/components/Icons.tsx`: stroke icons. `src/components/reactbits/`: vendored React Bits.
+- `src/index.css`: design tokens, layout and responsive rules.
+
+## Key animations (keep them working)
+- Hero: headline words rise (GSAP SplitText), then the plant assembles (sun, solar, tank, gensets bounce in, transformer, mine, power line draws, flow starts).
+- On-site power: section pins on ≥960px, the progress bar fills and the 5 steps light up in order. Plain fade-ins on mobile.
+- Footprint: hub scales in, spokes draw (DrawSVG), nodes pop.
+- Projects: clip-path wipe in, slight parallax on the art.
+- Header hides on scroll down and shows on scroll up.
+
+## Status (Dec 2026)
+- Homepage copy was written before the full business context was available. Revisit it against docs/company-profile.md: lead with power rental and O&M as the core, mining/industrial as the growth focus, and hybrid as the evolution.
+- Homepage built and working on desktop and mobile. No console errors.
+- **Open decisions:** logo direction (A "Stacks" bars mark, B "Current" wordmark with power-line underline, C "Horizon" sun + bolt); whether to add a **French version** (recommended, since francophone West African clients and governments expect it).
+- **Waiting on the owner for:** real stats, 2–3 showable projects, office address / phone, photos.
+- **Next:** private GitHub repo → deploy on Cloudflare Pages (build `npm run build`, output `dist`) → connect cngpowers.com. Then the Solutions, About/Leadership and Contact (working form) pages, a French toggle, and later possibly a CMS (e.g. Sanity) for projects and news.
