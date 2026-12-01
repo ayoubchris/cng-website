@@ -1,8 +1,12 @@
 import { useRef, type ReactNode } from 'react';
 import SplitText from './components/reactbits/SplitText';
 import SpotlightCard from './components/reactbits/SpotlightCard';
-import { Bolt, Check, Drop, Factory, Genset, Pylon, Sliders, Sun, Wrench } from './components/Icons';
-import { heroSvg } from './art/hero';
+import DotGrid from './components/reactbits/DotGrid';
+import ScrollReveal from './components/reactbits/ScrollReveal';
+import Magnet from './components/reactbits/Magnet';
+import { Bolt, Check, Drop, Sun, Wrench } from './components/Icons';
+import { diagramSvg } from './art/diagram';
+import { storySvg } from './art/story';
 import { hubSvg } from './art/hub';
 import { conventionalSvg, hybridSvg, waterSvg } from './art/projects';
 import { usePageMotion, useSmoothScroll } from './useMotion';
@@ -10,10 +14,10 @@ import { usePageMotion, useSmoothScroll } from './useMotion';
 const ACCENT = '#0B63CE';
 
 /** Section heading with the React Bits SplitText reveal. */
-const Heading = ({ text, light = false, as = 'h2' }: { text: string; light?: boolean; as?: 'h2' | 'h3' }) => (
+const Heading = ({ text, light = false }: { text: string; light?: boolean }) => (
   <SplitText
     text={text}
-    tag={as}
+    tag="h2"
     className={`h2${light ? ' on-dark' : ''}`}
     splitType="words"
     effect="rise"
@@ -25,57 +29,94 @@ const Heading = ({ text, light = false, as = 'h2' }: { text: string; light?: boo
   />
 );
 
-const Eyebrow = ({ children, light = false }: { children: ReactNode; light?: boolean }) => (
+const Eyebrow = ({ children, light = false, index }: { children: ReactNode; light?: boolean; index?: string }) => (
   <div className={`eyebrow${light ? ' on-dark' : ''}`} data-reveal>
+    {index && <span className="eyebrow-index">{index}</span>}
     {children}
   </div>
 );
 
-const solutions = [
-  { icon: Bolt, title: 'Conventional power', body: 'Rapidly deployed thermal generation, from temporary rental fleets to long-term independent power plants.' },
-  { icon: Sun, title: 'Hybrid, solar & storage', body: 'Solar, batteries and smart controls integrated with generators to cut fuel costs and emissions without sacrificing reliability.' },
-  { icon: Drop, title: 'Water technology', body: 'Reverse osmosis, wastewater treatment and water-from-air systems for communities and sites with limited infrastructure.' },
-  { icon: Wrench, title: 'Operations & maintenance', body: 'Full lifecycle service — design, installation, operation and maintenance — delivered by local field teams.' }
+const services = [
+  {
+    icon: Bolt,
+    title: 'Power rental',
+    body: 'Containerized generator sets, synchronized into complete plants with transformers, switchgear and fuel storage. Delivered, installed and commissioned by CNG.',
+    points: ['Prime and standby power', 'Utility and grid support', 'Fast mobilization from our hub'],
+    wide: true
+  },
+  {
+    icon: Wrench,
+    title: 'Operations & maintenance',
+    body: 'Our own crews run the plant and keep it available, with preventive maintenance and spares held close to your site.',
+    points: ['Day-and-night operation', 'Spares and crews in-country', 'One point of accountability'],
+    wide: true
+  },
+  {
+    icon: Sun,
+    title: 'Hybrid solar + storage',
+    body: 'Solar and batteries alongside the gensets to cut fuel use and fuel-truck dependence, without giving up reliability.'
+  },
+  {
+    icon: Drop,
+    title: 'Water technology',
+    body: 'Reverse osmosis, wastewater treatment and water-from-air systems for sites and critical public services.'
+  }
 ];
 
-const onsite = [
-  { icon: Drop, title: 'Fuel & sun', body: 'Diesel and solar feed the plant, backed by on-site fuel storage.' },
-  { icon: Genset, title: 'Generation', body: 'Containerized gensets and hybrid systems produce power right where it’s needed.' },
-  { icon: Sliders, title: 'Control', body: 'Synchronized switchgear and smart controls balance load and keep every unit efficient.' },
-  { icon: Pylon, title: 'Distribution', body: 'Transformers and lines deliver power across your site or into the grid.' },
-  { icon: Factory, title: 'Your operation', body: 'Mines, cities and industry run on reliable power, day and night.' }
+const chapters = [
+  { title: 'Arrive', body: 'Generators, spares and crews move from our Bamako hub to your site.' },
+  { title: 'Connect', body: 'Units are synchronized, then tied in through transformers, switchgear and lines.' },
+  { title: 'Operate', body: 'Our own crews run and maintain the plant, day and night.' },
+  { title: 'Go hybrid', body: 'Solar and storage join the gensets to cut fuel use as the site grows.' },
+  { title: 'Lights on', body: 'Your mine, plant or city keeps running, whatever the grid is doing.' }
 ];
 
 const sectors = [
   {
-    kicker: 'CNG powers cities.',
-    title: 'Utilities & governments',
-    body: 'Emergency and long-term capacity, independent power projects and water infrastructure for national utilities and public agencies.',
-    points: ['Fast-track capacity', 'Independent power projects', 'Municipal water systems']
-  },
-  {
-    kicker: 'CNG powers mines.',
+    word: 'mines',
     title: 'Mining & industrial',
-    body: 'Reliable off-grid and hybrid power for mines, plants and construction sites in the most demanding environments.',
+    body: 'Prime and backup power for remote mines and plants, with a clear path to hybrid as operations grow.',
     points: ['Off-grid prime power', 'Hybrid fuel savings', 'Site water & wastewater']
   },
   {
-    kicker: 'CNG powers growth.',
-    title: 'Investors & development partners',
-    body: 'A growing portfolio of energy and water assets, with a clear pipeline for expansion.',
-    points: ['Infrastructure-grade assets', 'Multi-country pipeline', 'Hybrid & renewable transition']
+    word: 'cities',
+    title: 'Utilities & governments',
+    body: 'Emergency and medium-term capacity when demand outruns the grid, plus water systems for public services.',
+    points: ['Fast-track capacity', 'Grid support', 'Municipal water systems']
+  },
+  {
+    word: 'business',
+    title: 'Businesses & critical services',
+    body: 'Dependable power for banks, hotels, telecoms, factories and critical public services that cannot afford to go dark.',
+    points: ['Dedicated plants', 'Backup and peak support', 'Full O&M included']
+  },
+  {
+    word: 'growth',
+    title: 'Investors & partners',
+    body: 'An operating platform, already on the ground, built to grow into long-term hybrid assets.',
+    points: ['Operating fleet and team', 'Hybrid transition', 'Room to expand']
   }
 ];
 
-const work = [
-  { title: 'Assess & design', body: 'Load studies, site surveys and the right technology mix for each project.' },
-  { title: 'Deploy', body: 'Mobilize equipment and crews quickly through our regional hub network.' },
-  { title: 'Operate & maintain', body: 'Keep plants available with local field teams and preventive maintenance.' },
-  { title: 'Evolve', body: 'Add solar, storage and efficiency upgrades as sites grow and fuel costs change.' }
+const reasons = [
+  { title: 'Already there', body: 'Our fleet, spares and people are in-country. No waiting on imports, ports or convoys.' },
+  { title: 'Proven under pressure', body: 'Our team has kept plants running through fuel shortages and grid crises.' },
+  { title: 'Our own crews', body: 'We operate and maintain what we install. One team, one point of accountability.' },
+  { title: 'Built to evolve', body: 'Start with gensets, add solar and storage when it makes sense. The plant grows with you.' }
+];
+
+const marquee = [
+  'Power rental',
+  'Operations & maintenance',
+  'Hybrid solar + storage',
+  'Water technology',
+  'Mining & industrial',
+  'Utility support',
+  'Bamako hub'
 ];
 
 const projects = [
-  { art: conventionalSvg, tag: 'Conventional power · [Country]', bg: '#12355A' },
+  { art: conventionalSvg, tag: 'Power rental · [Country]', bg: '#12355A' },
   { art: hybridSvg, tag: 'Hybrid power · [Country]', bg: '#EAF1F9' },
   { art: waterSvg, tag: 'Water technology · [Country]', bg: '#E4F1F7' }
 ];
@@ -96,42 +137,100 @@ export default function App() {
             <span className="brand-word">CNG</span>
           </a>
           <nav aria-label="Main" className="main-nav">
-            <a href="#solutions">Solutions</a>
-            <a href="#onsite">On-site power</a>
+            <a href="#services">Services</a>
+            <a href="#story">How it works</a>
             <a href="#sectors">Who we serve</a>
-            <a href="#projects">Projects</a>
             <a href="#footprint">Footprint</a>
+            <a href="#projects">Projects</a>
           </nav>
           <a href="#contact" className="btn btn-primary btn-sm">Contact us</a>
         </div>
       </header>
 
       <main id="main">
-        {/* Hero */}
+        {/* Hero: navy, interactive dot field, live plant schematic */}
         <section id="top" className="hero">
+          <DotGrid
+            className="hero-dots"
+            dotSize={3}
+            gap={22}
+            baseColor="#1B4169"
+            activeColor="#7FB2F0"
+            proximity={150}
+            strength={0.7}
+            glow={0.6}
+            fade={0.9}
+            clickShock={false}
+          />
           <div className="container hero-row">
             <div className="hero-copy">
-              <div className="pill hero-eyebrow">Power &amp; water infrastructure</div>
+              <div className="status hero-status">
+                <span className="dot" /><span className="status-text">Bamako hub · operating</span>
+              </div>
               <h1 className="hero-title">
-                CNG <span className="accent">powers</span> progress.
+                <span className="hero-line">CNG powers</span>
+                <span className="hero-line rotator" aria-hidden="true">
+                  <span className="rotator-word">progress.</span>
+                  <span className="rotator-word">mines.</span>
+                  <span className="rotator-word">cities.</span>
+                  <span className="rotator-word">industry.</span>
+                </span>
+                <span className="sr-only">progress.</span>
               </h1>
-              <p className="lead hero-sub">
-                Reliable power and clean water for national grids, industry and the most remote sites. We develop, build
-                and operate conventional, hybrid and renewable plants and water systems.
+              <p className="lead on-dark hero-sub">
+                Containerized power plants, delivered, run and maintained by our own crews. Ready when the grid isn't.
               </p>
               <div className="actions hero-actions">
-                <a href="#solutions" className="btn btn-primary">Explore our solutions</a>
-                <a href="#contact" className="btn btn-ghost">Partner with us</a>
+                <Magnet padding={60} magnetStrength={3}>
+                  <a href="#contact" className="btn btn-primary">Request power</a>
+                </Magnet>
+                <a href="#story" className="btn btn-outline-light">See how it works</a>
               </div>
             </div>
             <div className="hero-visual">
-              <div className="hero-art" dangerouslySetInnerHTML={{ __html: heroSvg }} />
-              <div className="hero-chip"><span className="dot" />On-site power, ready to run</div>
+              <div className="panel">
+                <div className="panel-head">
+                  <span>Plant schematic</span>
+                  <span className="panel-live"><span className="dot" />live</span>
+                </div>
+                <div className="diagram" dangerouslySetInnerHTML={{ __html: diagramSvg }} />
+                <span className="corner tl" /><span className="corner tr" /><span className="corner bl" /><span className="corner br" />
+              </div>
             </div>
+          </div>
+          <div className="scroll-cue" aria-hidden="true"><span /></div>
+        </section>
+
+        {/* Capability ticker, speed follows scroll velocity */}
+        <div className="ticker" aria-label="What we do">
+          <div className="ticker-track">
+            {[0, 1].map(copy => (
+              <div className="ticker-set" key={copy} aria-hidden={copy === 1}>
+                {marquee.map(m => (
+                  <span key={m} className="ticker-item">{m}<span className="ticker-sep">/</span></span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Statement: words light up as you scroll (React Bits ScrollReveal) */}
+        <section className="statement">
+          <div className="container">
+            <ScrollReveal
+              baseOpacity={0.12}
+              enableBlur
+              blurStrength={6}
+              baseRotation={0}
+              containerClassName="statement-text"
+              wordAnimationEnd="bottom 55%"
+            >
+              We don't just rent generators. We run the plant: deliver it, connect it, operate it and keep it running, until your site is ready for what comes next.
+            </ScrollReveal>
           </div>
         </section>
 
-        {/* Stats */}
+        {/* Stats (placeholders until real figures are supplied) */}
         <section className="stats" aria-label="At a glance">
           <div className="container stats-grid">
             {[
@@ -149,62 +248,84 @@ export default function App() {
           </div>
         </section>
 
-        {/* Solutions */}
-        <section id="solutions" className="section">
+        {/* Services bento */}
+        <section id="services" className="section">
           <div className="container">
-            <Eyebrow>Solutions</Eyebrow>
-            <Heading text="One partner from the first megawatt to full operation" />
-            <p className="lead narrow" data-reveal>Integrated power and water solutions, engineered for on-grid and off-grid operations.</p>
-            <div className="grid-4">
-              {solutions.map(({ icon: Icon, title, body }) => (
+            <Eyebrow index="01">Services</Eyebrow>
+            <Heading text="Power that arrives ready to run, and stays that way" />
+            <p className="lead narrow" data-reveal>Rental and operations are our core. Hybrid and water extend what a site can do.</p>
+            <div className="bento">
+              {services.map(({ icon: Icon, title, body, points, wide }, i) => (
                 <SpotlightCard
                   key={title}
                   theme="light"
                   spotlightColor={ACCENT}
                   intensity={0.5}
-                  spotlightSize={260}
-                  className="solution-card"
+                  spotlightSize={320}
+                  className={`service-card${wide ? ' wide' : ''}`}
                   data-reveal
                 >
-                  <span className="icon-box"><Icon /></span>
+                  <div className="service-top">
+                    <span className="icon-box"><Icon /></span>
+                    <span className="service-index">{String(i + 1).padStart(2, '0')}</span>
+                  </div>
                   <h3 className="h3">{title}</h3>
                   <p className="body">{body}</p>
-                  <a href="#contact" className="text-link">Learn more →</a>
+                  {points && (
+                    <ul className="checks">
+                      {points.map(p => (
+                        <li key={p}><Check width={18} height={18} />{p}</li>
+                      ))}
+                    </ul>
+                  )}
                 </SpotlightCard>
               ))}
             </div>
           </div>
         </section>
 
-        {/* On-site power (pinned on desktop) */}
-        <section id="onsite" className="onsite">
-          <div className="container onsite-inner">
-            <Eyebrow light>On-site power</Eyebrow>
-            <Heading text="From fuel to finished power, right on your site" light />
-            <p className="lead on-dark narrow" data-reveal>We engineer every link in the chain, so your operation runs without waiting on the grid.</p>
-            <div className="onsite-track" aria-hidden="true"><span className="onsite-fill" /></div>
-            <ol className="onsite-steps">
-              {onsite.map(({ icon: Icon, title, body }, i) => (
-                <li key={title} className="onsite-step">
-                  <span className="onsite-icon"><Icon /></span>
-                  <span className="onsite-num">{String(i + 1).padStart(2, '0')}</span>
-                  <h3 className="h3 on-dark">{title}</h3>
-                  <p className="body on-dark-muted">{body}</p>
-                </li>
-              ))}
-            </ol>
+        {/* Site story: pinned, scroll-scrubbed build of a site (stacked on mobile) */}
+        <section id="story" className="story">
+          <div className="story-pin">
+            <div className="story-art" dangerouslySetInnerHTML={{ __html: storySvg }} />
+            <div className="story-ui">
+              <div className="story-head">
+                <Eyebrow light index="02">How it works</Eyebrow>
+                <h2 className="h2 on-dark story-title">From empty site to lights on</h2>
+              </div>
+              <ol className="story-chapters">
+                {chapters.map((c, i) => (
+                  <li key={c.title} className="chapter">
+                    <span className="chapter-num">{String(i + 1).padStart(2, '0')}</span>
+                    <div>
+                      <h3 className="h3">{c.title}</h3>
+                      <p className="body">{c.body}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              <div className="story-rail" aria-hidden="true">
+                <span className="story-fill" />
+                {chapters.map(c => <span key={c.title} className="story-tick">{c.title}</span>)}
+              </div>
+            </div>
           </div>
         </section>
 
-        {/* Who we serve */}
+        {/* Who we serve: sticky "CNG powers ___" with the word swapping per card */}
         <section id="sectors" className="section alt">
-          <div className="container">
-            <Eyebrow>Who we serve</Eyebrow>
-            <Heading text="Partners across the energy value chain" />
-            <div className="grid-3">
+          <div className="container sectors">
+            <div className="sectors-sticky">
+              <Eyebrow index="03">Who we serve</Eyebrow>
+              <p className="powers" aria-hidden="true">
+                CNG powers <span className="powers-word">{sectors[0].word}</span><span className="powers-dot">.</span>
+              </p>
+              <p className="lead" data-reveal>One operator for the sites that can't afford to stop.</p>
+            </div>
+            <div className="sector-list">
               {sectors.map(s => (
-                <article key={s.title} className="card" data-reveal>
-                  <div className="kicker">{s.kicker}</div>
+                <article key={s.title} className="card sector" data-word={s.word}>
+                  <div className="kicker">CNG powers {s.word}.</div>
                   <h3 className="h3">{s.title}</h3>
                   <p className="body">{s.body}</p>
                   <ul className="checks">
@@ -218,24 +339,18 @@ export default function App() {
           </div>
         </section>
 
-        {/* How we work */}
+        {/* Why CNG */}
         <section id="company" className="section">
-          <div className="container split">
-            <div className="split-left">
-              <Eyebrow>How we work</Eyebrow>
-              <Heading text="Engineered for the hardest sites" />
-              <p className="lead" data-reveal>
-                Our hub-and-spoke model keeps equipment, spares and expert teams close to where they’re needed — so we
-                deploy fast in remote locations, complex terrain and high-demand environments.
-              </p>
-            </div>
-            <div className="work-steps">
-              {work.map((w, i) => (
-                <div key={w.title} className="work-step" data-reveal>
-                  <span className="work-rule" />
-                  <div className="work-num">{String(i + 1).padStart(2, '0')}</div>
-                  <h3 className="h3">{w.title}</h3>
-                  <p className="body">{w.body}</p>
+          <div className="container">
+            <Eyebrow index="04">Why CNG</Eyebrow>
+            <Heading text="Built for the hardest sites" />
+            <div className="reasons">
+              {reasons.map((r, i) => (
+                <div key={r.title} className="reason" data-reveal>
+                  <span className="reason-rule" />
+                  <div className="reason-num">{String(i + 1).padStart(2, '0')}</div>
+                  <h3 className="h3">{r.title}</h3>
+                  <p className="body">{r.body}</p>
                 </div>
               ))}
             </div>
@@ -246,9 +361,12 @@ export default function App() {
         <section id="footprint" className="section alt">
           <div className="container split center">
             <div className="split-left">
-              <Eyebrow>Our footprint</Eyebrow>
-              <Heading text="Rooted in Mali. Built for a continent." />
-              <p className="lead" data-reveal>We operate from an established base in Mali and are expanding across West Africa and beyond.</p>
+              <Eyebrow index="05">Our footprint</Eyebrow>
+              <Heading text="Rooted in Mali. Ready to travel." />
+              <p className="lead" data-reveal>
+                Our hub-and-spoke model keeps equipment, spares and crews close to every site. We operate from an
+                established base in Mali and are expanding across West Africa and beyond.
+              </p>
               <div className="markets">
                 {[
                   ['Mali', 'Power & water operations', 'Operating', 'chip-green'],
@@ -274,7 +392,7 @@ export default function App() {
           <div className="container">
             <div className="projects-head">
               <div>
-                <Eyebrow>Projects</Eyebrow>
+                <Eyebrow index="06">Projects</Eyebrow>
                 <Heading text="Proof in the field" />
               </div>
               <a href="#projects" className="text-link big" data-reveal>View all projects →</a>
@@ -296,13 +414,16 @@ export default function App() {
 
         {/* CTA */}
         <section id="contact" className="cta">
+          <DotGrid className="cta-dots" dotSize={3} gap={24} baseColor="#173A60" activeColor="#7FB2F0" proximity={140} strength={0.6} fade={0.8} clickShock={false} intro={false} />
           <div className="container cta-row">
             <div className="cta-copy">
               <Heading text="What will CNG power next?" light />
               <p className="lead on-dark" data-reveal>Talk to our team about your site, tender or partnership.</p>
             </div>
             <div className="actions" data-reveal>
-              <a href="mailto:info@cngpowers.com" className="btn btn-light">Contact our team</a>
+              <Magnet padding={60} magnetStrength={3}>
+                <a href="mailto:info@cngpowers.com" className="btn btn-light">Contact our team</a>
+              </Magnet>
               <a href="mailto:info@cngpowers.com?subject=Investor%20relations" className="btn btn-outline-light">Investor relations</a>
             </div>
           </div>
@@ -315,18 +436,18 @@ export default function App() {
             <div className="footer-brand">
               <div className="brand-word">CNG</div>
               <p>CNG powers progress.</p>
-              <a href="#top" className="text-link">LinkedIn</a>
+              <a href="#top" className="text-link">[LinkedIn]</a>
             </div>
-            <nav aria-label="Solutions" className="footer-col">
-              <div className="footer-title">Solutions</div>
-              {solutions.map(s => (
-                <a key={s.title} href="#solutions">{s.title}</a>
+            <nav aria-label="Services" className="footer-col">
+              <div className="footer-title">Services</div>
+              {services.map(s => (
+                <a key={s.title} href="#services">{s.title}</a>
               ))}
             </nav>
             <nav aria-label="Company" className="footer-col">
               <div className="footer-title">Company</div>
-              <a href="#company">About us</a>
-              <a href="#company">Leadership</a>
+              <a href="#company">Why CNG</a>
+              <a href="#footprint">Footprint</a>
               <a href="#projects">Projects</a>
               <a href="#contact">Careers</a>
             </nav>
