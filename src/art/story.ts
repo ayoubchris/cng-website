@@ -1,106 +1,102 @@
-// "Site story" landscape: an empty site that fills in over five scroll chapters
-// (arrive → connect → operate → go hybrid → lights on). s-* classes are GSAP hooks in useMotion.ts.
+// "How it works" figure: a side elevation of a containerized plant, drawn as a technical sheet.
+// It builds in five stages as you scroll (survey → deploy → connect → operate → evolve).
+// st-* classes are GSAP hooks in useMotion.ts. Pure line work: no fills beyond white, no loops.
 
-const DISPLAY = 'Space Grotesk Variable, sans-serif';
-const GROUND = 430;
+const MONO = "ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace";
+const INK = '#0A2540';
+const SOFT = '#8A9AAD';
+const BLUE = '#0B63CE';
+const G = 440; // ground line
 
-const unit = (x: number, i: number) => `
-<g class="s-unit">
-  <rect x="${x}" y="${GROUND - 72}" width="108" height="72" fill="#FFFFFF" stroke="#0A2540" stroke-width="1.8"/>
-  <path d="${[12, 22, 32, 42, 52, 62, 72].map(o => `M${x + o} ${GROUND - 68} V${GROUND - 4}`).join(' ')}" stroke="#DDE5EE" stroke-width="1.4"/>
-  <rect x="${x + 86}" y="${GROUND - 64}" width="16" height="56" fill="#E6EDF5" stroke="#0A2540"/>
-  <rect x="${x + 10}" y="${GROUND - 62}" width="36" height="13" fill="#0B63CE"/>
-  <text x="${x + 28}" y="${GROUND - 52}" text-anchor="middle" font-family="${DISPLAY}" font-size="9.5" font-weight="700" fill="#FFFFFF">CNG</text>
-  <circle class="s-led" cx="${x + 72}" cy="${GROUND - 56}" r="3.4" fill="#9FB2C6"/>
-  <rect x="${x + 26}" y="${GROUND - 104}" width="8" height="32" fill="#0A2540"/>
-  <g class="s-smoke" opacity="0">
-    ${[0, 1.4]
-      .map(
-        d => `<circle cx="${x + 30}" cy="${GROUND - 108}" r="5" fill="#AFC0D3" opacity="0">
-      <animate attributeName="cy" values="${GROUND - 108};${GROUND - 180}" dur="3.2s" begin="${i * 0.4 + d}s" repeatCount="indefinite"/>
-      <animate attributeName="r" values="5;16" dur="3.2s" begin="${i * 0.4 + d}s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0.7;0" dur="3.2s" begin="${i * 0.4 + d}s" repeatCount="indefinite"/>
-    </circle>`
-      )
-      .join('')}
-  </g>
+const units = [230, 370, 510];
+const UNIT_W = 120;
+const UNIT_H = 78;
+
+const unit = (x: number) => `
+<g class="st-unit">
+  <rect x="${x}" y="${G - UNIT_H}" width="${UNIT_W}" height="${UNIT_H}" fill="none" stroke="${INK}" stroke-width="1.5"/>
+  <path d="${[14, 24, 34, 44, 54, 64, 74].map(o => `M${x + o} ${G - UNIT_H + 8} V${G - 8}`).join(' ')}" stroke="${INK}" stroke-width="0.8" fill="none"/>
+  <rect x="${x + 90}" y="${G - UNIT_H + 10}" width="20" height="${UNIT_H - 20}" fill="none" stroke="${INK}" stroke-width="1"/>
+  <path d="M${x + 90} ${G - 50} h20 M${x + 90} ${G - 40} h20 M${x + 90} ${G - 30} h20" stroke="${INK}" stroke-width="0.8"/>
+  <path d="M${x + 30} ${G - UNIT_H} V${G - UNIT_H - 34} h12 V${G - UNIT_H}" fill="none" stroke="${INK}" stroke-width="1.3"/>
 </g>`;
 
-const units = [190, 318, 446];
-const panels = [150, 214, 278, 342, 406, 470];
-const stars = [
-  [120, -120], [300, -60], [480, -170], [660, -90], [820, -150], [1000, -70], [1150, -180], [40, -30],
-  [80, 60], [160, 120], [260, 48], [340, 96], [440, 40], [520, 110], [610, 64], [700, 30],
-  [780, 104], [880, 52], [960, 118], [1040, 36], [1120, 88], [1170, 140], [40, 150], [560, 160]
-];
+const panel = (x: number) =>
+  `<g class="st-panel"><path d="M${x + 26} ${G + 70} V${G + 48}" stroke="${INK}" stroke-width="1.3"/><path d="M${x} ${G + 52} h52 l14 -26 h-52 Z" fill="none" stroke="${INK}" stroke-width="1.3"/><path d="M${x + 7} ${G + 39} h52 M${x + 26} ${G + 52} l14 -26" stroke="${INK}" stroke-width="0.7"/></g>`;
 
-const crew = (x: number) => `
-<g class="s-crew">
-  <circle cx="${x}" cy="${GROUND - 34}" r="5" fill="#0A2540"/>
-  <path d="M${x - 7} ${GROUND - 36} h14" stroke="#F6C453" stroke-width="3" stroke-linecap="round"/>
-  <rect x="${x - 5}" y="${GROUND - 28}" width="10" height="16" rx="2" fill="#F08A24"/>
-  <path d="M${x - 3} ${GROUND - 12} V${GROUND} M${x + 3} ${GROUND - 12} V${GROUND}" stroke="#0A2540" stroke-width="2.4"/>
+const callout = (x: number, y: number, n: number, lx: number, ly: number, label: string) => `
+<g class="st-callout">
+  <path d="M${x} ${y} L${lx} ${ly}" stroke="${BLUE}" stroke-width="1" fill="none"/>
+  <circle cx="${lx}" cy="${ly}" r="13" fill="#FFFFFF" stroke="${BLUE}" stroke-width="1.3"/>
+  <text x="${lx}" y="${ly + 4}" text-anchor="middle" font-family="${MONO}" font-size="14" fill="${BLUE}">${n}</text>
+  <text x="${lx + 20}" y="${ly + 4}" font-family="${MONO}" font-size="14" fill="${INK}">${label}</text>
 </g>`;
 
-const LINE_PATH = `M590 ${GROUND - 62} Q 640 270 702 262 Q 790 290 872 262 Q 930 280 968 300`;
+const arrow = (x: number, y: number, dir: 1 | -1) => `M${x} ${y} l${6 * dir} -4 M${x} ${y} l${6 * dir} 4`;
+
+const LINE = `M690 ${G - 96} Q 740 300 812 292 Q 900 312 972 292 Q 1010 300 1040 318`;
 
 export const storySvg = `
-<svg viewBox="0 -240 1200 800" width="100%" height="100%" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration: generator containers arrive at an empty site, are connected through a transformer and power line to a mine, operated by crews, joined by solar panels and batteries, and keep the mine lit at night.">
-  <rect class="s-sky" y="-240" width="1200" height="800" fill="#EAF1F9"/>
-  <g class="s-stars" opacity="0" fill="#FFFFFF">${stars.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i % 3 === 0 ? 1.8 : 1.2}"/>`).join('')}</g>
-  <circle class="s-sun" cx="1040" cy="96" r="38" fill="#F6C453"/>
-  <g class="s-moon" opacity="0"><circle cx="760" cy="-40" r="26" fill="#E9EEF5"/><circle cx="772" cy="-48" r="24" fill="#0A2540"/></g>
-  <path class="s-hills" d="M0 330 C 160 290 300 318 460 300 C 640 280 760 330 940 300 C 1060 282 1140 300 1200 296 L1200 ${GROUND} L0 ${GROUND} Z" fill="#DCE6F1"/>
-  <rect class="s-ground" y="${GROUND}" width="1200" height="${560 - GROUND}" fill="#CBD8E6"/>
-  <rect class="s-road" y="${GROUND + 18}" width="1200" height="10" fill="#BCCADB"/>
+<svg viewBox="0 140 1200 420" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Technical drawing in five stages: a surveyed site, containerized generator sets placed on pads, connections through a transformer and line to the site, numbered operating components, and solar panels with battery storage added in front.">
+  <defs>
+    <pattern id="stHatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V10" stroke="${SOFT}" stroke-width="0.8"/></pattern>
+  </defs>
 
-  <g class="s-pads" fill="#B4C3D4">${units.map(x => `<rect x="${x - 6}" y="${GROUND - 2}" width="120" height="8"/>`).join('')}</g>
-  <g class="s-stakes" stroke="#F08A24" stroke-width="2">${units.map(x => `<path d="M${x + 4} ${GROUND} V${GROUND - 16} M${x + 104} ${GROUND} V${GROUND - 16}"/>`).join('')}</g>
-
-  <g class="s-tank">
-    <rect x="46" y="${GROUND - 40}" width="112" height="40" rx="20" fill="#FFFFFF" stroke="#0A2540" stroke-width="1.8"/>
-    <text x="102" y="${GROUND - 16}" text-anchor="middle" font-family="${DISPLAY}" font-size="10" font-weight="600" fill="#0A2540">DIESEL</text>
+  <!-- 01 Survey: ground, existing site, prepared pads, footprint dimension -->
+  <g class="st-survey">
+    <path class="st-draw" d="M20 ${G} H1180" stroke="${INK}" stroke-width="1.6" fill="none"/>
+    <rect x="20" y="${G}" width="1160" height="14" fill="url(#stHatch)" opacity="0.7"/>
+    <g class="st-site" fill="none" stroke="${INK}" stroke-width="1.5" stroke-linejoin="round">
+      <path class="st-draw" d="M1010 ${G} L1046 292 L1082 ${G} M1020 392 H1072 M1030 348 H1062 M1046 292 L1094 372"/>
+      <circle class="st-draw" cx="1046" cy="290" r="10"/>
+      <path class="st-draw" d="M1090 ${G} V362 H1170 V${G}"/>
+    </g>
+    <text x="1010" y="270" font-family="${MONO}" font-size="14" fill="${SOFT}">EXISTING SITE</text>
+    <g class="st-pads" fill="none" stroke="${SOFT}" stroke-width="1.2" stroke-dasharray="6 5">
+      ${units.map(x => `<rect x="${x - 8}" y="${G - 6}" width="${UNIT_W + 16}" height="6"/>`).join('')}
+      <rect x="92" y="${G - 6}" width="118" height="6"/>
+    </g>
+    <g class="st-dim" stroke="${SOFT}" stroke-width="1" fill="none">
+      <path class="st-draw" d="M92 ${G + 104} H646 M92 ${G + 96} V${G + 112} M646 ${G + 96} V${G + 112} ${arrow(92, G + 104, 1)} ${arrow(646, G + 104, -1)}"/>
+    </g>
+    <text class="st-dim-label" x="369" y="${G + 98}" text-anchor="middle" font-family="${MONO}" font-size="14" fill="${SOFT}">PLANT FOOTPRINT</text>
   </g>
 
-  <g class="s-cables" fill="none" stroke="#0A2540" stroke-width="2">
-    <path class="s-cable" d="M158 ${GROUND - 14} H190"/>
-    ${units.map(x => `<path class="s-cable" d="M${x + 108} ${GROUND - 20} H${x + 118} V${GROUND - 8} H560"/>`).join('')}
+  <!-- 02 Deploy: fuel storage and generator containers -->
+  <g class="st-tank">
+    <rect x="96" y="${G - 52}" width="110" height="46" rx="23" fill="none" stroke="${INK}" stroke-width="1.5"/>
+    <path d="M118 ${G - 6} V${G} M184 ${G - 6} V${G}" stroke="${INK}" stroke-width="1.5"/>
   </g>
+  ${units.map(unit).join('')}
 
-  ${units.map((x, i) => unit(x, i)).join('')}
-
-  <g class="s-xfmr">
-    <rect x="560" y="${GROUND - 58}" width="60" height="58" fill="#FFFFFF" stroke="#0A2540" stroke-width="1.8"/>
-    <path d="${[6, 14, 22, 30, 38, 46, 54].map(o => `M${560 + o} ${GROUND - 52} v46`).join(' ')}" stroke="#C3D1E0" stroke-width="2.4"/>
-    <g fill="#425466"><rect x="570" y="${GROUND - 72}" width="7" height="14"/><rect x="586" y="${GROUND - 72}" width="7" height="14"/><rect x="602" y="${GROUND - 72}" width="7" height="14"/></g>
+  <!-- 03 Connect: cabling, switchgear, transformer, line to site -->
+  <g class="st-connect" fill="none" stroke="${INK}" stroke-width="1.4">
+    <path class="st-draw" d="M206 ${G - 20} H230"/>
+    ${units.map(x => `<path class="st-draw" d="M${x + UNIT_W} ${G - 16} H${x + UNIT_W + 10} V${G - 10} H650"/>`).join('')}
   </g>
-
-  <g class="s-poles" fill="#0A2540">
-    <g class="s-pole"><rect x="698" y="258" width="7" height="${GROUND - 258}"/><rect x="682" y="258" width="40" height="5"/></g>
-    <g class="s-pole"><rect x="868" y="258" width="7" height="${GROUND - 258}"/><rect x="852" y="258" width="40" height="5"/></g>
+  <g class="st-xfmr">
+    <rect x="650" y="${G - 70}" width="76" height="70" fill="none" stroke="${INK}" stroke-width="1.5"/>
+    <path d="${[10, 20, 30, 40, 50, 60].map(o => `M${650 + o + 3} ${G - 62} v54`).join(' ')}" stroke="${INK}" stroke-width="0.8"/>
+    <path d="M664 ${G - 70} v-16 M686 ${G - 70} v-16 M708 ${G - 70} v-16" stroke="${INK}" stroke-width="2"/>
   </g>
-  <path class="s-line" d="${LINE_PATH}" fill="none" stroke="#0A2540" stroke-width="1.8"/>
-  <path class="s-flow" d="${LINE_PATH}" fill="none" stroke="#0B63CE" stroke-width="3.5" stroke-dasharray="5 12" stroke-linecap="round" opacity="0"><animate attributeName="stroke-dashoffset" values="34;0" dur="0.9s" repeatCount="indefinite"/></path>
-
-  <g class="s-mine">
-    <path class="s-frame" d="M940 ${GROUND} L976 280 L1012 ${GROUND} M950 380 H1002 M960 336 H992 M976 280 L1024 360" fill="none" stroke="#0A2540" stroke-width="3" stroke-linejoin="round"/>
-    <circle cx="976" cy="278" r="11" fill="#FFFFFF" stroke="#0A2540" stroke-width="2.4"/>
-    <path d="M976 268 V288 M966 278 H986" stroke="#0A2540" stroke-width="1.8"><animateTransform attributeName="transform" type="rotate" from="0 976 278" to="360 976 278" dur="5s" repeatCount="indefinite"/></path>
-    <rect x="1018" y="350" width="150" height="80" fill="#FFFFFF" stroke="#0A2540" stroke-width="1.8"/>
-    <path d="M1018 350 L1050 326 H1136 L1168 350" fill="#E6EDF5" stroke="#0A2540" stroke-width="1.8"/>
-    <g class="s-wins" fill="#C3D1E0">${[1034, 1062, 1090, 1118, 1146].map(x => `<rect class="s-win" x="${x - 6}" y="368" width="14" height="14"/>`).join('')}</g>
-    <circle class="s-lamp" cx="976" cy="262" r="40" fill="#F6C453" opacity="0"/>
+  <g class="st-poles" stroke="${INK}" stroke-width="2" fill="none">
+    <path class="st-draw" d="M812 ${G} V292 M792 296 H832"/>
+    <path class="st-draw" d="M972 ${G} V292 M952 296 H992"/>
   </g>
+  <path class="st-line st-draw" d="${LINE}" fill="none" stroke="${INK}" stroke-width="1.4"/>
 
-  <g class="s-solar">
-    ${panels.map(x => `<g class="s-panel"><path d="M${x + 22} ${GROUND + 112} V${GROUND + 92}" stroke="#0A2540" stroke-width="2"/><path d="M${x} ${GROUND + 96} h46 l10 -22 h-46 Z" fill="#0B63CE" stroke="#0A2540" stroke-width="1.2"/><path d="M${x + 5} ${GROUND + 85} h46" stroke="#6FA6EA" stroke-width="1"/></g>`).join('')}
-  </g>
-  <g class="s-batt">
-    <rect x="560" y="${GROUND + 62}" width="104" height="50" fill="#FFFFFF" stroke="#0A2540" stroke-width="1.8"/>
-    <rect x="572" y="${GROUND + 74}" width="34" height="12" fill="#0E7A4D"/>
-    <path d="M622 ${GROUND + 76} h28 M622 ${GROUND + 84} h28 M622 ${GROUND + 92} h28 M622 ${GROUND + 100} h28" stroke="#C3D1E0" stroke-width="2"/>
-    <text x="589" y="${GROUND + 106}" text-anchor="middle" font-family="${DISPLAY}" font-size="9" font-weight="700" fill="#0A2540">BESS</text>
-  </g>
+  <!-- 04 Operate: numbered components -->
+  ${callout(290, G - UNIT_H, 1, 290, 250, 'GENERATOR SETS')}
+  ${callout(650, G - 10, 2, 600, 210, 'SWITCHGEAR')}
+  ${callout(688, G - 86, 3, 720, 170, 'STEP-UP TRANSFORMER')}
+  ${callout(151, G - 52, 4, 151, 320, 'FUEL STORAGE')}
 
-  ${crew(300)}${crew(536)}
+  <!-- 05 Evolve: solar array and battery storage in front of the plant -->
+  <g class="st-solar">${[110, 196, 282, 368, 454].map(panel).join('')}</g>
+  <g class="st-bess">
+    <rect x="560" y="${G + 26}" width="110" height="46" fill="none" stroke="${INK}" stroke-width="1.5"/>
+    <path d="M578 ${G + 38} h74 M578 ${G + 48} h74 M578 ${G + 58} h74" stroke="${INK}" stroke-width="0.8"/>
+    <path class="st-tie" d="M670 ${G + 48} H760 V${G - 10} H726" fill="none" stroke="${BLUE}" stroke-width="1.3" stroke-dasharray="5 4"/>
+    <text x="688" y="${G + 90}" font-family="${MONO}" font-size="14" fill="${BLUE}">SOLAR + STORAGE</text>
+  </g>
 </svg>`;

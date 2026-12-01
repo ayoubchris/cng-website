@@ -4,13 +4,13 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin';
-import { MotionPathPlugin } from 'gsap/MotionPathPlugin';
-import { ScrambleTextPlugin } from 'gsap/ScrambleTextPlugin';
 import { useGSAP } from '@gsap/react';
 
-gsap.registerPlugin(ScrollTrigger, SplitText, DrawSVGPlugin, MotionPathPlugin, ScrambleTextPlugin, useGSAP);
+gsap.registerPlugin(ScrollTrigger, SplitText, DrawSVGPlugin, useGSAP);
 
-const HEADER_OFFSET = -72;
+// House style: calm, one-time motion. Lines draw in, content settles. Nothing loops, bounces or follows the cursor.
+const EASE = 'power2.out';
+const HEADER_OFFSET = -68;
 
 /**
  * Lenis smooth scrolling, driven by GSAP's ticker so ScrollTrigger stays in step.
@@ -30,16 +30,15 @@ export function useSmoothScroll() {
   }, []);
 }
 
-const NIGHT = { sky: '#0A2540', hills: '#13355A', ground: '#0F2F52', road: '#173A60', pads: '#1B4169', lines: '#6F8FB3' };
-
 /** Every scroll and load animation on the page, scoped to the root element. */
 export function usePageMotion(scope: RefObject<HTMLElement | null>) {
   useGSAP(
     () => {
       const q = gsap.utils.selector(scope);
       const header = document.querySelector<HTMLElement>('.site-header');
+      const reduceNow = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      // ---- Header: solid once past the hero, hides on the way down, returns on the way up ----
+      // ---- Header: rule appears once scrolled, hides on the way down, returns on the way up ----
       ScrollTrigger.create({
         start: 0,
         end: 'max',
@@ -50,17 +49,9 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>) {
           header.classList.toggle('is-hidden', self.direction === 1 && y > 480);
         }
       });
-      ScrollTrigger.create({
-        trigger: '.hero',
-        start: 'top bottom', // already active at scroll 0, so returning to the top restores the dark header
-        end: 'bottom top+=72',
-        onToggle: self => header?.classList.toggle('on-hero', self.isActive)
-      });
-      header?.classList.add('on-hero');
 
-      // ---- Sector word swap (text changes in every mode; it only animates when motion is allowed) ----
+      // ---- "CNG powers ___": the word follows the sector card in view ----
       const word = q('.powers-word')[0] as HTMLElement | undefined;
-      const reduceNow = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const swapWord = (next: string) => {
         if (!word || word.textContent === next) return;
         if (reduceNow) {
@@ -69,24 +60,19 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>) {
         }
         gsap
           .timeline()
-          .to(word, { yPercent: -100, autoAlpha: 0, duration: 0.25, ease: 'power2.in', overwrite: true })
+          .to(word, { autoAlpha: 0, y: -8, duration: 0.2, ease: 'power1.in', overwrite: true })
           .add(() => {
             word.textContent = next;
           })
-          .fromTo(word, { yPercent: 100, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.45, ease: 'power3.out' });
+          .fromTo(word, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: EASE });
       };
 
       const mm = gsap.matchMedia();
       mm.add(
-        {
-          motion: '(prefers-reduced-motion: no-preference)',
-          desktop: '(min-width: 960px)',
-          mobile: '(max-width: 959px)'
-        },
+        { motion: '(prefers-reduced-motion: no-preference)', desktop: '(min-width: 960px)' },
         ctx => {
-          const { motion, desktop } = ctx.conditions as { motion: boolean; desktop: boolean; mobile: boolean };
+          const { motion, desktop } = ctx.conditions as { motion: boolean; desktop: boolean };
 
-          // Sector cards drive the "CNG powers ___" word (desktop layout keeps the phrase sticky).
           q('.sector').forEach(card => {
             ScrollTrigger.create({
               trigger: card,
@@ -101,218 +87,120 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>) {
 
           if (!motion) return;
 
-          // ---- Hero: status scrambles in, headline rises, schematic wires itself ----
-          gsap.set('.hero-title', { autoAlpha: 1 });
-          const intro = gsap.timeline({ defaults: { ease: 'power3.out' } });
-          intro
-            .from('.hero-status', { autoAlpha: 0, duration: 0.4 }, 0)
-            .to('.hero-status .status-text', { duration: 1.2, scrambleText: { text: '{original}', chars: 'upperAndLowerCase', speed: 0.6 } }, 0)
-            .from('.hero-line', { yPercent: 60, autoAlpha: 0, duration: 1, ease: 'power4.out', stagger: 0.12 }, 0.1)
-            .from('.hero-sub, .hero-actions', { y: 24, autoAlpha: 0, stagger: 0.12, duration: 0.8 }, 0.5)
-            .from('.panel', { autoAlpha: 0, y: 30, scale: 0.98, duration: 0.9 }, 0.3)
-            .from('.corner', { scale: 0, autoAlpha: 0, stagger: 0.06, duration: 0.4, ease: 'back.out(3)' }, 0.8)
-            .from('.d-gen', { x: -24, autoAlpha: 0, stagger: 0.12, duration: 0.6 }, 0.9)
-            .from('.d-wire', { drawSVG: 0, duration: 0.7, stagger: 0.08, ease: 'power2.inOut' }, 1.2)
-            .from('.d-breaker', { scale: 0, transformOrigin: '50% 50%', stagger: 0.08, duration: 0.4, ease: 'back.out(3)' }, 1.4)
-            .from('.d-xfmr', { scale: 0, transformOrigin: '50% 50%', duration: 0.6, ease: 'back.out(2)' }, 1.7)
-            .from('.d-site', { x: 24, autoAlpha: 0, duration: 0.6 }, 1.9)
-            .from('.d-hyb', { autoAlpha: 0, y: 12, duration: 0.6 }, 2.1)
-            .from('.d-label', { autoAlpha: 0, duration: 0.4, stagger: 0.03 }, 2.1)
-            .from('.panel-live', { autoAlpha: 0, duration: 0.3 }, 2.4)
-            .add(() => {
-              // Current flows from each genset, through the bus and transformer, out to the site.
-              q('.d-pulse').forEach((pulse, i) => {
-                gsap.set(pulse, { autoAlpha: 1 });
-                gsap.to(pulse, {
-                  motionPath: { path: `#d-route-${pulse.getAttribute('data-route')}` },
-                  duration: 2.4,
-                  ease: 'none',
-                  repeat: -1,
-                  delay: i * 0.4
-                });
-              });
-            }, 2.4);
-
-          // Rotating word: progress → mines → cities → industry → progress …
-          const words = q('.rotator-word');
-          // y: 0 is pinned explicitly so a re-parsed transform can't leave a stray pixel offset behind.
-          gsap.set(words, { autoAlpha: 1, y: 0, yPercent: (i: number) => (i === 0 ? 0 : 110) });
-          const roll = gsap.timeline({ repeat: -1, delay: 2.6 });
-          words.forEach((w, i) => {
-            const next = words[(i + 1) % words.length];
-            roll
-              .to(w, { y: 0, yPercent: -110, duration: 0.55, ease: 'power3.in' }, '+=1.9')
-              .fromTo(next, { y: 0, yPercent: 110 }, { y: 0, yPercent: 0, duration: 0.7, ease: 'power3.out' }, '<0.2');
-          });
-
-          gsap.to('.d-led', { opacity: 0.35, duration: 0.8, repeat: -1, yoyo: true, stagger: 0.3, ease: 'sine.inOut' });
-
-          // Hero drifts as you scroll away.
-          gsap.to('.hero-copy', {
-            y: -60,
-            autoAlpha: 0.15,
-            ease: 'none',
-            scrollTrigger: { trigger: '.hero', start: 'center 40%', end: 'bottom top', scrub: true }
-          });
-          gsap.to('.panel', {
-            y: -30,
-            ease: 'none',
-            scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
-          });
-
-          // ---- Ticker: endless loop whose speed and direction follow the scroll ----
-          const loop = gsap.to('.ticker-track', { xPercent: -50, ease: 'none', duration: 36, repeat: -1 });
-          loop.totalTime(loop.duration() * 50);
-          ScrollTrigger.create({
-            trigger: '.ticker',
-            start: 'top bottom',
-            end: 'bottom top',
-            onUpdate: self => {
-              const dir = self.direction;
-              const boost = gsap.utils.clamp(1, 7, Math.abs(self.getVelocity()) / 250);
-              gsap.to(loop, {
-                timeScale: dir * boost,
-                duration: 0.2,
-                overwrite: true,
-                onComplete: () => {
-                  gsap.to(loop, { timeScale: dir, duration: 0.9, ease: 'power2.out' });
-                }
-              });
-            }
-          });
+          // ---- Hero: headline settles, then figure 01 is drawn ----
+          gsap
+            .timeline({ defaults: { ease: EASE } })
+            .from('.hero .label', { autoAlpha: 0, duration: 0.5 }, 0)
+            .from('.hero-line', { y: 28, autoAlpha: 0, duration: 1, ease: 'power3.out', stagger: 0.1 }, 0.1)
+            .from('.hero-sub, .hero-actions', { y: 16, autoAlpha: 0, stagger: 0.1, duration: 0.8 }, 0.45)
+            .from('.hero-figure', { autoAlpha: 0, duration: 0.6 }, 0.3)
+            .from('.hero-figure .d-line', { drawSVG: 0, duration: 1.1, stagger: 0.025, ease: 'power1.inOut' }, 0.6)
+            .from('.hero-figure .d-label, .hero-figure .d-fade', { autoAlpha: 0, duration: 0.5, stagger: 0.04 }, 1.4)
+            .from('.hero-figure .d-callout', { autoAlpha: 0, duration: 0.5, stagger: 0.12 }, 1.7)
+            .from('.legend li', { autoAlpha: 0, x: -8, duration: 0.5, stagger: 0.08 }, 1.8)
+            .from('.tb-cell', { autoAlpha: 0, y: 10, duration: 0.6, stagger: 0.08 }, 0.9);
 
           // ---- Generic reveals ----
-          gsap.set('[data-reveal]', { autoAlpha: 0, y: 36 });
+          gsap.set('[data-reveal]', { autoAlpha: 0, y: 24 });
           ScrollTrigger.batch('[data-reveal]', {
             start: 'top 88%',
             once: true,
-            onEnter: batch => gsap.to(batch, { autoAlpha: 1, y: 0, stagger: 0.09, duration: 0.9, ease: 'power3.out' })
+            onEnter: batch => gsap.to(batch, { autoAlpha: 1, y: 0, stagger: 0.08, duration: 0.8, ease: EASE })
           });
 
           gsap.from('.stat-rule', {
             scaleX: 0,
             transformOrigin: '0 50%',
-            duration: 1,
-            ease: 'power3.inOut',
+            duration: 0.9,
+            ease: 'power2.inOut',
             stagger: 0.1,
             scrollTrigger: { trigger: '.stats', start: 'top 85%', once: true }
           });
 
-          // ---- Site story: one scrubbed timeline, pinned on desktop ----
-          const story = q('.story')[0] as HTMLElement;
-          const chaptersEls = q('.chapter');
-          const ticks = q('.story-tick');
-          if (desktop) story.classList.add('is-pinned');
+          // ---- How it works: figure 02 is drawn stage by stage (pinned and scrubbed on desktop) ----
+          const how = q('.how')[0] as HTMLElement;
+          const chapterEls = q('.chapter');
+          const stageNum = q('.stage-num')[0] as HTMLElement | undefined;
+          if (desktop) how.classList.add('is-pinned');
 
-          gsap.set('.s-unit', { x: -900 });
-          gsap.set('.s-tank', { x: -400 });
-          gsap.set('.s-cable, .s-line', { drawSVG: 0 });
-          gsap.set('.s-xfmr, .s-pole, .s-panel', { scaleY: 0, transformOrigin: '50% 100%' });
-          gsap.set('.s-batt', { y: 60, autoAlpha: 0 });
-          gsap.set('.s-crew', { y: 12, autoAlpha: 0 });
-
+          const marks = [0, 1, 2, 3, 4];
           const tl = gsap.timeline({
-            defaults: { ease: 'power2.out' },
+            defaults: { ease: 'power1.inOut' },
             scrollTrigger: desktop
-              ? { trigger: story, start: 'top top', end: '+=4200', pin: true, scrub: 0.8, anticipatePin: 1 }
-              : { trigger: '.story-art', start: 'top 85%', end: 'bottom 25%', scrub: 0.8 }
+              ? { trigger: how, start: 'top top', end: '+=3400', pin: true, scrub: 0.6, anticipatePin: 1 }
+              : { trigger: '.how-art', start: 'top 80%', end: 'bottom 30%', scrub: 0.6 },
+            onUpdate: () => {
+              if (!stageNum) return;
+              const stage = String(Math.min(5, Math.floor(tl.progress() * 5) + 1)).padStart(2, '0');
+              if (stageNum.textContent !== stage) stageNum.textContent = stage;
+            }
           });
 
-          // 01 Arrive
-          tl.addLabel('arrive', 0)
-            .to('.s-tank', { x: 0, duration: 0.6 }, 'arrive')
-            .to('.s-unit', { x: 0, duration: 0.8, stagger: 0.12, ease: 'power3.out' }, 'arrive+=0.1')
-            .to('.s-stakes', { autoAlpha: 0, duration: 0.3 }, 'arrive+=0.7');
-          // 02 Connect
-          tl.addLabel('connect', 1.2)
-            .to('.s-cable', { drawSVG: '100%', duration: 0.5, stagger: 0.06 }, 'connect')
-            .to('.s-xfmr', { scaleY: 1, duration: 0.4, ease: 'back.out(2)' }, 'connect+=0.3')
-            .to('.s-pole', { scaleY: 1, duration: 0.4, stagger: 0.12 }, 'connect+=0.45')
-            .to('.s-line', { drawSVG: '100%', duration: 0.6, ease: 'power1.inOut' }, 'connect+=0.7');
-          // 03 Operate
-          tl.addLabel('operate', 2.4)
-            .to('.s-led', { fill: '#2FBF71', duration: 0.2, stagger: 0.1 }, 'operate')
-            .to('.s-smoke', { opacity: 1, duration: 0.3 }, 'operate+=0.1')
-            .to('.s-flow', { opacity: 1, duration: 0.4 }, 'operate+=0.3')
-            .to('.s-crew', { y: 0, autoAlpha: 1, duration: 0.4, stagger: 0.15 }, 'operate+=0.2');
-          // 04 Go hybrid
-          tl.addLabel('hybrid', 3.6)
-            .to('.s-panel', { scaleY: 1, duration: 0.35, stagger: 0.08, ease: 'back.out(1.6)' }, 'hybrid')
-            .to('.s-batt', { y: 0, autoAlpha: 1, duration: 0.5 }, 'hybrid+=0.4');
-          // 05 Lights on
-          tl.addLabel('night', 4.8)
-            .to('.s-sky', { fill: NIGHT.sky, duration: 0.8, ease: 'none' }, 'night')
-            .to('.s-hills', { fill: NIGHT.hills, duration: 0.8, ease: 'none' }, 'night')
-            .to('.s-ground', { fill: NIGHT.ground, duration: 0.8, ease: 'none' }, 'night')
-            .to('.s-road', { fill: NIGHT.road, duration: 0.8, ease: 'none' }, 'night')
-            .to('.s-pads', { fill: NIGHT.pads, duration: 0.8, ease: 'none' }, 'night')
-            .to('.s-poles', { fill: NIGHT.lines, duration: 0.8, ease: 'none' }, 'night')
-            .to('.s-line, .s-frame', { stroke: NIGHT.lines, duration: 0.8, ease: 'none' }, 'night')
-            .to('.s-sun', { y: 260, autoAlpha: 0, duration: 0.8, ease: 'power1.in' }, 'night')
-            .to('.s-moon', { opacity: 1, duration: 0.5 }, 'night+=0.4')
-            .to('.s-stars', { opacity: 1, duration: 0.5 }, 'night+=0.5')
-            .to('.s-win', { fill: '#F6C453', duration: 0.2, stagger: 0.06 }, 'night+=0.5')
-            .to('.s-lamp', { opacity: 0.22, duration: 0.4 }, 'night+=0.6')
-            .to({}, { duration: 0.6 });
+          tl.addLabel('survey', marks[0])
+            .from('.st-survey .st-draw', { drawSVG: 0, duration: 0.6, stagger: 0.04 }, 'survey')
+            .from('.st-survey text, .st-survey rect[fill^="url"], .st-pads', { autoAlpha: 0, duration: 0.3 }, 'survey+=0.3');
+          tl.addLabel('deploy', marks[1])
+            .from('.st-tank rect, .st-tank path, .st-unit rect, .st-unit path', { drawSVG: 0, duration: 0.5, stagger: 0.015 }, 'deploy')
+            .to('.st-pads', { autoAlpha: 0.35, duration: 0.3 }, 'deploy+=0.4');
+          tl.addLabel('connect', marks[2])
+            .from('.st-connect .st-draw', { drawSVG: 0, duration: 0.4, stagger: 0.05 }, 'connect')
+            .from('.st-xfmr rect, .st-xfmr path', { drawSVG: 0, duration: 0.4 }, 'connect+=0.2')
+            .from('.st-poles .st-draw', { drawSVG: 0, duration: 0.3, stagger: 0.1 }, 'connect+=0.4')
+            .from('.st-line', { drawSVG: 0, duration: 0.4 }, 'connect+=0.55');
+          tl.addLabel('operate', marks[3])
+            .from('.st-callout path', { drawSVG: 0, duration: 0.3, stagger: 0.1 }, 'operate')
+            .from('.st-callout circle, .st-callout text', { autoAlpha: 0, duration: 0.3, stagger: 0.03 }, 'operate+=0.15');
+          tl.addLabel('evolve', marks[4])
+            .from('.st-panel path', { drawSVG: 0, duration: 0.5, stagger: 0.02 }, 'evolve')
+            .from('.st-bess rect, .st-bess path:not(.st-tie)', { drawSVG: 0, duration: 0.4 }, 'evolve+=0.3')
+            .from('.st-bess text, .st-tie', { autoAlpha: 0, duration: 0.2 }, 'evolve+=0.6')
+            .to({}, { duration: 0.5 });
 
           if (desktop) {
-            const marks = [0, 1.2, 2.4, 3.6, 4.8];
-            const total = tl.duration();
-            gsap.set(chaptersEls, { autoAlpha: (i: number) => (i === 0 ? 1 : 0), y: (i: number) => (i === 0 ? 0 : 24) });
-            chaptersEls.forEach((el, i) => {
-              if (i > 0) {
-                tl.to(chaptersEls[i - 1], { autoAlpha: 0, y: -24, duration: 0.25, ease: 'power2.in' }, marks[i] - 0.15)
-                  .to(el, { autoAlpha: 1, y: 0, duration: 0.3 }, marks[i] + 0.05);
-              }
-              tl.to(ticks[i], { color: '#FFFFFF', duration: 0.1 }, marks[i]);
+            gsap.set(chapterEls, { autoAlpha: (i: number) => (i === 0 ? 1 : 0), y: (i: number) => (i === 0 ? 0 : 16) });
+            chapterEls.forEach((el, i) => {
+              if (i === 0) return;
+              tl.to(chapterEls[i - 1], { autoAlpha: 0, y: -16, duration: 0.2, ease: 'power1.in' }, marks[i] - 0.12).to(
+                el,
+                { autoAlpha: 1, y: 0, duration: 0.25, ease: EASE },
+                marks[i] + 0.05
+              );
             });
-            tl.fromTo('.story-fill', { scaleX: 0 }, { scaleX: 1, ease: 'none', duration: total }, 0);
-          } else {
-            gsap.from(chaptersEls, {
-              autoAlpha: 0,
-              y: 24,
-              stagger: 0.12,
-              duration: 0.8,
-              ease: 'power3.out',
-              scrollTrigger: { trigger: '.story-chapters', start: 'top 85%', once: true }
-            });
+            tl.fromTo('.how-fill', { scaleX: 0 }, { scaleX: 1, ease: 'none', duration: tl.duration() }, 0);
           }
 
           // ---- Why CNG: rules draw across ----
           gsap.from('.reason-rule', {
             scaleX: 0,
             transformOrigin: '0 50%',
-            duration: 1.1,
-            ease: 'power3.inOut',
-            stagger: 0.15,
+            duration: 1,
+            ease: 'power2.inOut',
+            stagger: 0.12,
             scrollTrigger: { trigger: '.reasons', start: 'top 85%', once: true }
           });
 
-          // ---- Footprint: spokes draw out from the hub, nodes pop in ----
+          // ---- Footprint: figure 03 is drawn from the hub outward ----
           gsap
-            .timeline({ scrollTrigger: { trigger: '.hub-art', start: 'top 75%', once: true } })
-            .from('.hub-art .hub-core', { scale: 0, transformOrigin: '50% 50%', duration: 0.7, ease: 'back.out(2)' })
-            .from('.hub-art .hub-spoke', { drawSVG: 0, duration: 0.7, stagger: 0.08, ease: 'power2.out' }, '-=0.2')
-            .from('.hub-art .hub-node', { scale: 0, autoAlpha: 0, transformOrigin: '50% 50%', stagger: 0.08, duration: 0.5, ease: 'back.out(2.5)' }, '-=0.5')
-            .from('.hub-art .hub-pulses', { autoAlpha: 0, duration: 0.4 });
+            .timeline({ defaults: { ease: EASE }, scrollTrigger: { trigger: '.hub-art', start: 'top 75%', once: true } })
+            .from('.hub-art .hub-core', { autoAlpha: 0, duration: 0.5 })
+            .from('.hub-art .hub-spoke', { drawSVG: 0, duration: 0.7, stagger: 0.06, ease: 'power1.inOut' }, '-=0.1')
+            .from('.hub-art .hub-node, .hub-art .hub-spoke-dashed', { autoAlpha: 0, duration: 0.4, stagger: 0.06 }, '-=0.4');
 
-          // ---- Projects: cards wipe up, art drifts ----
+          // ---- Projects: cards uncover upward ----
           gsap.fromTo(
             '.project-card',
-            { clipPath: 'inset(100% 0% 0% 0% round 16px)' },
+            { clipPath: 'inset(12% 0% 0% 0%)', autoAlpha: 0 },
             {
-              clipPath: 'inset(0% 0% 0% 0% round 16px)',
-              duration: 1.1,
-              ease: 'power4.out',
-              stagger: 0.12,
+              clipPath: 'inset(0% 0% 0% 0%)',
+              autoAlpha: 1,
+              duration: 0.9,
+              ease: EASE,
+              stagger: 0.1,
               scrollTrigger: { trigger: '.projects-grid', start: 'top 85%', once: true }
             }
           );
-          q('.project-art svg').forEach(el => {
-            gsap.fromTo(el, { yPercent: 6 }, { yPercent: -6, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } });
-          });
 
-          return () => story.classList.remove('is-pinned');
+          return () => how.classList.remove('is-pinned');
         }
       );
 

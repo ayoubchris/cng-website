@@ -17,6 +17,8 @@
 
 ## Content rules (owner's instructions; follow them)
 - **Mention Africa sparingly.** It currently appears once, in the Footprint section. Don't add it to headlines or every section.
+- **Never name Mali or Bamako on the site** (owner decision, Dec 2026). Say "regional hub" / "our hub", and use placeholders like [Head office address].
+- **Look and feel: industrial, not playful** (owner decision, Dec 2026). Engineering-drawing style: precise line drawings, drawing-sheet details (figure labels, title blocks, callouts), calm one-time motion. No cartoon scenes, looping gimmicks, cursor-reactive effects or bouncy easing.
 - **Never show generation figures** (MW installed, MW online, m³/day, etc.). The owner considers them private. Stats are projects delivered, countries served, years of experience and team size.
 - **No invented facts.** Every unknown number, name, project or contact is a [bracketed placeholder] until the owner supplies the real one.
 - **Don't mention any predecessor company (SES), acquisition or transaction history** on the site until the owner confirms what is public. The heritage facts in docs/company-profile.md are ready for when that happens.
@@ -31,16 +33,16 @@
 ## File map
 - `src/App.tsx`: every section and all copy (header, hero, stats, solutions, on-site power, who we serve, how we work, footprint, projects, CTA, footer).
 - `src/useMotion.ts`: Lenis setup and every GSAP animation, one block per section.
-- `src/art/hero.ts`, `hub.ts`, `projects.ts`: SVG illustrations as strings. `g-*` / `hub-*` classes are GSAP hooks; SMIL handles ambient loops.
-- `src/components/Icons.tsx`: stroke icons. `src/components/reactbits/`: vendored React Bits.
+- `src/art/diagram.ts` (Fig. 01 single-line diagram), `story.ts` (Fig. 02 plant elevation, built in 5 stages), `hub.ts` (Fig. 03 hub-and-spoke plan): technical line drawings as SVG strings. `d-*`, `st-*`, `hub-*` classes are GSAP hooks. No SMIL loops.
+- `src/components/Icons.tsx`: stroke icons. `src/components/reactbits/`: vendored React Bits (SplitText, ScrollReveal).
 - `src/index.css`: design tokens, layout and responsive rules.
 
 ## Key animations (keep them working)
-- Hero: headline words rise (GSAP SplitText), then the plant assembles (sun, solar, tank, gensets bounce in, transformer, mine, power line draws, flow starts).
-- On-site power: section pins on ≥960px, the progress bar fills and the 5 steps light up in order. Plain fade-ins on mobile.
-- Footprint: hub scales in, spokes draw (DrawSVG), nodes pop.
-- Projects: clip-path wipe in, slight parallax on the art.
-- Header hides on scroll down and shows on scroll up.
+- Hero: headline settles, then Fig. 01 draws itself once (DrawSVG), callouts and legend fade in. Title block of the four services below.
+- How it works: pins on ≥960px; Fig. 02 is drawn stage by stage (survey, deploy, connect, operate, evolve) as you scroll, chapter text and stage counter follow. Scrubbed without pinning on mobile.
+- Who we serve: "CNG powers ___." stays sticky and the word follows the card in view.
+- Footprint: Fig. 03 hub appears, spokes draw out.
+- Header hides on scroll down and shows on scroll up. Dashed lines fade in (drawing them would remove the dashes).
 
 ## Status (Dec 2026)
 - Homepage copy was written before the full business context was available. Revisit it against docs/company-profile.md: lead with power rental and O&M as the core, mining/industrial as the growth focus, and hybrid as the evolution.
