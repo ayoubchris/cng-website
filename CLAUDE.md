@@ -18,7 +18,8 @@
 ## Content rules (owner's instructions; follow them)
 - **Mention Africa sparingly.** It currently appears once, in the Footprint section. Don't add it to headlines or every section.
 - **Never name Mali or Bamako on the site** (owner decision, Dec 2026). Say "regional hub" / "our hub", and use placeholders like [Head office address].
-- **Look and feel: industrial, not playful** (owner decision, Dec 2026). Engineering-drawing style: precise line drawings, drawing-sheet details (figure labels, title blocks, callouts), calm one-time motion. No cartoon scenes, looping gimmicks, cursor-reactive effects or bouncy easing.
+- **Look and feel: visionary and colourful, never cartoonish** (owner decision, Dec 2026, replaces the earlier "industrial only" rule). The hero is a 3D React Three Fiber scene of a full CNG site switching on at dawn, in a clean product-render style. Each energy type has one colour used everywhere: diesel amber `#ff9a2e`, solar gold `#ffd23f`, storage teal `#1fe0c0`, delivered power blue `#3d9bff`, water aqua `#59d6ff` (`src/hero3d/state.ts`). Below the hero, sections keep the engineering-drawing details (figure labels, callouts). Still no cartoon/low-poly game look, cursor-reactive effects or bouncy easing. No logos in the 3D scene for now.
+- **Equipment references:** the owner approved using sesrent.com to see what the equipment looks like (white 20/40 ft containers, roof radiator fans and silencers, BESS containers, RO containers). Look only: never name it, copy its images or use its branding.
 - **Never show generation figures** (MW installed, MW online, m³/day, etc.). The owner considers them private. Stats are projects delivered, countries served, years of experience and team size.
 - **No invented facts.** Every unknown number, name, project or contact is a [bracketed placeholder] until the owner supplies the real one.
 - **Don't mention any predecessor company (SES), acquisition or transaction history** on the site until the owner confirms what is public. The heritage facts in docs/company-profile.md are ready for when that happens.
@@ -33,12 +34,13 @@
 ## File map
 - `src/App.tsx`: every section and all copy (header, hero, stats, solutions, on-site power, who we serve, how we work, footprint, projects, CTA, footer).
 - `src/useMotion.ts`: Lenis setup and every GSAP animation, one block per section.
-- `src/art/diagram.ts` (Fig. 01 single-line diagram), `story.ts` (Fig. 02 plant elevation, built in 5 stages), `hub.ts` (Fig. 03 hub-and-spoke plan): technical line drawings as SVG strings. `d-*`, `st-*`, `hub-*` classes are GSAP hooks. No SMIL loops.
+- `src/hero3d/`: the 3D hero, lazy-loaded. `HeroScene.tsx` (canvas, intro timeline, bloom/AO, DOM callouts), `world.tsx` (layout, power lines, mine, town, energy flows, sky, camera), `equipment.tsx` (genset, battery, switchgear, transformer, fuel tank, water plant, solar field, all procedural), `state.ts` (animation state + energy colours), `textures.ts` (canvas textures, no image downloads).
+- `src/art/diagram.ts` (Fig. 01 single-line diagram, currently unused), `story.ts` (Fig. 02 plant elevation, built in 5 stages), `hub.ts` (Fig. 03 hub-and-spoke plan): technical line drawings as SVG strings. `d-*`, `st-*`, `hub-*` classes are GSAP hooks. No SMIL loops.
 - `src/components/Icons.tsx`: stroke icons. `src/components/reactbits/`: vendored React Bits (SplitText, ScrollReveal).
 - `src/index.css`: design tokens, layout and responsive rules.
 
 ## Key animations (keep them working)
-- Hero: headline settles, then Fig. 01 draws itself once (DrawSVG), callouts and legend fade in. Title block of the four services below.
+- Hero (3D, ~6 s intro): pre-dawn → gensets start (amber flows, fans spin) → power runs out on the lines (blue) and the mine lights up → sunrise, solar panels catch the light (gold) → batteries charge (teal) → town lights, water flows (aqua) → callouts appear. Camera dollies in, drifts slowly, rises as you scroll; rendering pauses off-screen. Reduced motion shows the final state, still. Services bar with energy-colour dots at the bottom.
 - How it works: pins on ≥960px; Fig. 02 is drawn stage by stage (survey, deploy, connect, operate, evolve) as you scroll, chapter text and stage counter follow. Scrubbed without pinning on mobile.
 - Who we serve: "CNG powers ___." stays sticky and the word follows the card in view.
 - Footprint: Fig. 03 hub appears, spokes draw out.

@@ -1,9 +1,22 @@
-import { useRef, type ReactNode } from 'react';
+import { Component, lazy, Suspense, useRef, type ReactNode } from 'react';
 import SplitText from './components/reactbits/SplitText';
 import ScrollReveal from './components/reactbits/ScrollReveal';
 import { Bolt, Check, Drop, Sun, Wrench } from './components/Icons';
-import { diagramLegend, diagramSvg } from './art/diagram';
 import { storySvg } from './art/story';
+import { COLORS } from './hero3d/state';
+
+const HeroScene = lazy(() => import('./hero3d/HeroScene'));
+
+/** If WebGL is unavailable or the scene fails, the hero keeps its sky gradient and copy. */
+class SceneBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
+}
 import { hubSvg } from './art/hub';
 import { usePageMotion, useSmoothScroll } from './useMotion';
 
@@ -33,24 +46,28 @@ const Label = ({ children, light = false, index }: { children: ReactNode; light?
 const services = [
   {
     icon: Bolt,
+    color: COLORS.diesel,
     title: 'Power rental',
     body: 'Containerized generator sets, synchronized into complete plants with transformers, switchgear and fuel storage. Delivered, installed and commissioned by CNG.',
     points: ['Prime and standby power', 'Utility and grid support', 'Fast mobilization from our hub']
   },
   {
     icon: Wrench,
+    color: COLORS.grid,
     title: 'Operations & maintenance',
     body: 'Our own crews run the plant and keep it available, with preventive maintenance and spares held close to your site.',
     points: ['Day-and-night operation', 'Spares and crews on call', 'One point of accountability']
   },
   {
     icon: Sun,
+    color: COLORS.solar,
     title: 'Hybrid solar + storage',
     body: 'Solar and batteries alongside the gensets to cut fuel use and fuel-truck dependence, without giving up reliability.',
     points: ['Added to existing plants', 'Lower fuel consumption', 'Controls that balance every source']
   },
   {
     icon: Drop,
+    color: COLORS.water,
     title: 'Water technology',
     body: 'Reverse osmosis, wastewater treatment and water-from-air systems for sites and critical public services.',
     points: ['Treatment for remote sites', 'Wastewater systems', 'Supply for public services']
@@ -109,6 +126,7 @@ const projects = ['Power rental', 'Hybrid power', 'Water technology'];
 
 export default function App() {
   const root = useRef<HTMLDivElement>(null);
+  const heroRef = useRef<HTMLElement>(null);
   useSmoothScroll();
   usePageMotion(root);
 
@@ -134,42 +152,39 @@ export default function App() {
       </header>
 
       <main id="main">
-        {/* Hero: a drawing sheet. Headline, figure 01 and a title block. */}
-        <section id="top" className="hero">
-          <div className="container">
-            <div className="sheet hero-sheet">
-              <div className="hero-copy">
-                <Label>Power &amp; water infrastructure</Label>
-                <h1 className="hero-title">
-                  <span className="hero-line">CNG powers</span>
-                  <span className="hero-line accent">progress.</span>
-                </h1>
-                <p className="lead hero-sub">
-                  Containerized power plants, delivered, run and maintained by our own crews. Ready when the grid isn't.
-                </p>
-                <div className="actions hero-actions">
-                  <a href="#contact" className="btn btn-primary">Request power</a>
-                  <a href="#how" className="btn btn-ghost">How it works</a>
-                </div>
+        {/* Hero: a live 3D site that switches itself on at dawn (lazy-loaded). */}
+        <section id="top" className="hero3d" ref={heroRef}>
+          <div className="hero3d-stage" aria-hidden="true">
+            <SceneBoundary>
+              <Suspense fallback={null}>
+                <HeroScene trigger={heroRef} />
+              </Suspense>
+            </SceneBoundary>
+          </div>
+          <div className="hero3d-shade" aria-hidden="true" />
+          <div className="container hero3d-inner">
+            <div className="hero3d-copy">
+              <div className="label on-dark hero-label">Power &amp; water infrastructure</div>
+              <h1 className="hero-title">
+                <span className="hero-line">CNG powers</span>
+                <span className="hero-line accent">progress.</span>
+              </h1>
+              <p className="lead on-dark hero-sub">
+                Containerized power plants, delivered, run and maintained by our own crews. Ready when the grid isn't.
+              </p>
+              <div className="actions hero-actions">
+                <a href="#contact" className="btn btn-primary">Request power</a>
+                <a href="#how" className="btn btn-outline-light">How it works</a>
               </div>
-              <figure className="hero-figure">
-                <figcaption className="fig-head">
-                  <span>Fig. 01</span>
-                  <span>Single-line diagram · containerized plant</span>
-                </figcaption>
-                <div className="diagram" dangerouslySetInnerHTML={{ __html: diagramSvg }} />
-                <ol className="legend">
-                  {diagramLegend.map((l, i) => (
-                    <li key={l}><span className="legend-num">{i + 1}</span>{l}</li>
-                  ))}
-                </ol>
-              </figure>
             </div>
-            <div className="title-block" aria-label="What we do">
+          </div>
+          <div className="hero3d-services">
+            <div className="container hs-grid" aria-label="What we do">
               {services.map((s, i) => (
-                <a key={s.title} href="#services" className="tb-cell">
-                  <span className="tb-index">{String(i + 1).padStart(2, '0')}</span>
-                  <span className="tb-name">{s.title}</span>
+                <a key={s.title} href="#services" className="hs-cell">
+                  <i className="hs-dot" style={{ background: s.color, boxShadow: `0 0 12px ${s.color}` }} />
+                  <span className="hs-index">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="hs-name">{s.title}</span>
                 </a>
               ))}
             </div>

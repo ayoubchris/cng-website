@@ -87,18 +87,13 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>) {
 
           if (!motion) return;
 
-          // ---- Hero: headline settles, then figure 01 is drawn ----
+          // ---- Hero: headline settles while the 3D site switches on behind it ----
           gsap
             .timeline({ defaults: { ease: EASE } })
-            .from('.hero .label', { autoAlpha: 0, duration: 0.5 }, 0)
-            .from('.hero-line', { y: 28, autoAlpha: 0, duration: 1, ease: 'power3.out', stagger: 0.1 }, 0.1)
-            .from('.hero-sub, .hero-actions', { y: 16, autoAlpha: 0, stagger: 0.1, duration: 0.8 }, 0.45)
-            .from('.hero-figure', { autoAlpha: 0, duration: 0.6 }, 0.3)
-            .from('.hero-figure .d-line', { drawSVG: 0, duration: 1.1, stagger: 0.025, ease: 'power1.inOut' }, 0.6)
-            .from('.hero-figure .d-label, .hero-figure .d-fade', { autoAlpha: 0, duration: 0.5, stagger: 0.04 }, 1.4)
-            .from('.hero-figure .d-callout', { autoAlpha: 0, duration: 0.5, stagger: 0.12 }, 1.7)
-            .from('.legend li', { autoAlpha: 0, x: -8, duration: 0.5, stagger: 0.08 }, 1.8)
-            .from('.tb-cell', { autoAlpha: 0, y: 10, duration: 0.6, stagger: 0.08 }, 0.9);
+            .from('.hero-label', { autoAlpha: 0, duration: 0.6 }, 0.2)
+            .from('.hero-line', { y: 28, autoAlpha: 0, duration: 1.1, ease: 'power3.out', stagger: 0.12 }, 0.35)
+            .from('.hero-sub, .hero-actions', { y: 16, autoAlpha: 0, stagger: 0.1, duration: 0.9 }, 0.8)
+            .from('.hs-cell', { autoAlpha: 0, y: 12, duration: 0.7, stagger: 0.12 }, 1.4);
 
           // ---- Generic reveals ----
           gsap.set('[data-reveal]', { autoAlpha: 0, y: 24 });
