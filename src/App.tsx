@@ -1,4 +1,4 @@
-import { useMemo, useRef, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import SplitText from './components/reactbits/SplitText';
 import ScrollReveal from './components/reactbits/ScrollReveal';
 import { Bolt, Check, Drop, Sun, Wrench } from './components/Icons';
@@ -13,9 +13,25 @@ import { usePageMotion, useSmoothScroll } from './useMotion';
  */
 function HeroFilm() {
   const reduce = useMemo(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches, []);
-  if (reduce) return <img className="hero-video" src="media/hero-dawn-last.webp" alt="" />;
+  const [still, setStill] = useState(reduce);
+  const ref = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    // iOS only autoplays when "muted" is present as an attribute (React sets just the property)
+    v.muted = true;
+    v.defaultMuted = true;
+    v.setAttribute('muted', '');
+    v.setAttribute('playsinline', '');
+    v.setAttribute('webkit-playsinline', '');
+    // Low Power Mode / data saver refuse playback: show the finished morning frame instead of a play button
+    v.play()?.catch(() => setStill(true));
+  }, []);
+
+  if (still) return <img className="hero-video" src="media/hero-dawn-last.webp" alt="" />;
   return (
-    <video className="hero-video" poster="media/hero-dawn-first.webp" autoPlay muted playsInline preload="auto" disablePictureInPicture>
+    <video ref={ref} className="hero-video" poster="media/hero-dawn-first.webp" autoPlay muted playsInline preload="auto" disablePictureInPicture>
       <source src="media/hero-dawn-720.mp4" type="video/mp4" media="(max-width: 760px)" />
       <source src="media/hero-dawn-1080.mp4" type="video/mp4" />
     </video>

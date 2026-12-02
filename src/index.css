@@ -185,6 +185,11 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 /* the film is wider than the screen on desktop so the plant sits clear of the headline on the right */
 .hero-video { position: absolute; top: 0; left: 0; width: 114%; height: 100%; object-fit: cover; object-position: 50% 50%; transform-origin: 70% 60%; }
 @media (max-width: 760px) { .hero-video { width: 100%; object-position: 74% 50%; } }
+/* never show the browser's own play button over the hero (iOS shows one when autoplay is held back) */
+.hero-video::-webkit-media-controls,
+.hero-video::-webkit-media-controls-start-playback-button,
+.hero-video::-webkit-media-controls-overlay-play-button { display: none !important; -webkit-appearance: none; }
+.hero-video { pointer-events: none; }
 .hero3d-shade {
   position: absolute; inset: 0; pointer-events: none;
   background:
