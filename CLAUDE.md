@@ -54,4 +54,5 @@
 - Homepage built and working on desktop and mobile. No console errors.
 - **Open decisions:** logo direction (A "Stacks" bars mark, B "Current" wordmark with power-line underline, C "Horizon" sun + bolt); whether to add a **French version** (recommended, since francophone West African clients and governments expect it).
 - **Waiting on the owner for:** real stats, 2–3 showable projects, office address / phone, photos.
-- **Next:** private GitHub repo → deploy on Cloudflare Pages (build `npm run build`, output `dist`) → connect cngpowers.com. Then the Solutions, About/Leadership and Contact (working form) pages, a French toggle, and later possibly a CMS (e.g. Sanity) for projects and news.
+- **Hosting (live since Dec 2026):** GitHub `ayoubchris/cng-website` (private), branch `main` → Cloudflare Pages project `cng-website` (build `npm run build`, output `dist`, Node from `.nvmrc`) → https://cngpowers.com and www (DNS on Cloudflare, two proxied CNAMEs to `cng-website-b3p.pages.dev`). **Every push to `main` deploys to the live site**, so push only owner-approved work. The domain has no MX records: email on cngpowers.com is not set up yet.
+- **Next:** the Solutions, About/Leadership and Contact (working form) pages, a French toggle, and later possibly a CMS (e.g. Sanity) for projects and news.
