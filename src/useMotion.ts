@@ -95,6 +95,14 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>) {
             .from('.hero-sub, .hero-actions', { y: 16, autoAlpha: 0, stagger: 0.1, duration: 0.9 }, 0.8)
             .from('.hs-cell', { autoAlpha: 0, y: 12, duration: 0.7, stagger: 0.12 }, 1.4);
 
+          // the hero film eases in slightly as you scroll away from it
+          gsap.to('.hero-video', {
+            scale: 1.06,
+            yPercent: 3,
+            ease: 'none',
+            scrollTrigger: { trigger: '.hero3d', start: 'top top', end: 'bottom top', scrub: true }
+          });
+
           // ---- Generic reveals ----
           gsap.set('[data-reveal]', { autoAlpha: 0, y: 24 });
           ScrollTrigger.batch('[data-reveal]', {

@@ -1,4 +1,4 @@
-import { Component, lazy, Suspense, useRef, type CSSProperties, type ReactNode } from 'react';
+import { useMemo, useRef, type CSSProperties, type ReactNode } from 'react';
 import SplitText from './components/reactbits/SplitText';
 import ScrollReveal from './components/reactbits/ScrollReveal';
 import { Bolt, Check, Drop, Sun, Wrench } from './components/Icons';
@@ -6,17 +6,20 @@ import { COLORS } from './hero3d/state';
 import { hubSvg } from './art/hub';
 import { usePageMotion, useSmoothScroll } from './useMotion';
 
-const HeroScene = lazy(() => import('./hero3d/HeroScene'));
-
-/** If WebGL is unavailable or the scene fails, the hero keeps its sky gradient and copy. */
-class SceneBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
-  state = { failed: false };
-  static getDerivedStateFromError() {
-    return { failed: true };
-  }
-  render() {
-    return this.state.failed ? null : this.props.children;
-  }
+/**
+ * Hero film: the photoreal dawn sequence rendered in Blender (3d/scene/build_scene.py --anim dawn).
+ * Plays once and holds on its final morning frame. Phones get a lighter 720p file.
+ * Reduced motion: the final frame as a still, no video.
+ */
+function HeroFilm() {
+  const reduce = useMemo(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches, []);
+  if (reduce) return <img className="hero-video" src="media/hero-dawn-last.webp" alt="" />;
+  return (
+    <video className="hero-video" poster="media/hero-dawn-first.webp" autoPlay muted playsInline preload="auto" disablePictureInPicture>
+      <source src="media/hero-dawn-720.mp4" type="video/mp4" media="(max-width: 760px)" />
+      <source src="media/hero-dawn-1080.mp4" type="video/mp4" />
+    </video>
+  );
 }
 
 /** Section heading with the React Bits SplitText reveal (masked rise, once). */
@@ -164,14 +167,10 @@ export default function App() {
       </header>
 
       <main id="main">
-        {/* Hero: a live 3D site that switches itself on at dawn (lazy-loaded). */}
+        {/* Hero: photoreal film of a CNG site switching on at dawn. */}
         <section id="top" className="hero3d" ref={heroRef}>
           <div className="hero3d-stage" aria-hidden="true">
-            <SceneBoundary>
-              <Suspense fallback={null}>
-                <HeroScene trigger={heroRef} />
-              </Suspense>
-            </SceneBoundary>
+            <HeroFilm />
           </div>
           <div className="hero3d-shade" aria-hidden="true" />
           <div className="container hero3d-inner">
