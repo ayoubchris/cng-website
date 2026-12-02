@@ -97,7 +97,7 @@ function Tray({ pts }: { pts: V3[] }) {
   );
 }
 
-function Flow({ pts, color, k, speed = 3.2, spacing = 9, size = 0.15, width = 1.5, pulses: showPulses = true, tray = false }: FlowProps) {
+export function Flow({ pts, color, k, speed = 3.2, spacing = 9, size = 0.15, width = 1.5, pulses: showPulses = true, tray = false }: FlowProps) {
   const curve = useMemo(() => {
     const c = new THREE.CurvePath<THREE.Vector3>();
     for (let i = 0; i < pts.length - 1; i++) c.add(new THREE.LineCurve3(new THREE.Vector3(...pts[i]), new THREE.Vector3(...pts[i + 1])));
@@ -142,7 +142,7 @@ function Flow({ pts, color, k, speed = 3.2, spacing = 9, size = 0.15, width = 1.
 }
 
 const y0 = 0.32; // cables run just above the pad
-function Flows() {
+function Flows({ stage }: { stage: number }) {
   const flows = useMemo(() => {
     const out: FlowProps[] = [];
     // each genset feeds a short glowing lead; one bus carries the pulses to the switchgear
@@ -157,8 +157,8 @@ function Flows() {
     out.push({ pts: LINE_MINE.wires[1], color: COLORS.grid, k: 'grid', speed: 9, width: 1.2, size: 0.26, spacing: 30 });
     out.push({ pts: LINE_TOWN.wires[1], color: COLORS.grid, k: 'grid', speed: 9, width: 1.2, size: 0.26, spacing: 30 });
     out.push({ pts: [[58, y0, -42.6], [58, y0, -52], [TOWN[0] + 10, y0, TOWN[2] + 34]], color: COLORS.water, k: 'water', speed: 6, size: 0.2, spacing: 22 });
-    return out;
-  }, []);
+    return out.filter(f => stage >= 5 || (f.k !== 'solar' && f.k !== 'storage' && f.k !== 'water'));
+  }, [stage]);
   return (
     <group>
       {flows.map((f, i) => (
@@ -172,7 +172,7 @@ function Flows() {
 function Ground() {
   const [earth, gravel] = useMemo(() => {
     const e = speckle().clone();
-    e.repeat.set(140, 140);
+    e.repeat.set(900, 900);
     e.needsUpdate = true;
     const g = speckle().clone();
     g.repeat.set(14, 10);
@@ -335,38 +335,87 @@ function Mine() {
   );
 }
 
-export function Site() {
+/** Survey stage: stakes, a dashed outline of the future pads and two surveyors with a tripod. */
+function SurveyMarks() {
+  const outlines = useMemo(() => {
+    const rect = (x0: number, z0: number, x1: number, z1: number): V3[] => [[x0, 0.25, z0], [x1, 0.25, z0], [x1, 0.25, z1], [x0, 0.25, z1], [x0, 0.25, z0]];
+    return [rect(-20, -6.5, 4, 6.5), rect(7.5, -8, 18, 5.5), rect(17, -29, 55, 0), rect(-17, -19.5, -5, -10)];
+  }, []);
+  const stakes = useMemo(() => outlines.flatMap(o => o.slice(0, 4)), [outlines]);
+  const stakeMat = useMemo(() => new THREE.MeshStandardMaterial({ color: '#ff7a1a', roughness: 0.6 }), []);
   return (
     <group>
-      {GENSETS.map((p, i) => (
-        <Genset key={i} position={p} />
+      {outlines.map((o, i) => (
+        <Line key={i} points={o} color="#0b63ce" lineWidth={2} dashed dashSize={1.2} gapSize={0.8} />
       ))}
-      <FuelTank position={[-11, 0, -12.5]} />
-      <FuelTank position={[-11, 0, -17]} />
-      <Switchgear position={SWITCHGEAR} />
-      <Transformer position={TRANSFORMER} />
-      {BATTERIES.map((p, i) => (
-        <Battery key={i} position={p} index={i} />
+      {stakes.map(([x, , z], i) => (
+        <group key={i} position={[x, 0, z]}>
+          <Cyl p={[0, 0.6, 0]} radius={0.05} h={1.2} m={mat.white} low />
+          <Cyl p={[0, 1.15, 0]} radius={0.06} h={0.18} m={stakeMat} low cast={false} />
+        </group>
       ))}
-      <SolarField origin={SOLAR_ORIGIN} rows={5} cols={8} />
-      <WaterPlant position={WATER} />
-      <FuelTruck position={[-27, 0, -15]} />
-      <Fence min={[-36, -41]} max={[60, 23]} />
-      <FloodMast position={[-34, 0, 21]} yaw={-2.4} />
-      <FloodMast position={[58, 0, 21]} yaw={2.4} />
-      <FloodMast position={[-34, 0, -39]} yaw={-0.8} />
-      <FloodMast position={[58, 0, -39]} yaw={0.8} />
-      {CREW.map(([x, z, yaw], i) => (
-        <Person key={i} position={[x, 0.2, z]} yaw={yaw} />
-      ))}
-      <Poles line={LINE_MINE} />
-      <Poles line={LINE_TOWN} />
+      {/* tripod and surveyors */}
+      <group position={[-2, 0.2, 9]}>
+        {[0, 2.1, 4.2].map(a => (
+          <B key={a} p={[Math.cos(a) * 0.3, 0.7, Math.sin(a) * 0.3]} s={[0.04, 1.45, 0.04]} r={[Math.sin(a) * 0.22, 0, -Math.cos(a) * 0.22]} m={mat.dark} />
+        ))}
+        <B p={[0, 1.45, 0]} s={[0.25, 0.2, 0.3]} m={mat.warn} />
+      </group>
+      <Person position={[-2.8, 0.2, 9.6]} yaw={1.2} />
+      <Person position={[12, 0.2, -6]} yaw={-2} />
+    </group>
+  );
+}
+
+/**
+ * The full site. `stage` builds it up for the "How it works" renders:
+ * 1 survey · 2 deploy · 3 connect · 4 operate · 5 evolve (default: everything).
+ */
+export function Site({ stage = 5 }: { stage?: number }) {
+  return (
+    <group>
+      {stage === 1 && <SurveyMarks />}
+      {stage >= 2 && (
+        <>
+          {GENSETS.map((p, i) => (
+            <Genset key={i} position={p} />
+          ))}
+          <FuelTank position={[-11, 0, -12.5]} />
+          <FuelTank position={[-11, 0, -17]} />
+          <FuelTruck position={[-27, 0, -15]} />
+          <Fence min={[-36, -41]} max={[60, 23]} />
+          <FloodMast position={[-34, 0, 21]} yaw={-2.4} />
+          <FloodMast position={[58, 0, 21]} yaw={2.4} />
+          <FloodMast position={[-34, 0, -39]} yaw={-0.8} />
+          <FloodMast position={[58, 0, -39]} yaw={0.8} />
+          {CREW.map(([x, z, yaw], i) => (
+            <Person key={i} position={[x, 0.2, z]} yaw={yaw} />
+          ))}
+        </>
+      )}
+      {stage >= 3 && (
+        <>
+          <Switchgear position={SWITCHGEAR} />
+          <Transformer position={TRANSFORMER} />
+          <Poles line={LINE_MINE} />
+          <Poles line={LINE_TOWN} />
+        </>
+      )}
+      {stage >= 5 && (
+        <>
+          {BATTERIES.map((p, i) => (
+            <Battery key={i} position={p} index={i} />
+          ))}
+          <SolarField origin={SOLAR_ORIGIN} rows={5} cols={8} />
+          <WaterPlant position={WATER} />
+        </>
+      )}
       <Mine />
       <Town />
       <Trees />
       <Hills />
       <Ground />
-      <Flows />
+      {stage >= 3 && <Flows stage={stage} />}
     </group>
   );
 }

@@ -112,9 +112,10 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>) {
             scrollTrigger: { trigger: '.stats', start: 'top 85%', once: true }
           });
 
-          // ---- How it works: figure 02 is drawn stage by stage (pinned and scrubbed on desktop) ----
+          // ---- How it works: five renders of the same site, built up stage by stage (pinned and scrubbed on desktop) ----
           const how = q('.how')[0] as HTMLElement;
           const chapterEls = q('.chapter');
+          const shots = q('.how-shot');
           const stageNum = q('.stage-num')[0] as HTMLElement | undefined;
           if (desktop) how.classList.add('is-pinned');
 
@@ -123,7 +124,7 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>) {
             defaults: { ease: 'power1.inOut' },
             scrollTrigger: desktop
               ? { trigger: how, start: 'top top', end: '+=3400', pin: true, scrub: 0.6, anticipatePin: 1 }
-              : { trigger: '.how-art', start: 'top 80%', end: 'bottom 30%', scrub: 0.6 },
+              : { trigger: '.how-shots', start: 'top 75%', end: 'bottom 25%', scrub: 0.6 },
             onUpdate: () => {
               if (!stageNum) return;
               const stage = String(Math.min(5, Math.floor(tl.progress() * 5) + 1)).padStart(2, '0');
@@ -131,25 +132,16 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>) {
             }
           });
 
-          tl.addLabel('survey', marks[0])
-            .from('.st-survey .st-draw', { drawSVG: 0, duration: 0.6, stagger: 0.04 }, 'survey')
-            .from('.st-survey text, .st-survey rect[fill^="url"], .st-pads', { autoAlpha: 0, duration: 0.3 }, 'survey+=0.3');
-          tl.addLabel('deploy', marks[1])
-            .from('.st-tank rect, .st-tank path, .st-unit rect, .st-unit path', { drawSVG: 0, duration: 0.5, stagger: 0.015 }, 'deploy')
-            .to('.st-pads', { autoAlpha: 0.35, duration: 0.3 }, 'deploy+=0.4');
-          tl.addLabel('connect', marks[2])
-            .from('.st-connect .st-draw', { drawSVG: 0, duration: 0.4, stagger: 0.05 }, 'connect')
-            .from('.st-xfmr rect, .st-xfmr path', { drawSVG: 0, duration: 0.4 }, 'connect+=0.2')
-            .from('.st-poles .st-draw', { drawSVG: 0, duration: 0.3, stagger: 0.1 }, 'connect+=0.4')
-            .from('.st-line', { drawSVG: 0, duration: 0.4 }, 'connect+=0.55');
-          tl.addLabel('operate', marks[3])
-            .from('.st-callout path', { drawSVG: 0, duration: 0.3, stagger: 0.1 }, 'operate')
-            .from('.st-callout circle, .st-callout text', { autoAlpha: 0, duration: 0.3, stagger: 0.03 }, 'operate+=0.15');
-          tl.addLabel('evolve', marks[4])
-            .from('.st-panel path', { drawSVG: 0, duration: 0.5, stagger: 0.02 }, 'evolve')
-            .from('.st-bess rect, .st-bess path:not(.st-tie)', { drawSVG: 0, duration: 0.4 }, 'evolve+=0.3')
-            .from('.st-bess text, .st-tie', { autoAlpha: 0, duration: 0.2 }, 'evolve+=0.6')
-            .to({}, { duration: 0.5 });
+          // each stage fades in over the previous one, settling from a slight zoom
+          gsap.set(shots, { autoAlpha: (i: number) => (i === 0 ? 1 : 0) });
+          shots.forEach((shot, i) => {
+            if (i === 0) {
+              tl.fromTo(shot, { scale: 1.04 }, { scale: 1, duration: 0.8, ease: 'none' }, 0);
+              return;
+            }
+            tl.fromTo(shot, { autoAlpha: 0, scale: 1.04 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power1.out' }, marks[i] - 0.15);
+          });
+          tl.to({}, { duration: 0.6 }, marks[4]);
 
           if (desktop) {
             gsap.set(chapterEls, { autoAlpha: (i: number) => (i === 0 ? 1 : 0), y: (i: number) => (i === 0 ? 0 : 16) });

@@ -428,14 +428,21 @@ export function FuelTruck({ position, yaw = 0 }: { position: V3; yaw?: number })
 // ---------- crew member (hard hat, high-visibility vest) ----------
 const vest = new THREE.MeshStandardMaterial({ color: '#ff7a1a', roughness: 0.6 });
 const skin = new THREE.MeshStandardMaterial({ color: '#6b4630', roughness: 0.8 });
+const limb = new THREE.CapsuleGeometry(1, 1, 4, 10);
+const Capsule = ({ p, r, len, m, rot }: { p: V3; r: number; len: number; m: THREE.Material; rot?: V3 }) => (
+  <mesh position={p} rotation={rot} scale={[r, len / 2, r]} geometry={limb} material={m} castShadow />
+);
 export function Person({ position, yaw = 0 }: { position: V3; yaw?: number }) {
   return (
     <group position={position} rotation={[0, yaw, 0]}>
-      <B p={[-0.1, 0.43, 0]} s={[0.15, 0.86, 0.18]} m={mat.navy} />
-      <B p={[0.1, 0.43, 0]} s={[0.15, 0.86, 0.18]} m={mat.navy} />
-      <B p={[0, 1.18, 0]} s={[0.44, 0.64, 0.26]} m={vest} />
-      <mesh position={[0, 1.62, 0]} scale={0.13} geometry={geo.sphere} material={skin} castShadow />
-      <mesh position={[0, 1.7, 0]} scale={[0.16, 0.1, 0.16]} geometry={geo.sphere} material={mat.white} castShadow />
+      <Capsule p={[-0.1, 0.46, 0]} r={0.075} len={0.62} m={mat.navy} />
+      <Capsule p={[0.1, 0.46, 0]} r={0.075} len={0.62} m={mat.navy} />
+      <Capsule p={[0, 1.16, 0]} r={0.19} len={0.36} m={vest} />
+      <Capsule p={[-0.25, 1.12, 0.02]} r={0.06} len={0.46} m={vest} rot={[0.15, 0, 0.12]} />
+      <Capsule p={[0.25, 1.12, 0.02]} r={0.06} len={0.46} m={vest} rot={[0.15, 0, -0.12]} />
+      <mesh position={[0, 1.6, 0]} scale={0.12} geometry={geo.sphere} material={skin} castShadow />
+      <mesh position={[0, 1.67, 0]} scale={[0.14, 0.09, 0.15]} geometry={geo.sphere} material={mat.white} castShadow />
+      <mesh position={[0, 1.65, 0]} scale={[0.17, 0.015, 0.18]} geometry={geo.cyl} material={mat.white} />
     </group>
   );
 }

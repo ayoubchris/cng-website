@@ -1,9 +1,10 @@
-import { Component, lazy, Suspense, useRef, type ReactNode } from 'react';
+import { Component, lazy, Suspense, useRef, type CSSProperties, type ReactNode } from 'react';
 import SplitText from './components/reactbits/SplitText';
 import ScrollReveal from './components/reactbits/ScrollReveal';
 import { Bolt, Check, Drop, Sun, Wrench } from './components/Icons';
-import { storySvg } from './art/story';
 import { COLORS } from './hero3d/state';
+import { hubSvg } from './art/hub';
+import { usePageMotion, useSmoothScroll } from './useMotion';
 
 const HeroScene = lazy(() => import('./hero3d/HeroScene'));
 
@@ -17,8 +18,6 @@ class SceneBoundary extends Component<{ children: ReactNode }, { failed: boolean
     return this.state.failed ? null : this.props.children;
   }
 }
-import { hubSvg } from './art/hub';
-import { usePageMotion, useSmoothScroll } from './useMotion';
 
 /** Section heading with the React Bits SplitText reveal (masked rise, once). */
 const Heading = ({ text, light = false }: { text: string; light?: boolean }) => (
@@ -36,17 +35,24 @@ const Heading = ({ text, light = false }: { text: string; light?: boolean }) => 
   />
 );
 
-const Label = ({ children, light = false, index }: { children: ReactNode; light?: boolean; index?: string }) => (
+/** Section eyebrow: a small frosted chip, like the callouts in the 3D scene. */
+const Label = ({ children, light = false, index, color }: { children: ReactNode; light?: boolean; index?: string; color?: string }) => (
   <div className={`label${light ? ' on-dark' : ''}`} data-reveal>
+    <i className="label-dot" style={color ? { background: color, boxShadow: `0 0 10px ${color}` } : undefined} />
     {index && <span className="label-index">{index}</span>}
     {children}
   </div>
 );
 
+/** Renders of the 3D models (made with the dev-only render studio, public/renders/). */
+const render = (name: string) => `renders/${name}.webp`;
+
 const services = [
   {
     icon: Bolt,
     color: COLORS.diesel,
+    img: 'svc-power',
+    alt: 'Three containerized generator sets with fuel storage and a cable bus',
     title: 'Power rental',
     body: 'Containerized generator sets, synchronized into complete plants with transformers, switchgear and fuel storage. Delivered, installed and commissioned by CNG.',
     points: ['Prime and standby power', 'Utility and grid support', 'Fast mobilization from our hub']
@@ -54,6 +60,8 @@ const services = [
   {
     icon: Wrench,
     color: COLORS.grid,
+    img: 'svc-om',
+    alt: 'A CNG crew at work beside a containerized generator set',
     title: 'Operations & maintenance',
     body: 'Our own crews run the plant and keep it available, with preventive maintenance and spares held close to your site.',
     points: ['Day-and-night operation', 'Spares and crews on call', 'One point of accountability']
@@ -61,6 +69,8 @@ const services = [
   {
     icon: Sun,
     color: COLORS.solar,
+    img: 'svc-hybrid',
+    alt: 'A solar array cabled to two battery storage containers',
     title: 'Hybrid solar + storage',
     body: 'Solar and batteries alongside the gensets to cut fuel use and fuel-truck dependence, without giving up reliability.',
     points: ['Added to existing plants', 'Lower fuel consumption', 'Controls that balance every source']
@@ -68,6 +78,8 @@ const services = [
   {
     icon: Drop,
     color: COLORS.water,
+    img: 'svc-water',
+    alt: 'A containerized water treatment plant with two storage tanks',
     title: 'Water technology',
     body: 'Reverse osmosis, wastewater treatment and water-from-air systems for sites and critical public services.',
     points: ['Treatment for remote sites', 'Wastewater systems', 'Supply for public services']
@@ -214,9 +226,9 @@ export default function App() {
               ['[X]', 'Countries served'],
               ['[XX]+', 'Years of operating experience'],
               ['[XXX]', 'Engineers & field staff']
-            ].map(([n, l]) => (
+            ].map(([n, l], i) => (
               <div key={l} className="stat" data-reveal>
-                <span className="stat-rule" />
+                <span className="stat-rule" style={{ background: [COLORS.diesel, COLORS.solar, COLORS.storage, COLORS.grid][i] }} />
                 <div className="stat-num">{n}</div>
                 <div className="stat-label">{l}</div>
               </div>
@@ -227,23 +239,27 @@ export default function App() {
         {/* Services */}
         <section id="services" className="section">
           <div className="container">
-            <Label index="01">Services</Label>
+            <Label index="01" color={COLORS.diesel}>Services</Label>
             <Heading text="Power that arrives ready to run, and stays that way" />
             <p className="lead narrow" data-reveal>Rental and operations are our core. Hybrid and water extend what a site can do.</p>
             <div className="services">
-              {services.map(({ icon: Icon, title, body, points }, i) => (
-                <article key={title} className="service" data-reveal>
-                  <div className="service-top">
-                    <span className="icon-box"><Icon /></span>
-                    <span className="service-index">{String(i + 1).padStart(2, '0')}</span>
+              {services.map(({ icon: Icon, color, img, alt, title, body, points }, i) => (
+                <article key={title} className="service" style={{ '--c': color } as CSSProperties} data-reveal>
+                  <div className="service-media">
+                    <img src={render(img)} alt={alt} loading="lazy" decoding="async" width={1600} height={1100} />
                   </div>
-                  <h3 className="h3">{title}</h3>
-                  <p className="body">{body}</p>
-                  <ul className="checks">
-                    {points.map(p => (
-                      <li key={p}><Check width={16} height={16} />{p}</li>
-                    ))}
-                  </ul>
+                  <div className="service-body">
+                    <div className="service-top">
+                      <span className="service-chip"><Icon width={15} height={15} />{String(i + 1).padStart(2, '0')}</span>
+                    </div>
+                    <h3 className="h3">{title}</h3>
+                    <p className="body">{body}</p>
+                    <ul className="checks">
+                      {points.map(p => (
+                        <li key={p}><Check width={15} height={15} />{p}</li>
+                      ))}
+                    </ul>
+                  </div>
                 </article>
               ))}
             </div>
@@ -255,7 +271,7 @@ export default function App() {
           <div className="how-pin">
             <div className="container how-grid">
               <div className="how-text">
-                <Label index="02">How it works</Label>
+                <Label index="02" color={COLORS.grid}>How it works</Label>
                 <h2 className="h2 how-title">From survey to a plant that runs</h2>
                 <ol className="chapters">
                   {chapters.map((c, i) => (
@@ -269,12 +285,24 @@ export default function App() {
                   ))}
                 </ol>
               </div>
-              <figure className="how-figure sheet">
-                <figcaption className="fig-head">
-                  <span>Fig. 02</span>
-                  <span>Plant elevation · stage <span className="stage-num">01</span> of 05</span>
-                </figcaption>
-                <div className="how-art" dangerouslySetInnerHTML={{ __html: storySvg }} />
+              <figure className="how-figure">
+                <div className="how-shots">
+                  {chapters.map((c, i) => (
+                    <img
+                      key={c.title}
+                      className="how-shot"
+                      src={render(`stage-${i + 1}`)}
+                      alt={`Stage ${i + 1}, ${c.title}: ${c.body}`}
+                      loading="lazy"
+                      decoding="async"
+                      width={1800}
+                      height={1125}
+                    />
+                  ))}
+                  <figcaption className="how-badge">
+                    <i />Stage <span className="stage-num">01</span> / 05
+                  </figcaption>
+                </div>
                 <div className="how-rail" aria-hidden="true">
                   <span className="how-fill" />
                 </div>
@@ -284,19 +312,19 @@ export default function App() {
         </section>
 
         {/* Who we serve: sticky "CNG powers ___" with the word changing per card */}
-        <section id="sectors" className="section alt">
+        <section id="sectors" className="section afternoon">
           <div className="container sectors">
             <div className="sectors-sticky">
-              <Label index="03">Who we serve</Label>
+              <Label index="03" color={COLORS.solar}>Who we serve</Label>
               <p className="powers" aria-hidden="true">
                 CNG powers <span className="nowrap"><span className="powers-word">{sectors[0].word}</span>.</span>
               </p>
               <p className="lead" data-reveal>One operator for the sites that can't afford to stop.</p>
             </div>
             <div className="sector-list">
-              {sectors.map(s => (
+              {sectors.map((s, i) => (
                 <article key={s.title} className="card sector" data-word={s.word}>
-                  <div className="kicker">CNG powers {s.word}.</div>
+                  <div className="kicker"><span className="sector-num">{String(i + 1).padStart(2, '0')}</span>CNG powers {s.word}.</div>
                   <h3 className="h3">{s.title}</h3>
                   <p className="body">{s.body}</p>
                   <ul className="checks">
@@ -311,13 +339,13 @@ export default function App() {
         </section>
 
         {/* Why CNG */}
-        <section id="company" className="section">
+        <section id="company" className="section dusk">
           <div className="container">
-            <Label index="04">Why CNG</Label>
-            <Heading text="Built for the hardest sites" />
+            <Label index="04" color={COLORS.diesel} light>Why CNG</Label>
+            <Heading text="Built for the hardest sites" light />
             <div className="reasons">
               {reasons.map((r, i) => (
-                <div key={r.title} className="reason" data-reveal>
+                <div key={r.title} className="reason" style={{ '--c': [COLORS.diesel, COLORS.solar, COLORS.storage, COLORS.grid][i] } as CSSProperties} data-reveal>
                   <span className="reason-rule" />
                   <div className="reason-num">{String(i + 1).padStart(2, '0')}</div>
                   <h3 className="h3">{r.title}</h3>
@@ -329,12 +357,12 @@ export default function App() {
         </section>
 
         {/* Footprint: hub-and-spoke, no place names */}
-        <section id="footprint" className="section alt">
+        <section id="footprint" className="section evening">
           <div className="container split">
             <div className="split-left">
-              <Label index="05">Our footprint</Label>
-              <Heading text="A hub close to every site" />
-              <p className="lead" data-reveal>
+              <Label index="05" color={COLORS.storage} light>Our footprint</Label>
+              <Heading text="A hub close to every site" light />
+              <p className="lead on-dark" data-reveal>
                 Our hub-and-spoke model keeps equipment, spares and crews within reach of every plant we run. We are
                 expanding across West Africa and beyond.
               </p>
@@ -347,7 +375,7 @@ export default function App() {
                 ))}
               </dl>
             </div>
-            <figure className="hub-figure sheet">
+            <figure className="hub-figure" data-reveal>
               <figcaption className="fig-head">
                 <span>Fig. 03</span>
                 <span>Hub-and-spoke operating model</span>
@@ -358,12 +386,12 @@ export default function App() {
         </section>
 
         {/* Projects: photo-ready placeholders */}
-        <section id="projects" className="section">
+        <section id="projects" className="section night">
           <div className="container">
             <div className="projects-head">
               <div>
-                <Label index="06">Projects</Label>
-                <Heading text="Proof in the field" />
+                <Label index="06" color={COLORS.grid} light>Projects</Label>
+                <Heading text="Proof in the field" light />
               </div>
               <a href="#projects" className="text-link big" data-reveal>View all projects →</a>
             </div>
@@ -388,6 +416,7 @@ export default function App() {
         <section id="contact" className="cta">
           <div className="container cta-row">
             <div className="cta-copy">
+              <Label color={COLORS.solar} light>Contact</Label>
               <Heading text="What will CNG power next?" light />
               <p className="lead on-dark" data-reveal>Talk to our team about your site, tender or partnership.</p>
             </div>

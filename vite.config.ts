@@ -1,10 +1,42 @@
-import { defineConfig } from 'vite'
+import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
+import { mkdirSync, writeFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+
+/**
+ * Dev-only: lets render.html (the render studio) save still images of the 3D scene
+ * into public/renders/. Not part of the production build.
+ */
+function renderStudio(): Plugin {
+  return {
+    name: 'cng-render-studio',
+    apply: 'serve',
+    configureServer(server) {
+      server.middlewares.use('/__save-render', (req, res) => {
+        const name = new URL(req.url ?? '', 'http://x').searchParams.get('name') ?? '';
+        if (req.method !== 'POST' || !/^[a-z0-9-]{1,40}$/.test(name)) {
+          res.statusCode = 400;
+          res.end('bad request');
+          return;
+        }
+        const chunks: Buffer[] = [];
+        req.on('data', c => chunks.push(c));
+        req.on('end', () => {
+          const dir = resolve(server.config.root, 'public/renders');
+          mkdirSync(dir, { recursive: true });
+          const buf = Buffer.concat(chunks);
+          writeFileSync(resolve(dir, `${name}.webp`), buf);
+          res.end(`saved ${name}.webp (${Math.round(buf.length / 1024)} KB)`);
+        });
+      });
+    }
+  };
+}
 
 // base './' keeps asset paths relative, so the build works on any host or sub-path.
 // PREVIEW=1 inlines the fonts into the CSS (for hosts that only allow same-document fonts).
 export default defineConfig({
   base: './',
-  plugins: [react()],
+  plugins: [react(), renderStudio()],
   build: process.env.PREVIEW ? { outDir: 'dist-preview', assetsInlineLimit: 1_000_000 } : {},
 })

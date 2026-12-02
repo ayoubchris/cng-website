@@ -58,9 +58,9 @@ export const cells = () =>
     256,
     128,
     c => {
-      c.fillStyle = '#0e1d36';
+      c.fillStyle = '#132b52';
       c.fillRect(0, 0, 256, 128);
-      c.strokeStyle = '#33507e';
+      c.strokeStyle = '#4570b0';
       c.lineWidth = 1;
       for (let x = 0; x <= 256; x += 21.33) {
         c.beginPath();

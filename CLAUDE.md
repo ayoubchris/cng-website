@@ -35,13 +35,16 @@
 - `src/App.tsx`: every section and all copy (header, hero, stats, solutions, on-site power, who we serve, how we work, footprint, projects, CTA, footer).
 - `src/useMotion.ts`: Lenis setup and every GSAP animation, one block per section.
 - `src/hero3d/`: the 3D hero, lazy-loaded. `HeroScene.tsx` (canvas, intro timeline, bloom/AO, DOM callouts), `world.tsx` (layout, power lines, mine, town, energy flows, sky, camera), `equipment.tsx` (genset, battery, switchgear, transformer, fuel tank, water plant, solar field, all procedural), `state.ts` (animation state + energy colours), `textures.ts` (canvas textures, no image downloads).
-- `src/art/diagram.ts` (Fig. 01 single-line diagram, currently unused), `story.ts` (Fig. 02 plant elevation, built in 5 stages), `hub.ts` (Fig. 03 hub-and-spoke plan): technical line drawings as SVG strings. `d-*`, `st-*`, `hub-*` classes are GSAP hooks. No SMIL loops.
+- **Design system "one day at the plant"** (`src/index.css`): sections run dawn (hero) → morning (statement, stats) → day (services, how it works) → afternoon (who we serve) → dusk (why CNG) → evening (footprint) → night (projects, contact, footer). Eyebrow labels are frosted chips with an energy-colour dot; cards are rounded glass (radius 18–24px); fonts Space Grotesk / Inter / JetBrains Mono (self-hosted).
+- **Render studio (dev only):** `render.html` + `src/render/studio.tsx` render stills of the 3D models; `npm run dev`, then open `/render.html` and use the "save" links. Images land in `public/renders/` (service product shots `svc-*.webp`, How it works stages `stage-1..5.webp`). A dev-only Vite plugin in `vite.config.ts` writes the files; nothing of the studio ships in the build.
+- `src/art/diagram.ts` (Fig. 01) and `story.ts` (Fig. 02 line drawing) are currently unused; How it works uses the stage renders.
+- `src/art/hub.ts` (Fig. 03 hub-and-spoke plan, shown in a white card on the evening section): SVG string; `hub-*` classes are GSAP hooks. No SMIL loops.
 - `src/components/Icons.tsx`: stroke icons. `src/components/reactbits/`: vendored React Bits (SplitText, ScrollReveal).
 - `src/index.css`: design tokens, layout and responsive rules.
 
 ## Key animations (keep them working)
 - Hero (3D, ~6 s intro): pre-dawn → gensets start (amber flows, fans spin) → power runs out on the lines (blue) and the mine lights up → sunrise, solar panels catch the light (gold) → batteries charge (teal) → town lights, water flows (aqua) → callouts appear. Camera dollies in, drifts slowly, rises as you scroll; rendering pauses off-screen. Reduced motion shows the final state, still. Services bar with energy-colour dots at the bottom.
-- How it works: pins on ≥960px; Fig. 02 is drawn stage by stage (survey, deploy, connect, operate, evolve) as you scroll, chapter text and stage counter follow. Scrubbed without pinning on mobile.
+- How it works: pins on ≥960px; the five stage renders (survey, deploy, connect, operate, evolve) crossfade as you scroll, chapter text, stage badge and energy-gradient rail follow. Scrubbed without pinning on mobile; reduced motion shows the finished plant.
 - Who we serve: "CNG powers ___." stays sticky and the word follows the card in view.
 - Footprint: Fig. 03 hub appears, spokes draw out.
 - Header hides on scroll down and shows on scroll up. Dashed lines fade in (drawing them would remove the dashes).
