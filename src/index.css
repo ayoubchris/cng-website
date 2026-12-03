@@ -270,8 +270,8 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
     linear-gradient(180deg, #f7f9fc 0%, #e7edf5 100%);
 }
 .service-media::after { content: ''; position: absolute; inset: auto 12% 0 12%; height: 2px; background: linear-gradient(90deg, transparent, var(--c), transparent); opacity: 0.8; }
-.service-media img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.16); transition: transform 0.9s var(--ease); }
-.service:hover .service-media img { transform: scale(1.22); }
+.service-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease); }
+.service:hover .service-media img { transform: scale(1.04); }
 .service-body { display: flex; flex-direction: column; gap: 12px; padding: 28px 32px 32px; }
 .service-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
 .service-chip {
@@ -315,7 +315,17 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 .how.is-pinned .chapters { display: grid; }
 .how.is-pinned .chapter { grid-area: 1 / 1; }
 .how.is-pinned .how-rail { display: block; }
-@media (max-width: 959px) { .how-grid { grid-template-columns: 1fr; gap: 40px; } .how-pin { padding: 88px 0; } }
+.chapter-shot { display: none; }
+@media (max-width: 959px) {
+  .how-grid { grid-template-columns: 1fr; gap: 40px; }
+  .how-pin { padding: 88px 0; }
+  /* phones and tablets: a vertical sequence of stage cards instead of the pinned figure */
+  .how-figure { display: none; }
+  .chapters { gap: 40px; }
+  .chapter { flex-wrap: wrap; gap: 14px 16px; }
+  .chapter-shot { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--line); box-shadow: var(--shadow); }
+  .chapter > div { flex: 1 1 0; min-width: 0; }
+}
 
 /* Afternoon: who we serve */
 .afternoon { background: linear-gradient(180deg, var(--day) 0%, var(--afternoon) 100%); }
@@ -394,7 +404,9 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
     radial-gradient(45% 70% at 10% 120%, rgba(255, 154, 46, 0.3), transparent 62%),
     radial-gradient(40% 70% at 50% 135%, rgba(31, 224, 192, 0.22), transparent 62%),
     radial-gradient(45% 70% at 92% 120%, rgba(61, 155, 255, 0.32), transparent 62%),
-    linear-gradient(180deg, var(--night) 0%, #060f21 100%);
+    linear-gradient(180deg, var(--night) 0%, rgba(8, 20, 40, 0.62) 28%, rgba(6, 15, 33, 0.72) 100%),
+    var(--cta-bg, none) 55% 60% / cover no-repeat,
+    #060f21;
 }
 .cta::before {
   content: ''; position: absolute; inset: 0; pointer-events: none;

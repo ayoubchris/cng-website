@@ -120,38 +120,47 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>) {
             scrollTrigger: { trigger: '.stats', start: 'top 85%', once: true }
           });
 
-          // ---- How it works: five renders of the same site, built up stage by stage (pinned and scrubbed on desktop) ----
+          // ---- How it works ----
+          // Desktop: the section locks and the five stage renders build the site up as you scroll.
+          // Phones: no locking (it fought the scroll); each stage is its own card that settles in as it arrives.
           const how = q('.how')[0] as HTMLElement;
           const chapterEls = q('.chapter');
           const shots = q('.how-shot');
           const stageNum = q('.stage-num')[0] as HTMLElement | undefined;
-          if (desktop) how.classList.add('is-pinned');
 
-          const marks = [0, 1, 2, 3, 4];
-          const tl = gsap.timeline({
-            defaults: { ease: 'power1.inOut' },
-            scrollTrigger: desktop
-              ? { trigger: how, start: 'top top', end: '+=3400', pin: true, scrub: 0.6, anticipatePin: 1 }
-              : { trigger: '.how-shots', start: 'top 75%', end: 'bottom 25%', scrub: 0.6 },
-            onUpdate: () => {
-              if (!stageNum) return;
-              const stage = String(Math.min(5, Math.floor(tl.progress() * 5) + 1)).padStart(2, '0');
-              if (stageNum.textContent !== stage) stageNum.textContent = stage;
-            }
-          });
-
-          // each stage fades in over the previous one, settling from a slight zoom
-          gsap.set(shots, { autoAlpha: (i: number) => (i === 0 ? 1 : 0) });
-          shots.forEach((shot, i) => {
-            if (i === 0) {
-              tl.fromTo(shot, { scale: 1.04 }, { scale: 1, duration: 0.8, ease: 'none' }, 0);
-              return;
-            }
-            tl.fromTo(shot, { autoAlpha: 0, scale: 1.04 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power1.out' }, marks[i] - 0.15);
-          });
-          tl.to({}, { duration: 0.6 }, marks[4]);
+          if (!desktop) {
+            gsap.set(chapterEls, { autoAlpha: 0, y: 24 });
+            ScrollTrigger.batch(chapterEls, {
+              start: 'top 88%',
+              once: true,
+              onEnter: batch => gsap.to(batch, { autoAlpha: 1, y: 0, stagger: 0.1, duration: 0.8, ease: EASE })
+            });
+          }
 
           if (desktop) {
+            how.classList.add('is-pinned');
+            const marks = [0, 1, 2, 3, 4];
+            const tl = gsap.timeline({
+              defaults: { ease: 'power1.inOut' },
+              scrollTrigger: { trigger: how, start: 'top top', end: '+=3400', pin: true, scrub: 0.6, anticipatePin: 1 },
+              onUpdate: () => {
+                if (!stageNum) return;
+                const stage = String(Math.min(5, Math.floor(tl.progress() * 5) + 1)).padStart(2, '0');
+                if (stageNum.textContent !== stage) stageNum.textContent = stage;
+              }
+            });
+
+            // each stage fades in over the previous one, settling from a slight zoom
+            gsap.set(shots, { autoAlpha: (i: number) => (i === 0 ? 1 : 0) });
+            shots.forEach((shot, i) => {
+              if (i === 0) {
+                tl.fromTo(shot, { scale: 1.04 }, { scale: 1, duration: 0.8, ease: 'none' }, 0);
+                return;
+              }
+              tl.fromTo(shot, { autoAlpha: 0, scale: 1.04 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power1.out' }, marks[i] - 0.15);
+            });
+            tl.to({}, { duration: 0.6 }, marks[4]);
+
             gsap.set(chapterEls, { autoAlpha: (i: number) => (i === 0 ? 1 : 0), y: (i: number) => (i === 0 ? 0 : 16) });
             chapterEls.forEach((el, i) => {
               if (i === 0) return;

@@ -71,7 +71,7 @@ const services = [
     icon: Bolt,
     color: COLORS.diesel,
     img: 'svc-power',
-    alt: 'Three containerized generator sets with fuel storage and a cable bus',
+    alt: 'A row of containerized generator sets at sunrise, cabled to the plant bus',
     title: 'Power rental',
     body: 'Containerized generator sets, synchronized into complete plants with transformers, switchgear and fuel storage. Delivered, installed and commissioned by CNG.',
     points: ['Prime and standby power', 'Utility and grid support', 'Fast mobilization from our hub']
@@ -80,7 +80,7 @@ const services = [
     icon: Wrench,
     color: COLORS.grid,
     img: 'svc-om',
-    alt: 'A CNG crew at work beside a containerized generator set',
+    alt: 'Generator sets running at night under the site floodlights',
     title: 'Operations & maintenance',
     body: 'Our own crews run the plant and keep it available, with preventive maintenance and spares held close to your site.',
     points: ['Day-and-night operation', 'Spares and crews on call', 'One point of accountability']
@@ -89,7 +89,7 @@ const services = [
     icon: Sun,
     color: COLORS.solar,
     img: 'svc-hybrid',
-    alt: 'A solar array cabled to two battery storage containers',
+    alt: 'Battery storage containers beside a solar field',
     title: 'Hybrid solar + storage',
     body: 'Solar and batteries alongside the gensets to cut fuel use and fuel-truck dependence, without giving up reliability.',
     points: ['Added to existing plants', 'Lower fuel consumption', 'Controls that balance every source']
@@ -98,7 +98,7 @@ const services = [
     icon: Drop,
     color: COLORS.water,
     img: 'svc-water',
-    alt: 'A containerized water treatment plant with two storage tanks',
+    alt: 'A containerized water treatment plant and storage tanks beyond a solar field',
     title: 'Water technology',
     body: 'Reverse osmosis, wastewater treatment and water-from-air systems for sites and critical public services.',
     points: ['Treatment for remote sites', 'Wastewater systems', 'Supply for public services']
@@ -291,6 +291,16 @@ export default function App() {
                 <ol className="chapters">
                   {chapters.map((c, i) => (
                     <li key={c.title} className="chapter">
+                      {/* phones show each stage as its own card; desktop uses the pinned figure instead */}
+                      <img
+                        className="chapter-shot"
+                        src={render(`stage-${i + 1}`)}
+                        alt={`Stage ${i + 1}, ${c.title}: ${c.body}`}
+                        loading="lazy"
+                        decoding="async"
+                        width={1800}
+                        height={1125}
+                      />
                       <span className="chapter-num">{String(i + 1).padStart(2, '0')}</span>
                       <div>
                         <h3 className="h3">{c.title}</h3>
@@ -428,7 +438,7 @@ export default function App() {
         </section>
 
         {/* CTA */}
-        <section id="contact" className="cta">
+        <section id="contact" className="cta" style={{ '--cta-bg': `url(${render('night')})` } as CSSProperties}>
           <div className="container cta-row">
             <div className="cta-copy">
               <Label color={COLORS.solar} light>Contact</Label>
