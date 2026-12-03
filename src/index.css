@@ -201,6 +201,12 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 .hero3d-copy { max-width: 540px; pointer-events: auto; }
 .hero3d .hero-title { color: #fff; margin: 22px 0 24px; }
 .hero3d .hero-line.accent { background: var(--energy); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: 0.06em; }
+/* rolling word: each word rises out of a mask; the gradient is set per word so it always spans the word */
+.hero-roll { white-space: nowrap; }
+.roll-mask { display: inline-block; overflow: hidden; vertical-align: bottom; padding: 0.04em 0.06em 0.24em 0; margin-bottom: -0.24em; }
+.roll-word, .roll-dot { display: inline-block; background: var(--energy); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.roll-dot { background: #3d9bff; -webkit-background-clip: text; background-clip: text; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .hero3d .hero-sub { color: #d5deea; }
 .hero3d-services { position: absolute; inset: auto 0 0 0; border-top: 1px solid rgba(255, 255, 255, 0.14); background: rgba(4, 13, 31, 0.42); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
 .hs-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
@@ -310,7 +316,8 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 .how-badge i { width: 7px; height: 7px; border-radius: 50%; background: var(--blue-bright); box-shadow: 0 0 10px var(--blue-bright); }
 .how-rail { display: none; position: relative; height: 3px; border-radius: 3px; background: rgba(10, 37, 64, 0.1); margin-top: 18px; overflow: hidden; }
 .how-fill { position: absolute; inset: 0; background: var(--energy); transform-origin: 0 50%; }
-.how.is-pinned .how-pin { height: 100vh; padding: 68px 0 0; display: flex; align-items: center; }
+.how.is-pinned .how-pin { padding: 88px 0; }
+.pin-spacer:has(> .how) { background: var(--day); }
 .how.is-pinned .how-grid { width: 100%; }
 .how.is-pinned .chapters { display: grid; }
 .how.is-pinned .chapter { grid-area: 1 / 1; }

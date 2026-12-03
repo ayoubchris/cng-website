@@ -108,6 +108,9 @@ const services = [
   }
 ];
 
+// Hero headline: "CNG powers ___." The first word is the tagline and the one it settles back on.
+const heroWords = ['progress', 'cities', 'mines', 'concerts', 'industry'];
+
 const chapters = [
   { title: 'Survey', body: 'Load study and site survey: where the plant goes, what it must carry and how it ties in.' },
   { title: 'Deploy', body: 'Generator sets and fuel storage arrive from our regional hub and are set on prepared pads.' },
@@ -196,8 +199,15 @@ export default function App() {
             <div className="hero3d-copy">
               <div className="label on-dark hero-label">Power &amp; water infrastructure</div>
               <h1 className="hero-title">
-                <span className="hero-line">CNG powers</span>
-                <span className="hero-line accent">progress.</span>
+                <span className="sr-only">CNG powers progress.</span>
+                <span className="hero-line" aria-hidden="true">CNG powers</span>
+                {/* the word rolls through what CNG powers, and comes back to "progress" */}
+                <span className="hero-line hero-roll" aria-hidden="true">
+                  <span className="roll-mask">
+                    <span className="roll-word" data-words={heroWords.join(',')}>{heroWords[0]}</span>
+                  </span>
+                  <span className="roll-dot">.</span>
+                </span>
               </h1>
               <p className="lead on-dark hero-sub">
                 Containerized power plants, delivered, run and maintained by our own crews. Ready when the grid isn't.

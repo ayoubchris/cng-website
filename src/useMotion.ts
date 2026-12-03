@@ -95,6 +95,24 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>) {
             .from('.hero-sub, .hero-actions', { y: 16, autoAlpha: 0, stagger: 0.1, duration: 0.9 }, 0.8)
             .from('.hs-cell', { autoAlpha: 0, y: 12, duration: 0.7, stagger: 0.12 }, 1.4);
 
+          // "CNG powers ___.": a calm word roll, each word held a few seconds, looping back to "progress"
+          const roll = q('.roll-word')[0] as HTMLElement | undefined;
+          const words = roll?.dataset.words?.split(',') ?? [];
+          if (roll && words.length > 1) {
+            const loop = gsap.timeline({ repeat: -1, delay: 1.6 });
+            words.forEach((_, k) => {
+              const next = words[(k + 1) % words.length];
+              loop
+                .to(roll, { yPercent: -110, autoAlpha: 0, duration: 0.45, ease: 'power2.in' }, '+=2.4')
+                .add(() => {
+                  roll.textContent = next;
+                })
+                .fromTo(roll, { yPercent: 110, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.7, ease: 'power3.out', immediateRender: false });
+            });
+            // no need to keep rolling once the hero is off screen
+            ScrollTrigger.create({ trigger: '.hero3d', start: 'top bottom', end: 'bottom top', onToggle: s => (s.isActive ? loop.resume() : loop.pause()) });
+          }
+
           // the hero film eases in slightly as you scroll away from it
           gsap.to('.hero-video', {
             scale: 1.06,
@@ -142,7 +160,17 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>) {
             const marks = [0, 1, 2, 3, 4];
             const tl = gsap.timeline({
               defaults: { ease: 'power1.inOut' },
-              scrollTrigger: { trigger: how, start: 'top top', end: '+=3400', pin: true, scrub: 0.6, anticipatePin: 1 },
+              // the section keeps its natural height and locks when it is centred in the screen,
+              // so no empty band appears above or below it on tall screens
+              scrollTrigger: {
+                trigger: how,
+                start: () => (how.offsetHeight >= window.innerHeight ? 'top top' : 'center center'),
+                end: '+=3400',
+                pin: true,
+                scrub: 0.6,
+                anticipatePin: 1,
+                invalidateOnRefresh: true
+              },
               onUpdate: () => {
                 if (!stageNum) return;
                 const stage = String(Math.min(5, Math.floor(tl.progress() * 5) + 1)).padStart(2, '0');
