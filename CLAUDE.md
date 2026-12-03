@@ -10,6 +10,7 @@
 
 ## Brand decisions (settled)
 - Name on the site: **CNG** (wordmark). Not "CNG Energies" or "CNG Energy".
+- Logo (v1.0, Dec 2026): Generator G symbol + custom stencil wordmark, as an inline SVG in `src/components/Logo.tsx`. It is navy on light; yellow `#FFC72C` symbol + white wordmark on dark (the header over the hero, and the footer). The favicon set is in `public/`. The source and rules are in `../brand/CNG-logo/` (read the guidelines PDF). Never redraw the logo, recolour it red, or add gradients to it.
 - Tagline: **"CNG powers progress."** The "CNG powers …" device repeats through the page ("CNG powers cities / mines / growth").
 - Domain: **cngpowers.com** (purchased). Contact address on the site: info@cngpowers.com. Email on the domain may not be set up yet.
 - Look: clean, light, corporate. Navy `#0A2540`, blue accent `#0B63CE`, green for status `#0E7A4D`, light grey sections `#F5F8FB`. Type: Space Grotesk (headings) + Inter (body), self-hosted via @fontsource.

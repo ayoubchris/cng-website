@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNod
 import SplitText from './components/reactbits/SplitText';
 import ScrollReveal from './components/reactbits/ScrollReveal';
 import { Bolt, Check, Drop, Sun, Wrench } from './components/Icons';
+import { Logo } from './components/Logo';
 import { COLORS } from './hero3d/state';
 import { hubSvg } from './art/hub';
 import { usePageMotion, useSmoothScroll } from './useMotion';
@@ -174,8 +175,7 @@ export default function App() {
       <header className="site-header">
         <div className="container header-row">
           <a href="#top" className="brand" aria-label="CNG home">
-            <span className="brand-mark"><Bolt width={18} height={18} strokeWidth={2} /></span>
-            <span className="brand-word">CNG</span>
+            <Logo />
           </a>
           <nav aria-label="Main" className="main-nav">
             <a href="#services">Services</a>
@@ -470,7 +470,7 @@ export default function App() {
         <div className="container">
           <div className="footer-grid">
             <div className="footer-brand">
-              <div className="brand-word">CNG</div>
+              <Logo title="CNG" />
               <p>CNG powers progress.</p>
               <a href="#top" className="text-link">[LinkedIn]</a>
             </div>
