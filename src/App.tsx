@@ -3,6 +3,8 @@ import SplitText from './components/reactbits/SplitText';
 import ScrollReveal from './components/reactbits/ScrollReveal';
 import { Bolt, Check, Drop, Sun, Wrench } from './components/Icons';
 import { Logo } from './components/Logo';
+import { BlackStart, ONLINE_EVENT, shouldBlackStart } from './components/BlackStart';
+import { SyncDial } from './components/SyncDial';
 import { COLORS } from './hero3d/state';
 import { hubSvg } from './art/hub';
 import { usePageMotion, useSmoothScroll } from './useMotion';
@@ -15,7 +17,7 @@ const ASSET_V = '2';
  * Plays once and holds on its final morning frame. Phones get a lighter 720p file.
  * Reduced motion: the final frame as a still, no video.
  */
-function HeroFilm() {
+function HeroFilm({ waitForOnline = false }: { waitForOnline?: boolean }) {
   const reduce = useMemo(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches, []);
   const [still, setStill] = useState(reduce);
   const ref = useRef<HTMLVideoElement>(null);
@@ -30,12 +32,19 @@ function HeroFilm() {
     v.setAttribute('playsinline', '');
     v.setAttribute('webkit-playsinline', '');
     // Low Power Mode / data saver refuse playback: show the finished morning frame instead of a play button
-    v.play()?.catch(() => setStill(true));
-  }, []);
+    const start = () => v.play()?.catch(() => setStill(true));
+    if (!waitForOnline) {
+      start();
+      return;
+    }
+    // during the black start the film waits on its first (night) frame, then switches on with the page
+    window.addEventListener(ONLINE_EVENT, start, { once: true });
+    return () => window.removeEventListener(ONLINE_EVENT, start);
+  }, [waitForOnline]);
 
   if (still) return <img className="hero-video" src={`media/hero-dawn-last.webp?v=${ASSET_V}`} alt="" />;
   return (
-    <video ref={ref} className="hero-video" poster={`media/hero-dawn-first.webp?v=${ASSET_V}`} autoPlay muted playsInline preload="auto" disablePictureInPicture>
+    <video ref={ref} className="hero-video" poster={`media/hero-dawn-first.webp?v=${ASSET_V}`} autoPlay={!waitForOnline} muted playsInline preload="auto" disablePictureInPicture>
       <source src={`media/hero-dawn-720.mp4?v=${ASSET_V}`} type="video/mp4" media="(max-width: 760px)" />
       <source src={`media/hero-dawn-1080.mp4?v=${ASSET_V}`} type="video/mp4" />
     </video>
@@ -160,16 +169,39 @@ const hubFacts = [
   ['Crews', 'Field teams mobilized from one base and kept on call.']
 ];
 
+/**
+ * Anatomy of a plant: the parts of the finished plant in the hero film's last frame.
+ * x / y are percentages of that 16:9 frame (hero-dawn-last.webp, 1920 × 1080).
+ */
+const anatomy = [
+  { key: 'gensets', color: COLORS.diesel, x: 37, y: 61, title: 'Generator sets', body: 'Containerized gensets, synchronized so many machines run as one steady supply.' },
+  { key: 'fuel', color: COLORS.diesel, x: 36, y: 46, title: 'Fuel storage', body: 'Bulk fuel held on site and topped up from our hub, so the plant never waits on a delivery.' },
+  { key: 'switch', color: COLORS.grid, x: 80, y: 50, title: 'Switchgear & transformer', body: 'Protection and step-up that tie the plant into your network safely.' },
+  { key: 'solar', color: COLORS.solar, x: 84, y: 43, title: 'Solar field', body: 'Added beside the gensets to cut fuel use during the day.' },
+  { key: 'storage', color: COLORS.storage, x: 95, y: 52, title: 'Battery storage', body: 'Stores solar for the evening and steadies the plant when the load jumps.' },
+  { key: 'lines', color: COLORS.grid, x: 33, y: 29, title: 'Power out', body: 'Delivered to your site, your mine or the grid, day and night.' }
+];
+
+// "CNG powers …" band: two rows that slide with the scroll
+const bandWords = [
+  ['mines', 'cities', 'factories', 'telecoms'],
+  ['hotels', 'banks', 'utilities', 'progress']
+];
+const bandColors = [COLORS.diesel, COLORS.solar, COLORS.storage, COLORS.grid];
+
 const projects = ['Power rental', 'Hybrid power', 'Water technology'];
 
 export default function App() {
   const root = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLElement>(null);
+  const blackStart = useMemo(shouldBlackStart, []);
   useSmoothScroll();
-  usePageMotion(root);
+  usePageMotion(root, { waitForOnline: blackStart });
 
   return (
     <div ref={root}>
+      <BlackStart active={blackStart} />
+      <SyncDial />
       <a className="skip-link" href="#main">Skip to content</a>
 
       <header className="site-header">
@@ -190,9 +222,9 @@ export default function App() {
 
       <main id="main">
         {/* Hero: photoreal film of a CNG site switching on at dawn. */}
-        <section id="top" className="hero3d" ref={heroRef}>
+        <section id="top" className="hero3d" data-chapter="Ignition" ref={heroRef}>
           <div className="hero3d-stage" aria-hidden="true">
-            <HeroFilm />
+            <HeroFilm waitForOnline={blackStart} />
           </div>
           <div className="hero3d-shade" aria-hidden="true" />
           <div className="container hero3d-inner">
@@ -232,7 +264,7 @@ export default function App() {
         </section>
 
         {/* Statement: words settle in as you scroll (React Bits ScrollReveal, no blur) */}
-        <section className="statement">
+        <section className="statement" data-chapter="Statement">
           <div className="container">
             <ScrollReveal
               baseOpacity={0.14}
@@ -244,6 +276,59 @@ export default function App() {
               We don't just rent generators. We run the plant: deliver it, connect it, operate it and keep it running, until your site is ready for what comes next.
             </ScrollReveal>
           </div>
+        </section>
+
+
+        {/* Anatomy of a plant: the camera moves in on each part (pinned on desktop) */}
+        <section id="anatomy" className="anatomy" data-chapter="Anatomy">
+          <div className="anatomy-pin">
+            <div className="container anatomy-head">
+              <Label color={COLORS.grid} light>Inside a CNG plant</Label>
+              <h2 className="h2 on-dark anatomy-title">Many machines. One steady supply.</h2>
+            </div>
+            <div className="anatomy-frame">
+              <div className="anatomy-layer">
+                <img src={`media/hero-dawn-last.webp?v=${ASSET_V}`} alt="A finished CNG plant: generator sets, fuel storage, switchgear, a solar field and battery storage" loading="lazy" decoding="async" width={1920} height={1080} />
+                {anatomy.map((a, i) => (
+                  <span key={a.key} className={a.x > 88 ? 'pin left' : 'pin'} style={{ left: `${a.x}%`, top: `${a.y}%`, '--c': a.color } as CSSProperties}>
+                    <i />
+                    <span className="pin-label">{String(i + 1).padStart(2, '0')}<span className="pin-name"> {a.title}</span></span>
+                  </span>
+                ))}
+              </div>
+              <div className="anatomy-caption">
+                <div className="ac-count"><span className="ac-num">01</span> / {String(anatomy.length).padStart(2, '0')}</div>
+                <ol className="ac-list">
+                  {anatomy.map((a, i) => (
+                    <li key={a.key} className="ac-item" style={{ '--c': a.color } as CSSProperties}>
+                      <span className="ac-index">{String(i + 1).padStart(2, '0')}</span>
+                      <div>
+                        <h3 className="h3">{a.title}</h3>
+                        <p className="body">{a.body}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* "CNG powers …": two rows of type that slide with the scroll (never on their own) */}
+        <section className="band" aria-label="What CNG powers">
+          {bandWords.map((row, r) => (
+            <div key={r} className={`band-row band-row-${r + 1}`} aria-hidden="true">
+              {[0, 1, 2].map(rep =>
+                row.map((w, i) => (
+                  <span key={`${rep}-${w}`} className={`band-word${(i + r) % 2 ? ' outline' : ''}`}>
+                    {w}
+                    <i style={{ background: bandColors[i], boxShadow: `0 0 18px ${bandColors[i]}` }} />
+                  </span>
+                ))
+              )}
+            </div>
+          ))}
+          <p className="sr-only">CNG powers mines, cities, factories, telecoms, hotels, banks, utilities and progress.</p>
         </section>
 
         {/* Stats (placeholders until real figures are supplied) */}
@@ -265,7 +350,7 @@ export default function App() {
         </section>
 
         {/* Services */}
-        <section id="services" className="section">
+        <section id="services" className="section" data-chapter="Services">
           <div className="container">
             <Label index="01" color={COLORS.diesel}>Services</Label>
             <Heading text="Power that arrives ready to run, and stays that way" />
@@ -295,7 +380,7 @@ export default function App() {
         </section>
 
         {/* How it works: figure 02 builds stage by stage (pinned on desktop) */}
-        <section id="how" className="how">
+        <section id="how" className="how" data-chapter="How it works">
           <div className="how-pin">
             <div className="container how-grid">
               <div className="how-text">
@@ -350,7 +435,7 @@ export default function App() {
         </section>
 
         {/* Who we serve: sticky "CNG powers ___" with the word changing per card */}
-        <section id="sectors" className="section afternoon">
+        <section id="sectors" className="section afternoon" data-chapter="Who we serve">
           <div className="container sectors">
             <div className="sectors-sticky">
               <Label index="03" color={COLORS.solar}>Who we serve</Label>
@@ -377,7 +462,7 @@ export default function App() {
         </section>
 
         {/* Why CNG */}
-        <section id="company" className="section dusk">
+        <section id="company" className="section dusk" data-chapter="Why CNG">
           <div className="container">
             <Label index="04" color={COLORS.diesel} light>Why CNG</Label>
             <Heading text="Built for the hardest sites" light />
@@ -395,7 +480,7 @@ export default function App() {
         </section>
 
         {/* Footprint: hub-and-spoke, no place names */}
-        <section id="footprint" className="section evening">
+        <section id="footprint" className="section evening" data-chapter="Footprint">
           <div className="container split">
             <div className="split-left">
               <Label index="05" color={COLORS.storage} light>Our footprint</Label>
@@ -424,7 +509,7 @@ export default function App() {
         </section>
 
         {/* Projects: photo-ready placeholders */}
-        <section id="projects" className="section night">
+        <section id="projects" className="section night" data-chapter="Projects">
           <div className="container">
             <div className="projects-head">
               <div>
@@ -451,7 +536,7 @@ export default function App() {
         </section>
 
         {/* CTA */}
-        <section id="contact" className="cta" style={{ '--cta-bg': `url(${render('night')})` } as CSSProperties}>
+        <section id="contact" className="cta" data-chapter="Contact" style={{ '--cta-bg': `url(${render('night')})` } as CSSProperties}>
           <div className="container cta-row">
             <div className="cta-copy">
               <Label color={COLORS.solar} light>Contact</Label>

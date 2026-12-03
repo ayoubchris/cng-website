@@ -5,6 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin';
 import { useGSAP } from '@gsap/react';
+import { ONLINE_EVENT } from './components/BlackStart';
 
 gsap.registerPlugin(ScrollTrigger, SplitText, DrawSVGPlugin, useGSAP);
 
@@ -31,7 +32,7 @@ export function useSmoothScroll() {
 }
 
 /** Every scroll and load animation on the page, scoped to the root element. */
-export function usePageMotion(scope: RefObject<HTMLElement | null>) {
+export function usePageMotion(scope: RefObject<HTMLElement | null>, { waitForOnline = false }: { waitForOnline?: boolean } = {}) {
   useGSAP(
     () => {
       const q = gsap.utils.selector(scope);
@@ -88,8 +89,10 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>) {
           if (!motion) return;
 
           // ---- Hero: headline settles while the 3D site switches on behind it ----
-          gsap
-            .timeline({ defaults: { ease: EASE } })
+          // after a black start, the headline waits for the breaker to close
+          const intro = gsap.timeline({ defaults: { ease: EASE }, paused: waitForOnline });
+          if (waitForOnline) window.addEventListener(ONLINE_EVENT, () => intro.play(), { once: true });
+          intro
             .from('.hero-label', { autoAlpha: 0, duration: 0.6 }, 0.2)
             .from('.hero-line', { y: 28, autoAlpha: 0, duration: 1.1, ease: 'power3.out', stagger: 0.12 }, 0.35)
             .from('.hero-sub, .hero-actions', { y: 16, autoAlpha: 0, stagger: 0.1, duration: 0.9 }, 0.8)
@@ -120,6 +123,90 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>) {
             ease: 'none',
             scrollTrigger: { trigger: '.hero3d', start: 'top top', end: 'bottom top', scrub: true }
           });
+
+          // ---- Anatomy of a plant: the camera moves in on each part, then pulls back to show them all ----
+          const anatomyEl = q('.anatomy')[0] as HTMLElement | undefined;
+          const layer = q('.anatomy-layer')[0] as HTMLElement | undefined;
+          const pins = q('.anatomy .pin');
+          const items = q('.ac-item');
+          const acNum = q('.ac-num')[0] as HTMLElement | undefined;
+          if (desktop && anatomyEl && layer) {
+            anatomyEl.classList.add('is-pinned');
+            const ZOOM = 1.9;
+            // with the origin at the top-left, this translation puts point (x%, y%) in the centre of the frame
+            const focus = (x: number, y: number) => ({
+              scale: ZOOM,
+              xPercent: gsap.utils.clamp(100 * (1 - ZOOM), 0, 100 * (0.5 - (ZOOM * x) / 100)),
+              yPercent: gsap.utils.clamp(100 * (1 - ZOOM), 0, 100 * (0.5 - (ZOOM * y) / 100))
+            });
+            gsap.set(layer, { transformOrigin: '0 0' });
+            gsap.set(pins, { autoAlpha: 0 });
+            gsap.set(items, { autoAlpha: 0, y: 14 });
+            const steps = pins.length;
+            const at = new Array(steps).fill(0).map((_, i) => 0.4 + i);
+            const tl = gsap.timeline({
+              defaults: { ease: 'power2.inOut' },
+              scrollTrigger: {
+                trigger: anatomyEl,
+                start: 'top top',
+                end: () => `+=${window.innerHeight * 4.5}`,
+                pin: true,
+                scrub: 0.8,
+                anticipatePin: 1,
+                invalidateOnRefresh: true
+              },
+              onUpdate: () => {
+                // pins and labels keep their real size whatever the zoom
+                layer.style.setProperty('--inv', String(1 / (gsap.getProperty(layer, 'scale') as number)));
+                if (!acNum) return;
+                const t = tl.time();
+                const n = String(Math.max(1, at.filter(a => a <= t + 0.05).length)).padStart(2, '0');
+                if (acNum.textContent !== n) acNum.textContent = n;
+              }
+            });
+            pins.forEach((pin, i) => {
+              const x = parseFloat((pin as HTMLElement).style.left);
+              const y = parseFloat((pin as HTMLElement).style.top);
+              tl.to(layer, { ...focus(x, y), duration: 0.6 }, at[i] - 0.4)
+                .to(pin, { autoAlpha: 1, duration: 0.25, ease: 'power2.out' }, at[i] - 0.05)
+                .to(items[i], { autoAlpha: 1, y: 0, duration: 0.25, ease: 'power2.out' }, at[i]);
+              if (i > 0) tl.to(items[i - 1], { autoAlpha: 0, y: -14, duration: 0.2, ease: 'power1.in' }, at[i] - 0.25);
+            });
+            // pull back: the whole plant, every part pinned
+            tl.to(items[steps - 1], { autoAlpha: 0, y: -14, duration: 0.2, ease: 'power1.in' }, at[steps - 1] + 0.6)
+              .to(layer, { scale: 1, xPercent: 0, yPercent: 0, duration: 0.7 }, at[steps - 1] + 0.6)
+              .to('.anatomy-caption', { autoAlpha: 0, duration: 0.3 }, '<')
+              .to({}, { duration: 0.4 });
+          }
+
+          // ---- "CNG powers …" band: rows slide in opposite directions with the scroll ----
+          gsap.fromTo('.band-row-1', { xPercent: 0 }, { xPercent: -22, ease: 'none', scrollTrigger: { trigger: '.band', start: 'top bottom', end: 'bottom top', scrub: true } });
+          gsap.fromTo('.band-row-2', { xPercent: -26 }, { xPercent: -4, ease: 'none', scrollTrigger: { trigger: '.band', start: 'top bottom', end: 'bottom top', scrub: true } });
+
+          // ---- Sync dial: the needle drifts off twelve and settles back, in sync, at Contact ----
+          const dial = document.querySelector<HTMLElement>('.sync-dial');
+          if (desktop && dial) {
+            const needle = dial.querySelector('.sync-needle');
+            const hzEl = dial.querySelector<HTMLElement>('.sd-hz b');
+            const stateEl = dial.querySelector<HTMLElement>('.sd-state');
+            gsap.set(needle, { svgOrigin: '0 0', rotation: -140 });
+            ScrollTrigger.create({
+              start: 0,
+              end: 'max',
+              onUpdate: self => {
+                const p = self.progress;
+                // a slow sway that narrows as the page goes on, landing exactly on twelve at the end
+                const off = (1 - p) * (1 - p);
+                const angle = -140 * off + Math.sin(p * Math.PI * 6) * 26 * off;
+                gsap.to(needle, { rotation: angle, svgOrigin: '0 0', duration: 0.6, ease: 'power2.out', overwrite: true });
+                if (hzEl) hzEl.textContent = (50 - 0.8 * off).toFixed(1);
+                const locked = p > 0.985;
+                dial.classList.toggle('is-locked', locked);
+                dial.classList.toggle('is-visible', self.scroll() > window.innerHeight * 0.6);
+                if (stateEl) stateEl.textContent = locked ? 'In sync' : 'Synchronizing';
+              }
+            });
+          }
 
           // ---- Generic reveals ----
           gsap.set('[data-reveal]', { autoAlpha: 0, y: 24 });
@@ -232,7 +319,26 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>) {
             }
           );
 
-          return () => how.classList.remove('is-pinned');
+          // ---- Sync dial chapter names: created last, once every pin has its spacer ----
+          if (desktop && dial) {
+              q('[data-chapter]').forEach(sec => {
+                ScrollTrigger.create({
+                  // a pinned section is measured by its spacer, which spans its whole pinned scroll
+                  trigger: sec.parentElement?.classList.contains('pin-spacer') ? sec.parentElement : sec,
+                  start: 'top 50%',
+                  end: 'bottom 50%',
+                  onToggle: self => {
+                    const chapterEl = document.querySelector<HTMLElement>('.sd-chapter');
+                    if (self.isActive && chapterEl) chapterEl.textContent = (sec as HTMLElement).dataset.chapter ?? '';
+                  }
+                });
+              });
+          }
+
+          return () => {
+            how.classList.remove('is-pinned');
+            q('.anatomy')[0]?.classList.remove('is-pinned');
+          };
         }
       );
 

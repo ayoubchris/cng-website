@@ -443,3 +443,101 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ===================================================================
+ * Concept "In Sync" (docs/DESIGN.md): black start, sync dial,
+ * anatomy of a plant, "CNG powers …" band.
+ * =================================================================== */
+
+/* ---- Synchroscope face (shared) ---- */
+.sync { display: block; overflow: visible; }
+.sync-ring { fill: none; stroke: rgba(218, 228, 241, 0.28); stroke-width: 1.5; }
+.sync-ring.faint { stroke: rgba(218, 228, 241, 0.1); }
+.sync-tick { stroke: rgba(218, 228, 241, 0.3); stroke-width: 1.2; }
+.sync-tick.major { stroke: rgba(218, 228, 241, 0.7); stroke-width: 2; }
+.sync-window { fill: none; stroke: var(--storage); stroke-width: 6; stroke-linecap: round; opacity: 0.85; }
+.sync-mark { fill: rgba(218, 228, 241, 0.45); font: 600 10px var(--mono); letter-spacing: 0.12em; text-anchor: middle; }
+.sync-needle line { stroke: var(--diesel); stroke-width: 3; stroke-linecap: round; transition: stroke 0.4s var(--ease); }
+.sync-needle circle { fill: #fff; }
+.is-locked .sync-needle line { stroke: var(--storage); }
+.is-locked .sync-ring { stroke: color-mix(in srgb, var(--storage) 60%, transparent); }
+
+/* ---- Black start ---- */
+html.is-starting, html.is-starting body { overflow: hidden; }
+.black-start { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; cursor: pointer; }
+.bs-top, .bs-bottom { position: absolute; left: 0; right: 0; height: 50.5%; background: radial-gradient(120% 90% at 50% 100%, #0c1c38 0%, var(--midnight) 70%); }
+.bs-top { top: 0; }
+.bs-bottom { bottom: 0; background: radial-gradient(120% 90% at 50% 0%, #0c1c38 0%, var(--midnight) 70%); }
+.bs-line { position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; background: linear-gradient(90deg, transparent, var(--blue-bright) 20%, #fff 50%, var(--blue-bright) 80%, transparent); box-shadow: 0 0 24px 4px rgba(61, 155, 255, 0.55); transform: scaleX(0); }
+.bs-panel { position: relative; display: grid; justify-items: center; gap: 18px; color: var(--on-dark); font-family: var(--mono); text-align: center; }
+.bs-kicker { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--on-dark-soft); }
+.bs-readouts { display: flex; gap: 36px; }
+.bs-readouts div { display: grid; gap: 4px; }
+.bs-readouts span { font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--on-dark-soft); }
+.bs-readouts b { font-size: 26px; font-weight: 500; color: #fff; font-variant-numeric: tabular-nums; }
+.bs-status { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--diesel); transition: color 0.3s; }
+.black-start.is-locked .bs-status { color: var(--storage); }
+.bs-skip { font-size: 10.5px; letter-spacing: 0.12em; color: rgba(218, 228, 241, 0.32); margin-top: 10px; }
+
+/* ---- Sync dial (desktop) ---- */
+.sync-dial { position: fixed; left: 22px; bottom: 22px; z-index: 40; display: none; align-items: center; gap: 12px; padding: 8px 16px 8px 8px; border-radius: 100px; background: rgba(5, 12, 26, 0.62); border: 1px solid rgba(255, 255, 255, 0.1); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); opacity: 0; transform: translateY(8px); transition: opacity 0.5s var(--ease), transform 0.5s var(--ease); pointer-events: none; }
+.sync-dial.is-visible { opacity: 1; transform: none; }
+.sd-text { display: grid; gap: 2px; font-family: var(--mono); }
+.sd-chapter { font-size: 12px; font-weight: 600; color: #fff; letter-spacing: 0.02em; }
+.sd-hz { font-size: 10.5px; color: var(--on-dark-soft); letter-spacing: 0.06em; }
+.sd-hz b { color: var(--on-dark); font-weight: 500; font-variant-numeric: tabular-nums; }
+.sd-state { font-style: normal; color: var(--diesel); }
+.sync-dial.is-locked .sd-state { color: var(--storage); }
+@media (min-width: 960px) and (prefers-reduced-motion: no-preference) { .sync-dial { display: flex; } }
+
+/* ---- Anatomy of a plant ---- */
+.anatomy { background: var(--midnight); color: #fff; }
+.anatomy-pin { padding: 96px 0 72px; }
+.anatomy-head { margin-bottom: 32px; }
+.anatomy-title { margin-top: 18px; max-width: 16ch; }
+.anatomy-frame { position: relative; width: min(1320px, calc(100% - 48px)); margin: 0 auto; aspect-ratio: 16 / 9; border-radius: var(--radius-lg); overflow: hidden; box-shadow: 0 40px 90px -40px rgba(0, 0, 0, 0.8); }
+.anatomy-layer { position: absolute; inset: 0; will-change: transform; }
+.anatomy-layer img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.anatomy-frame::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, rgba(5, 12, 26, 0.55) 0%, rgba(5, 12, 26, 0) 40%); }
+.pin { position: absolute; width: 0; height: 0; }
+.pin i { position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 30%, transparent), 0 0 18px var(--c); }
+.pin-label { position: absolute; left: 14px; top: -13px; white-space: nowrap; padding: 4px 10px; border-radius: 100px; font: 600 11px var(--mono); letter-spacing: 0.04em; color: #fff; background: rgba(5, 12, 26, 0.7); border: 1px solid color-mix(in srgb, var(--c) 55%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+/* while zoomed in, keep pins and labels at their real size */
+.anatomy.is-pinned .anatomy-pin { height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 84px 0 32px; }
+.anatomy.is-pinned .anatomy-head { margin-bottom: 22px; }
+.anatomy.is-pinned .anatomy-frame { width: min(1320px, calc(100% - 48px), (100vh - 270px) * 16 / 9); }
+.pin.left .pin-label { left: auto; right: 14px; }
+.anatomy.is-pinned .pin { transform: scale(var(--inv, 1)); transform-origin: 0 0; }
+.anatomy-caption { position: absolute; z-index: 2; right: 28px; bottom: 26px; width: min(420px, calc(100% - 56px)); padding: 20px 22px; border-radius: var(--radius); background: rgba(5, 12, 26, 0.66); border: 1px solid rgba(255, 255, 255, 0.12); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+.ac-count { font: 500 12px var(--mono); color: var(--on-dark-soft); letter-spacing: 0.12em; margin-bottom: 10px; }
+.ac-num { color: #fff; }
+.ac-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.ac-item { grid-area: 1 / 1; display: flex; gap: 14px; }
+.ac-index { font: 300 30px/1 var(--display); color: var(--c); }
+.ac-item .h3 { color: #fff; margin: 0 0 6px; }
+.ac-item .body { color: var(--on-dark); margin: 0; }
+/* not pinned (phones, reduced motion): every pin shows, the caption becomes a numbered list under the picture */
+.anatomy:not(.is-pinned) .anatomy-frame { overflow: hidden; }
+.anatomy:not(.is-pinned) .anatomy-caption { position: static; width: auto; margin: 0; padding: 0; background: none; border: 0; backdrop-filter: none; }
+.anatomy:not(.is-pinned) .anatomy-frame { aspect-ratio: auto; overflow: visible; box-shadow: none; border-radius: 0; }
+.anatomy:not(.is-pinned) .anatomy-layer { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius-lg); overflow: hidden; }
+.anatomy:not(.is-pinned) .anatomy-frame::after { display: none; }
+.anatomy:not(.is-pinned) .ac-count { display: none; }
+.anatomy:not(.is-pinned) .ac-list { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 26px 32px; margin-top: 32px; }
+.anatomy:not(.is-pinned) .ac-item { grid-area: auto; }
+@media (max-width: 759px) {
+  .anatomy-pin { padding: 72px 0 56px; }
+  .anatomy-frame { width: calc(100% - 32px); }
+  .pin i { left: -5px; top: -5px; width: 10px; height: 10px; }
+  .pin-label { font-size: 9px; padding: 2px 6px; left: 8px; top: -9px; }
+  .pin.left .pin-label { right: 8px; }
+  .pin-name { display: none; }
+}
+
+/* ---- "CNG powers …" band ---- */
+.band { background: var(--midnight); padding: 40px 0 88px; overflow: hidden; }
+.band-row { display: flex; white-space: nowrap; will-change: transform; }
+.band-word { display: inline-flex; align-items: center; gap: 0.32em; padding-right: 0.32em; font: 600 clamp(56px, 9vw, 150px) / 1.05 var(--display); letter-spacing: -0.035em; color: #fff; }
+.band-word.outline { color: transparent; -webkit-text-stroke: 1.2px rgba(218, 228, 241, 0.55); }
+.band-word i { width: 0.14em; height: 0.14em; border-radius: 50%; flex: none; }
+.band-row-2 { margin-top: 0.1em; }
