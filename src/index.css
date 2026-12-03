@@ -21,7 +21,7 @@
 
   --ink: #0b1b2f;
   --body: #4a5b6e;
-  --muted: #677a8f;
+  --muted: #5b6e83; /* ≥4.6:1 on every light section (was #677a8f, 4.3:1 at 11px) */
   --line: rgba(10, 37, 64, 0.08);
   --line-strong: rgba(10, 37, 64, 0.14);
   --on-dark: rgba(218, 228, 241, 0.78);
@@ -54,7 +54,9 @@
 *::before,
 *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; }
+/* scrollbar-gutter: the black start hides the scrollbar while the pinned sections measure themselves;
+   reserving its space keeps them from coming out 15px too wide (a sideways scrollbar on Windows) */
+html { -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; }
 body {
   margin: 0;
   font-family: var(--sans);
@@ -194,7 +196,9 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 .hero3d-shade {
   position: absolute; inset: 0; pointer-events: none;
   background:
-    linear-gradient(90deg, rgba(4, 13, 31, 0.78) 0%, rgba(4, 13, 31, 0.45) 32%, rgba(4, 13, 31, 0) 58%),
+    /* dark enough behind the whole copy column that the subtitle stays ≥4.5:1 where the white gensets pass behind it */
+    /* stops in px as well as %, so on narrower desktops (where the copy column covers more of the film) it still holds */
+    linear-gradient(90deg, rgba(4, 13, 31, 0.84) 0%, rgba(4, 13, 31, 0.72) max(34%, 560px), rgba(4, 13, 31, 0.4) max(50%, 720px), rgba(4, 13, 31, 0) max(64%, 880px)),
     linear-gradient(0deg, rgba(4, 13, 31, 0.7) 0%, rgba(4, 13, 31, 0) 22%),
     linear-gradient(180deg, rgba(4, 13, 31, 0.4) 0%, rgba(4, 13, 31, 0) 14%);
 }
@@ -205,10 +209,10 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 /* rolling word: each word rises out of a mask; the gradient is set per word so it always spans the word */
 .hero-roll { white-space: nowrap; }
 .roll-mask { display: inline-block; overflow: hidden; vertical-align: bottom; padding: 0.04em 0.06em 0.24em 0; margin-bottom: -0.24em; }
-.roll-word, .roll-dot { display: inline-block; background: var(--energy); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.roll-dot { background: #3d9bff; -webkit-background-clip: text; background-clip: text; }
+.roll-word { display: inline-block; transition: color 0.4s ease; } /* colour set per word (energy colour) in App.tsx / useMotion.ts */
+.roll-dot { display: inline-block; color: var(--blue-bright); }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-.hero3d .hero-sub { color: #d5deea; }
+.hero3d .hero-sub { color: #d5deea; text-shadow: 0 1px 14px rgba(4, 13, 31, 0.7); }
 .hero3d-services { position: absolute; inset: auto 0 0 0; border-top: 1px solid rgba(255, 255, 255, 0.14); background: rgba(4, 13, 31, 0.42); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
 .hs-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
 .hs-cell { display: flex; align-items: center; gap: 12px; padding: 20px 22px; text-decoration: none; color: #fff; border-left: 1px solid rgba(255, 255, 255, 0.1); transition: background-color 0.25s ease; }
@@ -251,6 +255,11 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 
 .stats { background: var(--morning); padding-bottom: 24px; }
 .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+@media (max-width: 640px) {
+  .stats-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .stat { padding: 20px 18px 18px; }
+  .stat-num { font-size: 34px; }
+}
 .stat { padding: 26px 26px 24px; border-radius: var(--radius); background: rgba(255, 255, 255, 0.78); border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
 .stat-rule { display: block; width: 28px; height: 3px; border-radius: 3px; background: var(--blue); margin-bottom: 20px; }
 .stat-num { font-family: var(--display); font-size: 48px; line-height: 1; font-weight: 500; letter-spacing: -0.04em; color: var(--ink); }
@@ -340,9 +349,13 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 .sectors { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; }
 .sectors-sticky { position: sticky; top: 120px; align-self: start; display: flex; flex-direction: column; gap: 22px; }
 .powers { font-family: var(--display); font-weight: 500; font-size: clamp(40px, 4.8vw, 68px); line-height: 1.02; letter-spacing: -0.045em; color: var(--ink); }
-.powers-word { display: inline-block; background: var(--energy); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: 0.06em; }
+/* on the light afternoon section the energy gradient fails contrast as text (gold ≈1.5:1), so it becomes the underline */
+.powers-word { display: inline-block; color: var(--ink); background: var(--energy) left bottom / 100% 0.08em no-repeat; padding-bottom: 0.1em; }
 .sector-list { display: flex; flex-direction: column; gap: 18px; }
-.sector { opacity: 0.55; }
+/* inactive cards stay readable: they lose the white card and shadow, not their text contrast */
+.sector:not(.is-active) { background: rgba(255, 255, 255, 0.35); box-shadow: none; }
+.sector:not(.is-active) .sector-num { background: var(--muted); }
+.sector:not(.is-active) .h3 { color: var(--body); }
 .sector.is-active { opacity: 1; background: #fff; border-color: rgba(10, 37, 64, 0.16); box-shadow: var(--shadow); }
 .sector-num { display: inline-grid; place-items: center; min-width: 28px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--navy); color: #fff; font-size: 10.5px; letter-spacing: 0.04em; }
 @media (max-width: 959px) {
@@ -477,25 +490,32 @@ html.is-starting, html.is-starting body { overflow: hidden; }
 .bs-readouts b { font-size: 26px; font-weight: 500; color: #fff; font-variant-numeric: tabular-nums; }
 .bs-status { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--diesel); transition: color 0.3s; }
 .black-start.is-locked .bs-status { color: var(--storage); }
-.bs-skip { font-size: 10.5px; letter-spacing: 0.12em; color: rgba(218, 228, 241, 0.32); margin-top: 10px; }
+.bs-skip { font-size: 11px; letter-spacing: 0.12em; color: var(--on-dark-soft); margin-top: 10px; }
 
 /* ---- Sync dial (desktop) ---- */
-.sync-dial { position: fixed; left: 22px; bottom: 22px; z-index: 40; display: none; align-items: center; gap: 12px; padding: 8px 16px 8px 8px; border-radius: 100px; background: rgba(5, 12, 26, 0.62); border: 1px solid rgba(255, 255, 255, 0.1); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); opacity: 0; transform: translateY(8px); transition: opacity 0.5s var(--ease), transform 0.5s var(--ease); pointer-events: none; }
-.sync-dial.is-visible { opacity: 1; transform: none; }
-.sd-text { display: grid; gap: 2px; font-family: var(--mono); }
+/* It lives in the page margin: just the dial (74px), shown only where the margin is wide enough that it never
+   covers text (content starts at 112px at 1400px). The chapter and readout open out on hover. The pill is
+   near-opaque so its text keeps its contrast over the light sections. */
+.sync-dial { position: fixed; left: 20px; bottom: 20px; z-index: 40; display: none; align-items: center; gap: 0; padding: 7px; border-radius: 100px; background: rgba(5, 12, 26, 0.9); border: 1px solid rgba(255, 255, 255, 0.12); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); opacity: 0; transform: translateY(8px); transition: opacity 0.5s var(--ease), transform 0.5s var(--ease); pointer-events: none; }
+.sync-dial.is-visible { opacity: 1; transform: none; pointer-events: auto; }
+.sd-text { display: none; gap: 2px; font-family: var(--mono); }
+.sync-dial:hover { gap: 12px; padding-right: 16px; }
+.sync-dial:hover .sd-text { display: grid; }
 .sd-chapter { font-size: 12px; font-weight: 600; color: #fff; letter-spacing: 0.02em; }
-.sd-hz { font-size: 10.5px; color: var(--on-dark-soft); letter-spacing: 0.06em; }
-.sd-hz b { color: var(--on-dark); font-weight: 500; font-variant-numeric: tabular-nums; }
+.sd-hz { font-size: 10.5px; color: var(--on-dark); letter-spacing: 0.06em; }
+.sd-hz b { color: #fff; font-weight: 500; font-variant-numeric: tabular-nums; }
 .sd-state { font-style: normal; color: var(--diesel); }
 .sync-dial.is-locked .sd-state { color: var(--storage); }
-@media (min-width: 960px) and (prefers-reduced-motion: no-preference) { .sync-dial { display: flex; } }
+@media (min-width: 1400px) and (prefers-reduced-motion: no-preference) { .sync-dial { display: flex; } }
 
 /* ---- Anatomy of a plant ---- */
-.anatomy { background: var(--midnight); color: #fff; }
+/* one width for the heading and the picture, so they share a left edge (and match the page grid when not height-bound) */
+.anatomy { --af-w: min(1176px, calc(100% - 64px)); background: linear-gradient(180deg, var(--midnight) 0%, var(--night) 100%); color: #fff; }
+.anatomy.is-pinned { --af-w: min(1176px, calc(100% - 64px), (100vh - 270px) * 16 / 9); }
 .anatomy-pin { padding: 96px 0 72px; }
-.anatomy-head { margin-bottom: 32px; }
+.anatomy-head { width: var(--af-w); max-width: none; margin: 0 auto 32px; padding: 0; }
 .anatomy-title { margin-top: 18px; max-width: 16ch; }
-.anatomy-frame { position: relative; width: min(1320px, calc(100% - 48px)); margin: 0 auto; aspect-ratio: 16 / 9; border-radius: var(--radius-lg); overflow: hidden; box-shadow: 0 40px 90px -40px rgba(0, 0, 0, 0.8); }
+.anatomy-frame { position: relative; width: var(--af-w); margin: 0 auto; aspect-ratio: 16 / 9; border-radius: var(--radius-lg); overflow: hidden; box-shadow: 0 40px 90px -40px rgba(0, 0, 0, 0.8); }
 .anatomy-layer { position: absolute; inset: 0; will-change: transform; }
 .anatomy-layer img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .anatomy-frame::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, rgba(5, 12, 26, 0.55) 0%, rgba(5, 12, 26, 0) 40%); }
@@ -505,10 +525,10 @@ html.is-starting, html.is-starting body { overflow: hidden; }
 /* while zoomed in, keep pins and labels at their real size */
 .anatomy.is-pinned .anatomy-pin { height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 84px 0 32px; }
 .anatomy.is-pinned .anatomy-head { margin-bottom: 22px; }
-.anatomy.is-pinned .anatomy-frame { width: min(1320px, calc(100% - 48px), (100vh - 270px) * 16 / 9); }
 .pin.left .pin-label { left: auto; right: 14px; }
 .anatomy.is-pinned .pin { transform: scale(var(--inv, 1)); transform-origin: 0 0; }
-.anatomy-caption { position: absolute; z-index: 2; right: 28px; bottom: 26px; width: min(420px, calc(100% - 56px)); padding: 20px 22px; border-radius: var(--radius); background: rgba(5, 12, 26, 0.66); border: 1px solid rgba(255, 255, 255, 0.12); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+/* bottom-left: zoomed views of the right-hand parts keep their neighbours' labels clear */
+.anatomy-caption { position: absolute; z-index: 2; left: 28px; bottom: 26px; width: min(420px, calc(100% - 56px)); padding: 20px 22px; border-radius: var(--radius); background: rgba(5, 12, 26, 0.66); border: 1px solid rgba(255, 255, 255, 0.12); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
 .ac-count { font: 500 12px var(--mono); color: var(--on-dark-soft); letter-spacing: 0.12em; margin-bottom: 10px; }
 .ac-num { color: #fff; }
 .ac-list { list-style: none; margin: 0; padding: 0; display: grid; }
@@ -527,15 +547,17 @@ html.is-starting, html.is-starting body { overflow: hidden; }
 .anatomy:not(.is-pinned) .ac-item { grid-area: auto; }
 @media (max-width: 759px) {
   .anatomy-pin { padding: 72px 0 56px; }
-  .anatomy-frame { width: calc(100% - 32px); }
+  .anatomy { --af-w: calc(100% - 40px); }
   .pin i { left: -5px; top: -5px; width: 10px; height: 10px; }
-  .pin-label { font-size: 9px; padding: 2px 6px; left: 8px; top: -9px; }
-  .pin.left .pin-label { right: 8px; }
+  /* phones: the number sits inside its coloured dot, so neighbouring parts never overlap; the list below names them */
+  .pin i { display: none; }
+  .pin-label, .pin.left .pin-label { left: -10px; right: auto; top: -10px; width: 20px; height: 20px; padding: 0; display: grid; place-items: center; border-radius: 50%; border: 0; background: var(--c); color: var(--midnight); font-size: 9px; box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 30%, transparent); }
   .pin-name { display: none; }
 }
 
 /* ---- "CNG powers …" band ---- */
-.band { background: var(--midnight); padding: 40px 0 88px; overflow: hidden; }
+/* the dark run after the hero lightens toward morning: anatomy (midnight → night) → band (night → pre-dawn) → statement (morning) */
+.band { background: linear-gradient(180deg, var(--night) 0%, var(--dusk-top) 100%); padding: 40px 0 88px; overflow: hidden; }
 .band-row { display: flex; white-space: nowrap; will-change: transform; }
 .band-word { display: inline-flex; align-items: center; gap: 0.32em; padding-right: 0.32em; font: 600 clamp(56px, 9vw, 150px) / 1.05 var(--display); letter-spacing: -0.035em; color: #fff; }
 .band-word.outline { color: transparent; -webkit-text-stroke: 1.2px rgba(218, 228, 241, 0.55); }

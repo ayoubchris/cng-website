@@ -86,8 +86,8 @@ const services = [
     img: 'svc-power',
     alt: 'A row of containerized generator sets at sunrise, cabled to the plant bus',
     title: 'Power rental',
-    body: 'Containerized generator sets, synchronized into complete plants with transformers, switchgear and fuel storage. Delivered, installed and commissioned by CNG.',
-    points: ['Prime and standby power', 'Utility and grid support', 'Fast mobilization from our hub']
+    body: 'Containerized gensets, synchronized into one plant with switchgear, transformers and fuel storage. We deliver, install and commission it.',
+    points: ['Prime and standby power', 'Utility and grid support', 'Mobilized from our hub']
   },
   {
     icon: Wrench,
@@ -95,8 +95,8 @@ const services = [
     img: 'svc-om',
     alt: 'Generator sets running at night under the site floodlights',
     title: 'Operations & maintenance',
-    body: 'Our own crews run the plant and keep it available, with preventive maintenance and spares held close to your site.',
-    points: ['Day-and-night operation', 'Spares and crews on call', 'One point of accountability']
+    body: 'Our crews run the plant day and night, with planned maintenance and spares held at our hub.',
+    points: ['Round-the-clock operation', 'Spares and crews on call', 'One team answers for the plant']
   },
   {
     icon: Sun,
@@ -104,8 +104,8 @@ const services = [
     img: 'svc-hybrid',
     alt: 'Battery storage containers beside a solar field',
     title: 'Hybrid solar + storage',
-    body: 'Solar and batteries alongside the gensets to cut fuel use and fuel-truck dependence, without giving up reliability.',
-    points: ['Added to existing plants', 'Lower fuel consumption', 'Controls that balance every source']
+    body: 'The next step for a running plant: solar and batteries beside the gensets. Less fuel, fewer trucks, same reliability.',
+    points: ['Added to running plants', 'Lower fuel use', 'Controls that balance every source']
   },
   {
     icon: Drop,
@@ -113,54 +113,62 @@ const services = [
     img: 'svc-water',
     alt: 'A containerized water treatment plant and storage tanks beyond a solar field',
     title: 'Water technology',
-    body: 'Reverse osmosis, wastewater treatment and water-from-air systems for sites and critical public services.',
+    body: 'Reverse osmosis, wastewater treatment and water-from-air units, where a site or public service needs them.',
     points: ['Treatment for remote sites', 'Wastewater systems', 'Supply for public services']
   }
 ];
 
 // Hero headline: "CNG powers ___." The first word is the tagline and the one it settles back on.
-const heroWords = ['progress', 'cities', 'mines', 'concerts', 'industry'];
+// Each word takes one energy colour (no rainbow gradient): delivered power for progress, water for cities,
+// diesel for mines, solar for concerts, storage for industry.
+const heroWords: [string, string][] = [
+  ['progress', COLORS.grid],
+  ['cities', COLORS.water],
+  ['mines', COLORS.diesel],
+  ['concerts', COLORS.solar],
+  ['industry', COLORS.storage]
+];
 
 const chapters = [
-  { title: 'Survey', body: 'Load study and site survey: where the plant goes, what it must carry and how it ties in.' },
-  { title: 'Deploy', body: 'Generator sets and fuel storage arrive from our regional hub and are set on prepared pads.' },
-  { title: 'Connect', body: 'Units are synchronized, then tied in through switchgear, transformers and lines.' },
-  { title: 'Operate', body: 'Our own crews run and maintain the plant, day and night, with spares close at hand.' },
-  { title: 'Evolve', body: 'Solar and storage are added beside the gensets to cut fuel use as the site grows.' }
+  { title: 'Survey', body: 'Load study and site visit: where the plant goes, what it must carry, how it connects.' },
+  { title: 'Deploy', body: 'Gensets and fuel storage leave our hub and are set on prepared pads.' },
+  { title: 'Connect', body: 'Units are synchronized and tied in through switchgear, transformers and lines.' },
+  { title: 'Operate', body: 'Our crews run and maintain the plant, day and night, with spares at hand.' },
+  { title: 'Evolve', body: 'When the site is ready, solar and storage go in beside the gensets to cut fuel use.' }
 ];
 
 const sectors = [
   {
     word: 'mines',
     title: 'Mining & industrial',
-    body: 'Prime and backup power for remote mines and plants, with a clear path to hybrid as operations grow.',
-    points: ['Off-grid prime power', 'Hybrid fuel savings', 'Site water & wastewater']
+    body: 'Prime and backup power for remote mines and processing plants, run by our crews on site. When the mine is ready, we add solar and storage.',
+    points: ['Off-grid prime power', 'Hybrid as the next step', 'Site water & wastewater']
   },
   {
     word: 'cities',
     title: 'Utilities & governments',
-    body: 'Emergency and medium-term capacity when demand outruns the grid, plus water systems for public services.',
+    body: 'Emergency and medium-term capacity when demand outruns the grid, or the grid goes down.',
     points: ['Fast-track capacity', 'Grid support', 'Municipal water systems']
   },
   {
     word: 'business',
     title: 'Businesses & critical services',
-    body: 'Dependable power for banks, hotels, telecoms, factories and critical public services that cannot afford to go dark.',
+    body: 'Dedicated power for banks, hotels, telecoms, factories and public services that can\'t go dark.',
     points: ['Dedicated plants', 'Backup and peak support', 'Full O&M included']
   },
   {
     word: 'growth',
     title: 'Investors & partners',
-    body: 'An operating platform, already on the ground, built to grow into long-term hybrid assets.',
-    points: ['Operating fleet and team', 'Hybrid transition', 'Room to expand']
+    body: 'A running fleet and team on the ground, moving toward long-term hybrid contracts.',
+    points: ['Operating fleet and team', 'Path to hybrid contracts', 'Room to expand']
   }
 ];
 
 const reasons = [
-  { title: 'Already there', body: 'Our fleet, spares and people are already in place. No waiting on imports, ports or convoys.' },
-  { title: 'Proven under pressure', body: 'Our team has kept plants running through fuel shortages and grid crises.' },
-  { title: 'Our own crews', body: 'We operate and maintain what we install. One team, one point of accountability.' },
-  { title: 'Built to evolve', body: 'Start with gensets, add solar and storage when it makes sense. The plant grows with you.' }
+  { title: 'Already there', body: 'Our fleet, spares and crews are already in place. No waiting on imports, ports or convoys.' },
+  { title: 'Proven under pressure', body: 'We have kept plants running through fuel blockades and grid crises.' },
+  { title: 'Our own crews', body: 'We operate and maintain what we install. One team answers for the plant.' },
+  { title: 'Built to evolve', body: 'Start with gensets. Add solar and storage when the numbers work. The plant grows with the site.' }
 ];
 
 const hubFacts = [
@@ -174,10 +182,10 @@ const hubFacts = [
  * x / y are percentages of that 16:9 frame (hero-dawn-last.webp, 1920 × 1080).
  */
 const anatomy = [
-  { key: 'gensets', color: COLORS.diesel, x: 37, y: 61, title: 'Generator sets', body: 'Containerized gensets, synchronized so many machines run as one steady supply.' },
+  { key: 'gensets', color: COLORS.diesel, x: 37, y: 61, title: 'Generator sets', body: 'Containerized sets, synchronized into one plant and sized to your load.' },
   { key: 'fuel', color: COLORS.diesel, x: 36, y: 46, title: 'Fuel storage', body: 'Bulk fuel held on site and topped up from our hub, so the plant never waits on a delivery.' },
   { key: 'switch', color: COLORS.grid, x: 80, y: 50, title: 'Switchgear & transformer', body: 'Protection and step-up that tie the plant into your network safely.' },
-  { key: 'solar', color: COLORS.solar, x: 84, y: 43, title: 'Solar field', body: 'Added beside the gensets to cut fuel use during the day.' },
+  { key: 'solar', color: COLORS.solar, x: 84, y: 43, title: 'Solar field', body: 'The next step: added beside the gensets to cut fuel use by day.' },
   { key: 'storage', color: COLORS.storage, x: 95, y: 52, title: 'Battery storage', body: 'Stores solar for the evening and steadies the plant when the load jumps.' },
   { key: 'lines', color: COLORS.grid, x: 33, y: 29, title: 'Power out', body: 'Delivered to your site, your mine or the grid, day and night.' }
 ];
@@ -229,20 +237,20 @@ export default function App() {
           <div className="hero3d-shade" aria-hidden="true" />
           <div className="container hero3d-inner">
             <div className="hero3d-copy">
-              <div className="label on-dark hero-label">Power &amp; water infrastructure</div>
+              <div className="label on-dark hero-label">Power rental &amp; operations</div>
               <h1 className="hero-title">
                 <span className="sr-only">CNG powers progress.</span>
                 <span className="hero-line" aria-hidden="true">CNG powers</span>
                 {/* the word rolls through what CNG powers, and comes back to "progress" */}
                 <span className="hero-line hero-roll" aria-hidden="true">
                   <span className="roll-mask">
-                    <span className="roll-word" data-words={heroWords.join(',')}>{heroWords[0]}</span>
+                    <span className="roll-word" data-words={heroWords.map(w => w[0]).join(',')} data-colors={heroWords.map(w => w[1]).join(',')} style={{ color: heroWords[0][1] }}>{heroWords[0][0]}</span>
                   </span>
                   <span className="roll-dot">.</span>
                 </span>
               </h1>
               <p className="lead on-dark hero-sub">
-                Containerized power plants, delivered, run and maintained by our own crews. Ready when the grid isn't.
+                Rental power plants, delivered and run by our own crews. Ready when the grid isn't.
               </p>
               <div className="actions hero-actions">
                 <a href="#contact" className="btn btn-primary">Request power</a>
@@ -251,7 +259,7 @@ export default function App() {
             </div>
           </div>
           <div className="hero3d-services">
-            <div className="container hs-grid" aria-label="What we do">
+            <nav className="container hs-grid" aria-label="What we do">
               {services.map((s, i) => (
                 <a key={s.title} href="#services" className="hs-cell">
                   <i className="hs-dot" style={{ background: s.color, boxShadow: `0 0 12px ${s.color}` }} />
@@ -259,25 +267,9 @@ export default function App() {
                   <span className="hs-name">{s.title}</span>
                 </a>
               ))}
-            </div>
+            </nav>
           </div>
         </section>
-
-        {/* Statement: words settle in as you scroll (React Bits ScrollReveal, no blur) */}
-        <section className="statement" data-chapter="Statement">
-          <div className="container">
-            <ScrollReveal
-              baseOpacity={0.14}
-              enableBlur={false}
-              baseRotation={0}
-              containerClassName="statement-text"
-              wordAnimationEnd="bottom 60%"
-            >
-              We don't just rent generators. We run the plant: deliver it, connect it, operate it and keep it running, until your site is ready for what comes next.
-            </ScrollReveal>
-          </div>
-        </section>
-
 
         {/* Anatomy of a plant: the camera moves in on each part (pinned on desktop) */}
         <section id="anatomy" className="anatomy" data-chapter="Anatomy">
@@ -315,7 +307,7 @@ export default function App() {
         </section>
 
         {/* "CNG powers …": two rows of type that slide with the scroll (never on their own) */}
-        <section className="band" aria-label="What CNG powers">
+        <section className="band" aria-label="What CNG powers" data-chapter="CNG powers">
           {bandWords.map((row, r) => (
             <div key={r} className={`band-row band-row-${r + 1}`} aria-hidden="true">
               {[0, 1, 2].map(rep =>
@@ -331,8 +323,23 @@ export default function App() {
           <p className="sr-only">CNG powers mines, cities, factories, telecoms, hotels, banks, utilities and progress.</p>
         </section>
 
+        {/* Statement: words settle in as you scroll (React Bits ScrollReveal, no blur) */}
+        <section className="statement" data-chapter="Statement">
+          <div className="container">
+            <ScrollReveal
+              baseOpacity={0.14}
+              enableBlur={false}
+              baseRotation={0}
+              containerClassName="statement-text"
+              wordAnimationEnd="bottom 60%"
+            >
+              We don't just rent generators. We run the plant: deliver it, connect it and keep it running. When your site is ready, we add solar.
+            </ScrollReveal>
+          </div>
+        </section>
+
         {/* Stats (placeholders until real figures are supplied) */}
-        <section className="stats" aria-label="At a glance">
+        <section className="stats" aria-label="At a glance" data-chapter="At a glance">
           <div className="container stats-grid">
             {[
               ['[XX]+', 'Projects delivered'],
@@ -353,8 +360,8 @@ export default function App() {
         <section id="services" className="section" data-chapter="Services">
           <div className="container">
             <Label index="01" color={COLORS.diesel}>Services</Label>
-            <Heading text="Power that arrives ready to run, and stays that way" />
-            <p className="lead narrow" data-reveal>Rental and operations are our core. Hybrid and water extend what a site can do.</p>
+            <Heading text="Power on site, run by our own crews" />
+            <p className="lead narrow" data-reveal>Rental and maintenance are the core. Hybrid is where most sites go next.</p>
             <div className="services">
               {services.map(({ icon: Icon, color, img, alt, title, body, points }, i) => (
                 <article key={title} className="service" style={{ '--c': color } as CSSProperties} data-reveal>
@@ -486,8 +493,8 @@ export default function App() {
               <Label index="05" color={COLORS.storage} light>Our footprint</Label>
               <Heading text="A hub close to every site" light />
               <p className="lead on-dark" data-reveal>
-                Our hub-and-spoke model keeps equipment, spares and crews within reach of every plant we run. We are
-                expanding across West Africa and beyond.
+                Fleet, spares and crews sit at our regional hub, within reach of every plant we run. We are expanding
+                across West Africa and beyond.
               </p>
               <dl className="facts">
                 {hubFacts.map(([k, v]) => (
@@ -541,10 +548,10 @@ export default function App() {
             <div className="cta-copy">
               <Label color={COLORS.solar} light>Contact</Label>
               <Heading text="What will CNG power next?" light />
-              <p className="lead on-dark" data-reveal>Talk to our team about your site, tender or partnership.</p>
+              <p className="lead on-dark" data-reveal>Tell us about your site, tender or partnership.</p>
             </div>
             <div className="actions" data-reveal>
-              <a href="mailto:info@cngpowers.com" className="btn btn-light">Contact our team</a>
+              <a href="mailto:info@cngpowers.com" className="btn btn-light">Email our team</a>
               <a href="mailto:info@cngpowers.com?subject=Investor%20relations" className="btn btn-outline-light">Investor relations</a>
             </div>
           </div>
@@ -557,7 +564,8 @@ export default function App() {
             <div className="footer-brand">
               <Logo title="CNG" />
               <p>CNG powers progress.</p>
-              <a href="#top" className="text-link">[LinkedIn]</a>
+              {/* placeholder until the owner supplies the page: not a link yet */}
+              <span className="text-link">[LinkedIn]</span>
             </div>
             <nav aria-label="Services" className="footer-col">
               <div className="footer-title">Services</div>
@@ -570,7 +578,7 @@ export default function App() {
               <a href="#company">Why CNG</a>
               <a href="#footprint">Footprint</a>
               <a href="#projects">Projects</a>
-              <a href="#contact">Careers</a>
+              <a href="mailto:info@cngpowers.com?subject=Careers">Careers</a>
             </nav>
             <div className="footer-col">
               <div className="footer-title">Contact</div>

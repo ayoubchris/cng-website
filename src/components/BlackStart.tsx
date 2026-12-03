@@ -19,6 +19,10 @@ export function shouldBlackStart() {
 /** Fired on window when the plant is "online": the hero film and headline start then. */
 export const ONLINE_EVENT = 'cng:online';
 
+let online = false;
+/** True once the black start has finished (or was skipped): late listeners must not wait for ONLINE_EVENT again. */
+export const isOnline = () => online;
+
 /**
  * Black start: the page opens like a generator being synchronized.
  * The needle spins, slows and locks at twelve, the readout climbs to 50.0 Hz,
@@ -47,6 +51,7 @@ export function BlackStart({ active }: { active: boolean }) {
           /* private mode: it just plays again next time */
         }
         document.documentElement.classList.remove('is-starting');
+        online = true;
         window.dispatchEvent(new Event(ONLINE_EVENT));
         setDone(true);
       };
@@ -93,6 +98,8 @@ export function BlackStart({ active }: { active: boolean }) {
   );
 
   if (done) return null;
+  // phones and tablets have no keyboard to press and nothing to "click"
+  const touchOnly = window.matchMedia('(hover: none)').matches;
   return (
     <div ref={root} className="black-start" aria-hidden="true">
       <div className="bs-top" />
@@ -112,7 +119,7 @@ export function BlackStart({ active }: { active: boolean }) {
           </div>
         </div>
         <div className="bs-status">Synchronizing</div>
-        <div className="bs-skip">Click or press any key to skip</div>
+        <div className="bs-skip">{touchOnly ? 'Tap to skip' : 'Click or press any key to skip'}</div>
       </div>
     </div>
   );

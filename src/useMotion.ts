@@ -5,7 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin';
 import { useGSAP } from '@gsap/react';
-import { ONLINE_EVENT } from './components/BlackStart';
+import { ONLINE_EVENT, isOnline } from './components/BlackStart';
 
 gsap.registerPlugin(ScrollTrigger, SplitText, DrawSVGPlugin, useGSAP);
 
@@ -89,26 +89,33 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>, { waitForOnl
           if (!motion) return;
 
           // ---- Hero: headline settles while the 3D site switches on behind it ----
-          // after a black start, the headline waits for the breaker to close
-          const intro = gsap.timeline({ defaults: { ease: EASE }, paused: waitForOnline });
-          if (waitForOnline) window.addEventListener(ONLINE_EVENT, () => intro.play(), { once: true });
+          // after a black start, the headline waits for the breaker to close. This block re-runs when the
+          // viewport crosses a breakpoint, so if the plant is already online it must not wait again.
+          const wait = waitForOnline && !isOnline();
+          const intro = gsap.timeline({ defaults: { ease: EASE }, paused: wait });
+          const playIntro = () => intro.play();
+          if (wait) window.addEventListener(ONLINE_EVENT, playIntro, { once: true });
           intro
             .from('.hero-label', { autoAlpha: 0, duration: 0.6 }, 0.2)
             .from('.hero-line', { y: 28, autoAlpha: 0, duration: 1.1, ease: 'power3.out', stagger: 0.12 }, 0.35)
             .from('.hero-sub, .hero-actions', { y: 16, autoAlpha: 0, stagger: 0.1, duration: 0.9 }, 0.8)
             .from('.hs-cell', { autoAlpha: 0, y: 12, duration: 0.7, stagger: 0.12 }, 1.4);
 
-          // "CNG powers ___.": a calm word roll, each word held a few seconds, looping back to "progress"
+          // "CNG powers ___.": a calm word roll, each word held a few seconds. It runs through the words once
+          // and comes to rest on "progress" (WCAG 2.2.2: nothing moves by itself for long without a way to stop it).
           const roll = q('.roll-word')[0] as HTMLElement | undefined;
           const words = roll?.dataset.words?.split(',') ?? [];
+          const colors = roll?.dataset.colors?.split(',') ?? [];
           if (roll && words.length > 1) {
-            const loop = gsap.timeline({ repeat: -1, delay: 1.6 });
+            const loop = gsap.timeline({ delay: 1.6 });
             words.forEach((_, k) => {
               const next = words[(k + 1) % words.length];
+              const nextColor = colors[(k + 1) % colors.length];
               loop
                 .to(roll, { yPercent: -110, autoAlpha: 0, duration: 0.45, ease: 'power2.in' }, '+=2.4')
                 .add(() => {
                   roll.textContent = next;
+                  if (nextColor) roll.style.color = nextColor;
                 })
                 .fromTo(roll, { yPercent: 110, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.7, ease: 'power3.out', immediateRender: false });
             });
@@ -142,6 +149,8 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>, { waitForOnl
             gsap.set(layer, { transformOrigin: '0 0' });
             gsap.set(pins, { autoAlpha: 0 });
             gsap.set(items, { autoAlpha: 0, y: 14 });
+            // the caption never opens empty: part 01 is already showing when the section pins
+            gsap.set(items[0], { autoAlpha: 1, y: 0 });
             const steps = pins.length;
             const at = new Array(steps).fill(0).map((_, i) => 0.4 + i);
             const tl = gsap.timeline({
@@ -149,7 +158,8 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>, { waitForOnl
               scrollTrigger: {
                 trigger: anatomyEl,
                 start: 'top top',
-                end: () => `+=${window.innerHeight * 4.5}`,
+                // about two-thirds of a screen per part (was 4.5 screens in all, which felt slow)
+                end: () => `+=${window.innerHeight * 3.6}`,
                 pin: true,
                 scrub: 0.8,
                 anticipatePin: 1,
@@ -199,8 +209,9 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>, { waitForOnl
                 const off = (1 - p) * (1 - p);
                 const angle = -140 * off + Math.sin(p * Math.PI * 6) * 26 * off;
                 gsap.to(needle, { rotation: angle, svgOrigin: '0 0', duration: 0.6, ease: 'power2.out', overwrite: true });
-                if (hzEl) hzEl.textContent = (50 - 0.8 * off).toFixed(1);
                 const locked = p > 0.985;
+                // the readout climbs steadily with the page and only reads 50.0 once it is locked at Contact
+                if (hzEl) hzEl.textContent = locked ? '50.0' : Math.min(49.9, 49.2 + 0.8 * p).toFixed(1);
                 dial.classList.toggle('is-locked', locked);
                 dial.classList.toggle('is-visible', self.scroll() > window.innerHeight * 0.6);
                 if (stateEl) stateEl.textContent = locked ? 'In sync' : 'Synchronizing';
@@ -336,6 +347,7 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>, { waitForOnl
           }
 
           return () => {
+            window.removeEventListener(ONLINE_EVENT, playIntro);
             how.classList.remove('is-pinned');
             q('.anatomy')[0]?.classList.remove('is-pinned');
           };

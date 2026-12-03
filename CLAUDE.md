@@ -44,14 +44,14 @@
 - `src/index.css`: design tokens, layout and responsive rules.
 
 ## Key animations (keep them working)
-- Hero: photoreal 10 s film (`public/media/hero-dawn-*`): night under floodlights → gensets start (amber) → power out on the lines (blue) → sunrise, solar (gold) → batteries (teal); camera settles with the plant on the right. Plays once and holds on the last frame; 720p file on phones; reduced motion shows the last frame as a still; slight push-in on scroll. Services bar with energy-colour dots at the bottom. Headline "CNG powers ___." rolls through `heroWords` in `App.tsx` (progress, cities, mines, concerts, industry), each held ~2.4 s, looping back to "progress"; paused off screen; static "progress" under reduced motion.
+- Hero: photoreal 10 s film (`public/media/hero-dawn-*`): night under floodlights → gensets start (amber) → power out on the lines (blue) → sunrise, solar (gold) → batteries (teal); camera settles with the plant on the right. Plays once and holds on the last frame; 720p file on phones; reduced motion shows the last frame as a still; slight push-in on scroll. Services bar with energy-colour dots at the bottom. Headline "CNG powers ___." rolls through `heroWords` in `App.tsx` (progress, cities, mines, concerts, industry), each held ~2.4 s, running through once and resting on "progress" (no endless loop: WCAG 2.2.2); paused off screen; static "progress" under reduced motion.
 - How it works: pins on ≥960px at its natural height, locking when centred in the screen (a forced 100vh height left empty bands above and below on tall screens); the five stage renders (survey, deploy, connect, operate, evolve) crossfade as you scroll, chapter text, stage badge and energy-gradient rail follow. Scrubbed without pinning on mobile; reduced motion shows the finished plant.
 - Who we serve: "CNG powers ___." stays sticky and the word follows the card in view.
 - Footprint: Fig. 03 hub appears, spokes draw out.
 - Header hides on scroll down and shows on scroll up. Dashed lines fade in (drawing them would remove the dashes).
 
 ## Status (Dec 2026)
-- Homepage copy was written before the full business context was available. Revisit it against docs/company-profile.md: lead with power rental and O&M as the core, mining/industrial as the growth focus, and hybrid as the evolution.
+- Homepage copy was rewritten against docs/company-profile.md on 2026-12-03 (branch concept/in-sync): power rental and O&M lead, mining is the growth customer, hybrid is "the next step". Keep new copy in that order and voice.
 - Homepage built and working on desktop and mobile. No console errors.
 - **Open decisions:** logo direction (A "Stacks" bars mark, B "Current" wordmark with power-line underline, C "Horizon" sun + bolt); whether to add a **French version** (recommended, since francophone West African clients and governments expect it).
 - **Waiting on the owner for:** real stats, 2–3 showable projects, office address / phone, photos.
