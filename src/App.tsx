@@ -6,6 +6,9 @@ import { COLORS } from './hero3d/state';
 import { hubSvg } from './art/hub';
 import { usePageMotion, useSmoothScroll } from './useMotion';
 
+/** Bump when renders or the hero film are re-rendered, so browsers fetch the new files instead of cached ones. */
+const ASSET_V = '2';
+
 /**
  * Hero film: the photoreal dawn sequence rendered in Blender (3d/scene/build_scene.py --anim dawn).
  * Plays once and holds on its final morning frame. Phones get a lighter 720p file.
@@ -29,11 +32,11 @@ function HeroFilm() {
     v.play()?.catch(() => setStill(true));
   }, []);
 
-  if (still) return <img className="hero-video" src="media/hero-dawn-last.webp" alt="" />;
+  if (still) return <img className="hero-video" src={`media/hero-dawn-last.webp?v=${ASSET_V}`} alt="" />;
   return (
-    <video ref={ref} className="hero-video" poster="media/hero-dawn-first.webp" autoPlay muted playsInline preload="auto" disablePictureInPicture>
-      <source src="media/hero-dawn-720.mp4" type="video/mp4" media="(max-width: 760px)" />
-      <source src="media/hero-dawn-1080.mp4" type="video/mp4" />
+    <video ref={ref} className="hero-video" poster={`media/hero-dawn-first.webp?v=${ASSET_V}`} autoPlay muted playsInline preload="auto" disablePictureInPicture>
+      <source src={`media/hero-dawn-720.mp4?v=${ASSET_V}`} type="video/mp4" media="(max-width: 760px)" />
+      <source src={`media/hero-dawn-1080.mp4?v=${ASSET_V}`} type="video/mp4" />
     </video>
   );
 }
@@ -64,7 +67,7 @@ const Label = ({ children, light = false, index, color }: { children: ReactNode;
 );
 
 /** Renders of the 3D models (made with the dev-only render studio, public/renders/). */
-const render = (name: string) => `renders/${name}.webp`;
+const render = (name: string) => `renders/${name}.webp?v=${ASSET_V}`;
 
 const services = [
   {
