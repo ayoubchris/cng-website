@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import SplitText from './components/reactbits/SplitText';
 import ScrollReveal from './components/reactbits/ScrollReveal';
 import { Bolt, Check, Drop, Sun, Wrench } from './components/Icons';
@@ -15,10 +15,14 @@ const ASSET_V = '2';
  * Plays once and holds on its final morning frame. Phones get a lighter 720p file.
  * Reduced motion: the final frame as a still, no video.
  */
-function HeroFilm() {
+function HeroFilm({ onStage }: { onStage: (state: 'playing' | 'done') => void }) {
   const reduce = useMemo(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches, []);
   const [still, setStill] = useState(reduce);
   const ref = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    if (still) onStage('done');
+  }, [still, onStage]);
 
   useEffect(() => {
     const v = ref.current;
@@ -29,11 +33,15 @@ function HeroFilm() {
     v.setAttribute('muted', '');
     v.setAttribute('playsinline', '');
     v.setAttribute('webkit-playsinline', '');
+    // the services bar under the hero lights up in step with the film
+    const onPlaying = () => onStage('playing');
+    v.addEventListener('playing', onPlaying, { once: true });
     // Low Power Mode / data saver refuse playback: show the finished morning frame instead of a play button
     v.play()?.catch(() => setStill(true));
-  }, []);
+    return () => v.removeEventListener('playing', onPlaying);
+  }, [onStage]);
 
-  if (still) return <img className="hero-video" src={`media/hero-dawn-last.webp?v=${ASSET_V}`} alt="" />;
+  if (still) return <img className="hero-video" src={`media/hero-dawn-last.webp?v=${ASSET_V}`} alt="" fetchPriority="high" />;
   return (
     <video ref={ref} className="hero-video" poster={`media/hero-dawn-first.webp?v=${ASSET_V}`} autoPlay muted playsInline preload="auto" disablePictureInPicture>
       <source src={`media/hero-dawn-720.mp4?v=${ASSET_V}`} type="video/mp4" media="(max-width: 760px)" />
@@ -176,6 +184,13 @@ export default function App() {
   const root = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [film, setFilm] = useState<'waiting' | 'playing' | 'done'>('waiting');
+  const onStage = useCallback((state: 'playing' | 'done') => setFilm(f => (f === 'done' ? f : state)), []);
+  // if the film never starts (slow network, autoplay held back without an error), light the bar anyway
+  useEffect(() => {
+    const t = window.setTimeout(() => setFilm(f => (f === 'waiting' ? 'done' : f)), 5000);
+    return () => window.clearTimeout(t);
+  }, []);
   const closeMenu = () => setMenuOpen(false);
   useEffect(() => {
     if (!menuOpen) return;
@@ -227,9 +242,9 @@ export default function App() {
 
       <main id="main">
         {/* Hero: photoreal film of a CNG site switching on at dawn. */}
-        <section id="top" className="hero3d" ref={heroRef}>
+        <section id="top" className={`hero3d film-${film}`} ref={heroRef}>
           <div className="hero3d-stage" aria-hidden="true">
-            <HeroFilm />
+            <HeroFilm onStage={onStage} />
           </div>
           <div className="hero3d-shade" aria-hidden="true" />
           <div className="container hero3d-inner">
@@ -257,9 +272,9 @@ export default function App() {
           </div>
           <div className="hero3d-services">
             <div className="container hs-grid" aria-label="What we do">
-              {services.map(s => (
-                <a key={s.title} href="#services" className="hs-cell">
-                  <i className="hs-dot" style={{ background: s.color, boxShadow: `0 0 12px ${s.color}` }} />
+              {services.map((s, i) => (
+                <a key={s.title} href="#services" className="hs-cell" style={{ '--c': s.color, '--i': i } as CSSProperties}>
+                  <i className="hs-dot" />
                   <span className="hs-name">{s.title}</span>
                 </a>
               ))}
@@ -446,7 +461,7 @@ export default function App() {
         </section>
 
         {/* CTA */}
-        <section id="contact" className="cta" style={{ '--cta-bg': `url(${render('night')})` } as CSSProperties}>
+        <section id="contact" className="cta">
           <div className="container cta-row">
             <div className="cta-copy">
               <Label color={COLORS.solar} light>Contact</Label>

@@ -122,6 +122,14 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>) {
             scrollTrigger: { trigger: '.hero3d', start: 'top top', end: 'bottom top', scrub: true }
           });
 
+          // the headline lifts away as the page takes over, so the film is the last thing you see of the hero
+          gsap.to('.hero3d-copy', {
+            y: -72,
+            autoAlpha: 0,
+            ease: 'none',
+            scrollTrigger: { trigger: '.hero3d', start: 'top top', end: '65% top', scrub: true }
+          });
+
           // ---- Generic reveals ----
           gsap.set('[data-reveal]', { autoAlpha: 0, y: 24 });
           ScrollTrigger.batch('[data-reveal]', {
@@ -215,7 +223,21 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>) {
             .timeline({ defaults: { ease: EASE }, scrollTrigger: { trigger: '.hub-art', start: 'top 75%', once: true } })
             .from('.hub-art .hub-core', { autoAlpha: 0, duration: 0.5 })
             .from('.hub-art .hub-spoke', { drawSVG: 0, duration: 0.7, stagger: 0.06, ease: 'power1.inOut' }, '-=0.1')
-            .from('.hub-art .hub-node, .hub-art .hub-spoke-dashed', { autoAlpha: 0, duration: 0.4, stagger: 0.06 }, '-=0.4');
+            .from('.hub-art .hub-node', { autoAlpha: 0, scale: 0.6, transformOrigin: '50% 50%', duration: 0.45, stagger: 0.06 }, '-=0.45')
+            // one pulse travels out along each spoke, and each site answers with a single ring
+            .add(() => {
+              q('.hub-art .hub-pulse').forEach((dot, i) => {
+                const el = dot as Element;
+                gsap
+                  .timeline({ delay: i * 0.12 })
+                  .set(el, { attr: { cx: 230, cy: 220 }, opacity: 1 })
+                  .to(el, { attr: { cx: Number(el.getAttribute('data-x')), cy: Number(el.getAttribute('data-y')) }, duration: 0.9, ease: 'power2.inOut' })
+                  .to(el, { opacity: 0, duration: 0.2 }, '-=0.1');
+              });
+              q('.hub-art .hub-ping').forEach((ring, i) => {
+                gsap.fromTo(ring, { attr: { r: 6 }, opacity: 0.9 }, { attr: { r: 22 }, opacity: 0, duration: 1, ease: 'power2.out', delay: 0.8 + i * 0.12 });
+              });
+            });
 
           return () => how.classList.remove('is-pinned');
         }

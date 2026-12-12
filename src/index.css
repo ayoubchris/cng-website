@@ -91,10 +91,10 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 }
 .h2.on-dark { color: #fff; }
 .h3 { font-family: var(--display); font-weight: 500; font-size: 22px; line-height: 1.2; letter-spacing: -0.02em; color: var(--ink); }
-.lead { font-size: 18px; line-height: 1.65; color: var(--body); text-wrap: pretty; }
+.lead { font-size: 18px; line-height: 1.6; color: var(--body); text-wrap: pretty; max-width: 40em; }
 .lead.on-dark { color: var(--on-dark); }
 .narrow { max-width: 620px; }
-.body { font-size: 15.5px; line-height: 1.65; color: var(--body); }
+.body { font-size: 15.5px; line-height: 1.65; color: var(--body); text-wrap: pretty; }
 .on-dark { color: #fff; }
 .kicker { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .kicker.small { font-size: 11px; }
@@ -236,11 +236,28 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 .hero3d .hero-sub { color: #d5deea; }
 .hero3d-services { position: absolute; inset: auto 0 0 0; border-top: 1px solid rgba(255, 255, 255, 0.14); background: rgba(4, 13, 31, 0.42); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
 .hs-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
-.hs-cell { display: flex; align-items: center; gap: 12px; padding: 20px 22px; text-decoration: none; color: #fff; border-left: 1px solid rgba(255, 255, 255, 0.1); transition: background-color 0.25s ease; }
+.hs-cell { --c: var(--blue-bright); position: relative; display: flex; align-items: center; gap: 12px; padding: 20px 22px; text-decoration: none; color: #fff; border-left: 1px solid rgba(255, 255, 255, 0.1); transition: background-color 0.25s ease; }
 .hs-cell:first-child { border-left: 0; padding-left: 0; }
-.hs-cell:hover { background: rgba(255, 255, 255, 0.05); color: #fff; }
-.hs-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
-.hs-name { font-family: var(--display); font-size: 16px; font-weight: 500; }
+@media (hover: hover) { .hs-cell:hover { background: rgba(255, 255, 255, 0.05); color: #fff; } }
+.hs-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--c); opacity: 0.35; transition: opacity 0.6s ease, box-shadow 0.6s ease; }
+.hs-name { font-family: var(--display); font-size: 16px; font-weight: 500; letter-spacing: -0.01em; color: rgba(255, 255, 255, 0.72); transition: color 0.6s ease; }
+/* each service lights up in step with the hero film: gensets, crews, sunrise and solar, then water */
+.hs-cell::after { content: ''; position: absolute; inset: -1px 0 auto 0; height: 2px; background: linear-gradient(90deg, var(--c), color-mix(in srgb, var(--c) 30%, transparent)); transform: scaleX(0); transform-origin: 0 50%; }
+.hs-cell:first-child::after { left: 0; }
+.film-playing .hs-cell::after { animation: hs-fill 1.6s cubic-bezier(0.65, 0, 0.35, 1) forwards; animation-delay: calc(1.1s + var(--i) * 2.2s); }
+.film-playing .hs-dot { animation: hs-dot 0.6s ease forwards; animation-delay: calc(1.5s + var(--i) * 2.2s); }
+.film-playing .hs-name { animation: hs-name 0.6s ease forwards; animation-delay: calc(1.5s + var(--i) * 2.2s); }
+.film-done .hs-cell::after { transform: scaleX(1); }
+.film-done .hs-dot { opacity: 1; box-shadow: 0 0 12px var(--c); }
+.film-done .hs-name { color: #fff; }
+@keyframes hs-fill { to { transform: scaleX(1); } }
+@keyframes hs-dot { to { opacity: 1; box-shadow: 0 0 12px var(--c); } }
+@keyframes hs-name { to { color: #fff; } }
+@media (prefers-reduced-motion: reduce) {
+  .hs-cell::after { transform: scaleX(1); }
+  .hs-dot { opacity: 1; }
+  .hs-name { color: #fff; }
+}
 
 .scene-labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 .scene-label { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; align-items: center; white-space: nowrap; will-change: transform, opacity; }
@@ -331,6 +348,7 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 .chapter-num { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-family: var(--mono); font-size: 11.5px; font-weight: 600; color: var(--blue); background: #fff; border: 1px solid var(--line-strong); box-shadow: var(--shadow-sm); }
 .chapter .h3 { margin: 5px 0 6px; }
 .how-shots { position: relative; aspect-ratio: 1800 / 1125; border-radius: var(--radius-lg); overflow: hidden; background: #cbb8a6; border: 1px solid var(--line); box-shadow: var(--shadow-lg); }
+.how-shots::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(10, 37, 64, 0.08); pointer-events: none; }
 .how-shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .how-badge {
   position: absolute; left: 16px; top: 16px; display: inline-flex; align-items: center; gap: 8px;
@@ -413,7 +431,11 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 .fact { display: grid; grid-template-columns: 110px 1fr; gap: 20px; padding: 16px 0; border-top: 1px solid var(--line-dark); }
 .fact dt { font-family: var(--display); font-size: 17px; font-weight: 500; color: #fff; }
 .fact dd { font-size: 15px; line-height: 1.55; color: var(--on-dark); }
-.hub-figure { position: relative; padding: 22px 24px 24px; background: #fff; border-radius: var(--radius-lg); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 40px 90px -30px rgba(0, 0, 0, 0.7), 0 0 140px -10px rgba(31, 224, 192, 0.22); }
+.hub-figure {
+  position: relative; padding: 24px; border-radius: var(--radius-lg);
+  background: radial-gradient(70% 60% at 50% 45%, rgba(255, 199, 44, 0.06), transparent 70%), linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 40px 90px -40px rgba(0, 0, 0, 0.8);
+}
 .hub-art { aspect-ratio: 1; max-height: 520px; }
 .hub-art svg { width: 100%; height: 100%; }
 
@@ -455,7 +477,6 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
     radial-gradient(40% 70% at 50% 135%, rgba(31, 224, 192, 0.22), transparent 62%),
     radial-gradient(45% 70% at 92% 120%, rgba(61, 155, 255, 0.32), transparent 62%),
     linear-gradient(180deg, var(--night) 0%, rgba(8, 20, 40, 0.62) 28%, rgba(6, 15, 33, 0.72) 100%),
-    var(--cta-bg, none) 55% 60% / cover no-repeat,
     #060f21;
 }
 .cta::before {
