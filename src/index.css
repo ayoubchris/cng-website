@@ -485,7 +485,10 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 }
 /* the four energy colours as one thin bar along the bottom of the contact band */
 .cta::after { content: ''; position: absolute; inset: auto 0 0 0; height: 3px; background: linear-gradient(90deg, var(--diesel) 0 25%, var(--solar) 25% 50%, var(--storage) 50% 75%, var(--blue-bright) 75% 100%); }
-.cta-row { position: relative; padding-block: 140px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px; }
+.cta-row { position: relative; padding-block: 140px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 32px; }
+/* the section rule runs the full width, over the buttons too */
+.cta-row::before { content: ''; flex: 0 0 100%; border-top: 1px solid var(--line-dark); }
+.cta .cta-copy > .label:first-child { padding-top: 0; border-top: 0 !important; }
 .cta-copy { flex: 1 1 520px; min-width: 0; }
 .cta-copy .h2 { font-size: clamp(40px, 5.4vw, 80px); }
 
