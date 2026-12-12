@@ -51,6 +51,16 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>) {
         }
       });
 
+      // ---- Header: dark glass once the dark half of the page (why CNG onwards) is under it ----
+      if (header && document.querySelector('.dusk')) {
+        ScrollTrigger.create({
+          trigger: '.dusk',
+          start: 'top 40px',
+          end: 'max',
+          toggleClass: { targets: header, className: 'on-dark' }
+        });
+      }
+
       // ---- Header: the link for the section in view stays underlined ----
       document.querySelectorAll<HTMLAnchorElement>('.main-nav a[href^="#"]').forEach(link => {
         const target = document.querySelector(link.getAttribute('href') ?? '');
@@ -151,7 +161,9 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>) {
           ScrollTrigger.batch('[data-reveal]', {
             start: 'top 88%',
             once: true,
-            onEnter: batch => gsap.to(batch, { autoAlpha: 1, y: 0, stagger: 0.08, duration: 0.8, ease: EASE })
+            onEnter: batch => gsap.to(batch, { autoAlpha: 1, y: 0, stagger: 0.08, duration: 0.8, ease: EASE }),
+            // a jump past a block (menu link, back button) still shows it when you scroll back up to it
+            onEnterBack: batch => gsap.to(batch, { autoAlpha: 1, y: 0, stagger: 0.08, duration: 0.8, ease: EASE })
           });
 
           // ---- How it works ----

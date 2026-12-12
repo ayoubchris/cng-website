@@ -186,6 +186,16 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 .site-header:has(.mobile-menu.is-open) .menu-btn { border-color: var(--line-strong); background: #fff; }
 .site-header:has(.mobile-menu.is-open) .menu-btn span { background: var(--ink); }
 
+/* over the dark half of the page (why CNG to the footer) the header turns to dark glass */
+.site-header.on-dark { background: rgba(8, 20, 40, 0.72); border-bottom-color: rgba(255, 255, 255, 0.08); }
+.site-header.on-dark .logo-symbol { fill: #FFC72C; }
+.site-header.on-dark .logo-word { fill: #fff; }
+.site-header.on-dark .main-nav a { color: rgba(255, 255, 255, 0.72); }
+.site-header.on-dark .main-nav a.is-current { color: #fff; }
+@media (hover: hover) { .site-header.on-dark .main-nav a:hover { color: #fff; } }
+.site-header.on-dark .menu-btn { border-color: rgba(255, 255, 255, 0.24); background: rgba(255, 255, 255, 0.06); }
+.site-header.on-dark .menu-btn span { background: #fff; }
+
 /* ---------- 3D hero (dawn) ---------- */
 .hero-title {
   font-family: var(--display); font-weight: 500;
