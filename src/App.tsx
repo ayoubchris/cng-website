@@ -59,10 +59,9 @@ const Heading = ({ text, light = false }: { text: string; light?: boolean }) => 
 );
 
 /** Section eyebrow: a small frosted chip, like the callouts in the 3D scene. */
-const Label = ({ children, light = false, index, color }: { children: ReactNode; light?: boolean; index?: string; color?: string }) => (
+const Label = ({ children, light = false, color }: { children: ReactNode; light?: boolean; color?: string }) => (
   <div className={`label${light ? ' on-dark' : ''}`} data-reveal>
-    <i className="label-dot" style={color ? { background: color, boxShadow: `0 0 10px ${color}` } : undefined} />
-    {index && <span className="label-index">{index}</span>}
+    <i className="label-dot" style={color ? { background: color } : undefined} />
     {children}
   </div>
 );
@@ -123,28 +122,40 @@ const chapters = [
 const sectors = [
   {
     word: 'mines',
+    color: COLORS.diesel,
     title: 'Mining & industrial',
     body: 'Prime and backup power for remote mines and plants, with a clear path to hybrid as operations grow.',
     points: ['Off-grid prime power', 'Hybrid fuel savings', 'Site water & wastewater']
   },
   {
     word: 'cities',
+    color: COLORS.grid,
     title: 'Utilities & governments',
     body: 'Emergency and medium-term capacity when demand outruns the grid, plus water systems for public services.',
     points: ['Fast-track capacity', 'Grid support', 'Municipal water systems']
   },
   {
     word: 'business',
+    color: COLORS.solar,
     title: 'Businesses & critical services',
     body: 'Dependable power for banks, hotels, telecoms, factories and critical public services that cannot afford to go dark.',
     points: ['Dedicated plants', 'Backup and peak support', 'Full O&M included']
   },
   {
     word: 'growth',
+    color: COLORS.storage,
     title: 'Investors & partners',
     body: 'An operating platform, already on the ground, built to grow into long-term hybrid assets.',
     points: ['Operating fleet and team', 'Hybrid transition', 'Room to expand']
   }
+];
+
+const navLinks: [string, string][] = [
+  ['#services', 'Services'],
+  ['#how', 'How it works'],
+  ['#sectors', 'Who we serve'],
+  ['#company', 'Why CNG'],
+  ['#footprint', 'Footprint']
 ];
 
 const reasons = [
@@ -160,11 +171,12 @@ const hubFacts = [
   ['Crews', 'Field teams mobilized from one base and kept on call.']
 ];
 
-const projects = ['Power rental', 'Hybrid power', 'Water technology'];
 
 export default function App() {
   const root = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLElement>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const closeMenu = () => setMenuOpen(false);
   useSmoothScroll();
   usePageMotion(root);
 
@@ -178,14 +190,31 @@ export default function App() {
             <Logo />
           </a>
           <nav aria-label="Main" className="main-nav">
-            <a href="#services">Services</a>
-            <a href="#how">How it works</a>
-            <a href="#sectors">Who we serve</a>
-            <a href="#company">Why CNG</a>
-            <a href="#projects">Projects</a>
+            {navLinks.map(([href, text]) => (
+              <a key={href} href={href}>{text}</a>
+            ))}
           </nav>
-          <a href="#contact" className="btn btn-primary btn-sm">Contact us</a>
+          <div className="header-actions">
+            <a href="#contact" className="btn btn-primary btn-sm">Contact us</a>
+            <button
+              type="button"
+              className={`menu-btn${menuOpen ? ' is-open' : ''}`}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+              onClick={() => setMenuOpen(o => !o)}
+            >
+              <span /><span />
+            </button>
+          </div>
         </div>
+        <nav id="mobile-menu" aria-label="Mobile" className={`mobile-menu${menuOpen ? ' is-open' : ''}`} hidden={!menuOpen}>
+          <div className="container">
+            {navLinks.map(([href, text]) => (
+              <a key={href} href={href} onClick={closeMenu}>{text}</a>
+            ))}
+          </div>
+        </nav>
       </header>
 
       <main id="main">
@@ -220,10 +249,9 @@ export default function App() {
           </div>
           <div className="hero3d-services">
             <div className="container hs-grid" aria-label="What we do">
-              {services.map((s, i) => (
+              {services.map(s => (
                 <a key={s.title} href="#services" className="hs-cell">
                   <i className="hs-dot" style={{ background: s.color, boxShadow: `0 0 12px ${s.color}` }} />
-                  <span className="hs-index">{String(i + 1).padStart(2, '0')}</span>
                   <span className="hs-name">{s.title}</span>
                 </a>
               ))}
@@ -246,41 +274,23 @@ export default function App() {
           </div>
         </section>
 
-        {/* Stats (placeholders until real figures are supplied) */}
-        <section className="stats" aria-label="At a glance">
-          <div className="container stats-grid">
-            {[
-              ['[XX]+', 'Projects delivered'],
-              ['[X]', 'Countries served'],
-              ['[XX]+', 'Years of operating experience'],
-              ['[XXX]', 'Engineers & field staff']
-            ].map(([n, l], i) => (
-              <div key={l} className="stat" data-reveal>
-                <span className="stat-rule" style={{ background: [COLORS.diesel, COLORS.solar, COLORS.storage, COLORS.grid][i] }} />
-                <div className="stat-num">{n}</div>
-                <div className="stat-label">{l}</div>
-              </div>
-            ))}
-          </div>
-        </section>
-
         {/* Services */}
         <section id="services" className="section">
           <div className="container">
-            <Label index="01" color={COLORS.diesel}>Services</Label>
+            <Label color={COLORS.diesel}>Services</Label>
             <Heading text="Power that arrives ready to run, and stays that way" />
             <p className="lead narrow" data-reveal>Rental and operations are our core. Hybrid and water extend what a site can do.</p>
             <div className="services">
-              {services.map(({ icon: Icon, color, img, alt, title, body, points }, i) => (
+              {services.map(({ icon: Icon, color, img, alt, title, body, points }) => (
                 <article key={title} className="service" style={{ '--c': color } as CSSProperties} data-reveal>
                   <div className="service-media">
                     <img src={render(img)} alt={alt} loading="lazy" decoding="async" width={1600} height={1100} />
                   </div>
                   <div className="service-body">
-                    <div className="service-top">
-                      <span className="service-chip"><Icon width={15} height={15} />{String(i + 1).padStart(2, '0')}</span>
-                    </div>
-                    <h3 className="h3">{title}</h3>
+                    <h3 className="h3 service-title">
+                      <span className="service-icon"><Icon width={18} height={18} /></span>
+                      {title}
+                    </h3>
                     <p className="body">{body}</p>
                     <ul className="checks">
                       {points.map(p => (
@@ -299,7 +309,7 @@ export default function App() {
           <div className="how-pin">
             <div className="container how-grid">
               <div className="how-text">
-                <Label index="02" color={COLORS.grid}>How it works</Label>
+                <Label color={COLORS.grid}>How it works</Label>
                 <h2 className="h2 how-title">From survey to a plant that runs</h2>
                 <ol className="chapters">
                   {chapters.map((c, i) => (
@@ -338,7 +348,7 @@ export default function App() {
                     />
                   ))}
                   <figcaption className="how-badge">
-                    <i />Stage <span className="stage-num">01</span> / 05
+                    <i />Stage <span className="stage-num">1</span> of 5
                   </figcaption>
                 </div>
                 <div className="how-rail" aria-hidden="true">
@@ -353,16 +363,15 @@ export default function App() {
         <section id="sectors" className="section afternoon">
           <div className="container sectors">
             <div className="sectors-sticky">
-              <Label index="03" color={COLORS.solar}>Who we serve</Label>
+              <Label color={COLORS.solar}>Who we serve</Label>
               <p className="powers" aria-hidden="true">
                 CNG powers <span className="nowrap"><span className="powers-word">{sectors[0].word}</span>.</span>
               </p>
               <p className="lead" data-reveal>One operator for the sites that can't afford to stop.</p>
             </div>
             <div className="sector-list">
-              {sectors.map((s, i) => (
-                <article key={s.title} className="card sector" data-word={s.word}>
-                  <div className="kicker"><span className="sector-num">{String(i + 1).padStart(2, '0')}</span>CNG powers {s.word}.</div>
+              {sectors.map(s => (
+                <article key={s.title} className="card sector" data-word={s.word} style={{ '--c': s.color } as CSSProperties}>
                   <h3 className="h3">{s.title}</h3>
                   <p className="body">{s.body}</p>
                   <ul className="checks">
@@ -379,13 +388,12 @@ export default function App() {
         {/* Why CNG */}
         <section id="company" className="section dusk">
           <div className="container">
-            <Label index="04" color={COLORS.diesel} light>Why CNG</Label>
+            <Label color={COLORS.diesel} light>Why CNG</Label>
             <Heading text="Built for the hardest sites" light />
             <div className="reasons">
               {reasons.map((r, i) => (
                 <div key={r.title} className="reason" style={{ '--c': [COLORS.diesel, COLORS.solar, COLORS.storage, COLORS.grid][i] } as CSSProperties} data-reveal>
                   <span className="reason-rule" />
-                  <div className="reason-num">{String(i + 1).padStart(2, '0')}</div>
                   <h3 className="h3">{r.title}</h3>
                   <p className="body">{r.body}</p>
                 </div>
@@ -398,7 +406,7 @@ export default function App() {
         <section id="footprint" className="section evening">
           <div className="container split">
             <div className="split-left">
-              <Label index="05" color={COLORS.storage} light>Our footprint</Label>
+              <Label color={COLORS.storage} light>Our footprint</Label>
               <Heading text="A hub close to every site" light />
               <p className="lead on-dark" data-reveal>
                 Our hub-and-spoke model keeps equipment, spares and crews within reach of every plant we run. We are
@@ -414,39 +422,18 @@ export default function App() {
               </dl>
             </div>
             <figure className="hub-figure" data-reveal>
-              <figcaption className="fig-head">
-                <span>Fig. 03</span>
-                <span>Hub-and-spoke operating model</span>
-              </figcaption>
+              <figcaption className="sr-only">Hub-and-spoke operating model</figcaption>
               <div className="hub-art" dangerouslySetInnerHTML={{ __html: hubSvg }} />
             </figure>
           </div>
         </section>
 
-        {/* Projects: photo-ready placeholders */}
-        <section id="projects" className="section night">
-          <div className="container">
-            <div className="projects-head">
-              <div>
-                <Label index="06" color={COLORS.grid} light>Projects</Label>
-                <Heading text="Proof in the field" light />
-              </div>
-              <a href="#projects" className="text-link big" data-reveal>View all projects →</a>
-            </div>
-            <div className="projects-grid">
-              {projects.map(p => (
-                <article key={p} className="project-card">
-                  <div className="project-photo">
-                    <span>[Project photo]</span>
-                  </div>
-                  <div className="project-body">
-                    <div className="kicker small">{p} · [Country]</div>
-                    <h3 className="h3">[Project name]</h3>
-                    <div className="meta">[Client type] · [Year]</div>
-                  </div>
-                </article>
-              ))}
-            </div>
+        {/* Night band: the plant after dark, full width (real project stories go here once they can be shown) */}
+        <section className="night-band" aria-label="Day and night operation">
+          <img src={render('night')} alt="A CNG plant running at night under its floodlights" loading="lazy" decoding="async" width={1920} height={1080} />
+          <div className="night-band-shade" aria-hidden="true" />
+          <div className="container night-band-copy">
+            <p className="night-band-text" data-reveal>Day and night, our own crews keep the plant running.</p>
           </div>
         </section>
 
@@ -471,8 +458,7 @@ export default function App() {
           <div className="footer-grid">
             <div className="footer-brand">
               <Logo title="CNG" />
-              <p>CNG powers progress.</p>
-              <a href="#top" className="text-link">[LinkedIn]</a>
+              <p>Power and water infrastructure, delivered and operated by our own crews.</p>
             </div>
             <nav aria-label="Services" className="footer-col">
               <div className="footer-title">Services</div>
@@ -483,18 +469,21 @@ export default function App() {
             <nav aria-label="Company" className="footer-col">
               <div className="footer-title">Company</div>
               <a href="#company">Why CNG</a>
+              <a href="#how">How it works</a>
+              <a href="#sectors">Who we serve</a>
               <a href="#footprint">Footprint</a>
-              <a href="#projects">Projects</a>
-              <a href="#contact">Careers</a>
             </nav>
             <div className="footer-col">
               <div className="footer-title">Contact</div>
-              <span>[Head office address]</span>
               <a href="mailto:info@cngpowers.com">info@cngpowers.com</a>
-              <span>[Phone number]</span>
+              <a href="#contact">Request power</a>
+              <a href="mailto:info@cngpowers.com?subject=Investor%20relations">Investor relations</a>
             </div>
           </div>
-          <div className="footer-base">© 2026 CNG. All rights reserved.</div>
+          <div className="footer-base">
+            <span>© 2026 CNG. All rights reserved.</span>
+            <span className="footer-tag">CNG powers progress.</span>
+          </div>
         </div>
       </footer>
     </div>

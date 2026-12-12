@@ -46,7 +46,8 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>) {
           if (!header) return;
           const y = self.scroll();
           header.classList.toggle('is-scrolled', y > 8);
-          header.classList.toggle('is-hidden', self.direction === 1 && y > 480);
+          const menuOpen = header.querySelector('.mobile-menu.is-open');
+          header.classList.toggle('is-hidden', !menuOpen && self.direction === 1 && y > 480);
         }
       });
 
@@ -129,15 +130,6 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>) {
             onEnter: batch => gsap.to(batch, { autoAlpha: 1, y: 0, stagger: 0.08, duration: 0.8, ease: EASE })
           });
 
-          gsap.from('.stat-rule', {
-            scaleX: 0,
-            transformOrigin: '0 50%',
-            duration: 0.9,
-            ease: 'power2.inOut',
-            stagger: 0.1,
-            scrollTrigger: { trigger: '.stats', start: 'top 85%', once: true }
-          });
-
           // ---- How it works ----
           // Desktop: the section locks and the five stage renders build the site up as you scroll.
           // Phones: no locking (it fought the scroll); each stage is its own card that settles in as it arrives.
@@ -173,7 +165,7 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>) {
               },
               onUpdate: () => {
                 if (!stageNum) return;
-                const stage = String(Math.min(5, Math.floor(tl.progress() * 5) + 1)).padStart(2, '0');
+                const stage = String(Math.min(5, Math.floor(tl.progress() * 5) + 1));
                 if (stageNum.textContent !== stage) stageNum.textContent = stage;
               }
             });
@@ -217,20 +209,6 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>) {
             .from('.hub-art .hub-core', { autoAlpha: 0, duration: 0.5 })
             .from('.hub-art .hub-spoke', { drawSVG: 0, duration: 0.7, stagger: 0.06, ease: 'power1.inOut' }, '-=0.1')
             .from('.hub-art .hub-node, .hub-art .hub-spoke-dashed', { autoAlpha: 0, duration: 0.4, stagger: 0.06 }, '-=0.4');
-
-          // ---- Projects: cards uncover upward ----
-          gsap.fromTo(
-            '.project-card',
-            { clipPath: 'inset(12% 0% 0% 0%)', autoAlpha: 0 },
-            {
-              clipPath: 'inset(0% 0% 0% 0%)',
-              autoAlpha: 1,
-              duration: 0.9,
-              ease: EASE,
-              stagger: 0.1,
-              scrollTrigger: { trigger: '.projects-grid', start: 'top 85%', once: true }
-            }
-          );
 
           return () => how.classList.remove('is-pinned');
         }
