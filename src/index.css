@@ -137,7 +137,7 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
   transition: transform 0.4s var(--ease), border-color 0.4s ease, background-color 0.4s ease;
 }
 .site-header.is-scrolled { border-bottom-color: var(--line); }
-.site-header.is-hidden { transform: translateY(-100%); }
+.site-header.is-hidden { transform: translateY(calc(-100% - 24px)); }
 .header-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 68px; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
 /* CNG lockup: navy on light, yellow symbol + white wordmark on dark (brand/CNG-logo guidelines) */
