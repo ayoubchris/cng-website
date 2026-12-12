@@ -204,6 +204,7 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
   .site-header:has(.mobile-menu.is-open) { background: rgba(245, 243, 238, 0.98); }
   .site-header:has(.mobile-menu.is-open) .logo-symbol { fill: #0A2540; }
   .site-header:has(.mobile-menu.is-open) .logo-word { fill: #0A2540; }
+  .site-header:has(.mobile-menu.is-open) .btn-primary { background: var(--navy); color: #fff; }
 }
 
 /* header sits on the dark hero until you scroll */

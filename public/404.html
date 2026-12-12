@@ -14,8 +14,8 @@
       * { box-sizing: border-box; margin: 0; }
       html, body { height: 100%; }
       body {
-        min-height: 100%; display: flex; flex-direction: column;
-        background: radial-gradient(120% 80% at 80% 0%, #12345c 0%, #0a2540 45%, #061a2e 100%);
+        min-height: 100%; display: flex; flex-direction: column; position: relative;
+        background: #07111f;
         color: #fff; font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
         -webkit-font-smoothing: antialiased;
       }
@@ -32,16 +32,18 @@
       }
       section + section { border-left: 1px solid rgba(255,255,255,.14); padding-left: 56px; }
       @media (max-width: 760px) { section + section { border-left: 0; padding-left: 0; border-top: 1px solid rgba(255,255,255,.14); padding-top: 40px; } }
-      h1, h2 { font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 500; font-size: clamp(30px, 4vw, 44px); line-height: 1.08; letter-spacing: -0.03em; text-wrap: balance; }
+      h1, h2 { font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 400; font-size: clamp(30px, 4vw, 44px); line-height: 1.08; letter-spacing: -0.04em; text-wrap: balance; }
       p { margin-top: 16px; font-size: 17px; line-height: 1.6; color: rgba(255,255,255,.72); max-width: 30em; text-wrap: pretty; }
       .btn {
         display: inline-flex; align-items: center; margin-top: 28px; min-height: 44px; padding: 0 22px;
-        border-radius: 999px; background: #fff; color: #0a2540; font-weight: 600; font-size: 15px; text-decoration: none;
+        border-radius: 6px; background: #ffc72c; color: #0a2540; font-weight: 600; font-size: 15px; text-decoration: none;
         transition: background-color .2s ease;
       }
-      .btn:hover { background: #f1f6fd; }
+      .btn:hover { background: #ffd459; }
+      /* the four energy colours as one thin bar along the bottom (as on the home page) */
+      body::after { content: ''; position: absolute; inset: auto 0 0 0; height: 3px; background: linear-gradient(90deg, #ff9a2e 0 25%, #ffd23f 25% 50%, #1fe0c0 50% 75%, #3d9bff 75% 100%); }
       .btn:active { transform: scale(.97); }
-      a:focus-visible { outline: 2px solid #3d9bff; outline-offset: 3px; border-radius: 999px; }
+      a:focus-visible { outline: 2px solid #ffc72c; outline-offset: 3px; border-radius: 6px; }
       @media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:active { transform: none; } }
     </style>
   </head>
