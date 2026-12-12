@@ -46,3 +46,8 @@ export const Factory = (p: SVGProps<SVGSVGElement>) => (
 export const Check = (p: SVGProps<SVGSVGElement>) => (
   <svg {...base({ strokeWidth: 2.2, ...p })}><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
 );
+
+/** Button arrow: slides a few pixels on hover (see .btn-arrow). */
+export const Arrow = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base({ width: 18, height: 18, strokeWidth: 2, ...p })}><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+);

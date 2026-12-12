@@ -81,10 +81,12 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>) {
 
       // ---- "CNG powers ___": the word follows the sector card in view ----
       const word = q('.powers-word')[0] as HTMLElement | undefined;
-      const swapWord = (next: string) => {
+      const swapWord = (next: string, color?: string) => {
         if (!word || word.textContent === next) return;
+        const paint = () => color && word.style.setProperty('--c', color);
         if (reduceNow) {
           word.textContent = next;
+          paint();
           return;
         }
         gsap
@@ -92,6 +94,7 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>) {
           .to(word, { autoAlpha: 0, y: -8, duration: 0.2, ease: 'power1.in', overwrite: true })
           .add(() => {
             word.textContent = next;
+            paint();
           })
           .fromTo(word, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: EASE });
       };
@@ -109,7 +112,7 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>) {
               end: 'bottom 62%',
               onToggle: self => {
                 card.classList.toggle('is-active', self.isActive);
-                if (self.isActive) swapWord((card as HTMLElement).dataset.word ?? '');
+                if (self.isActive) swapWord((card as HTMLElement).dataset.word ?? '', (card as HTMLElement).dataset.color);
               }
             });
           });
@@ -127,14 +130,17 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>) {
           // "CNG powers ___.": a calm word roll, each word held a few seconds, looping back to "progress"
           const roll = q('.roll-word')[0] as HTMLElement | undefined;
           const words = roll?.dataset.words?.split(',') ?? [];
+          const tints = roll?.dataset.colors?.split(',') ?? [];
           if (roll && words.length > 1) {
             const loop = gsap.timeline({ repeat: -1, delay: 1.6 });
             words.forEach((_, k) => {
               const next = words[(k + 1) % words.length];
+              const tint = tints[(k + 1) % words.length];
               loop
                 .to(roll, { yPercent: -110, autoAlpha: 0, duration: 0.45, ease: 'power2.in' }, '+=2.4')
                 .add(() => {
                   roll.textContent = next;
+                  if (tint) roll.style.color = tint;
                 })
                 .fromTo(roll, { yPercent: 110, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.7, ease: 'power3.out', immediateRender: false });
             });

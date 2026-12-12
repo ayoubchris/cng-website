@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import SplitText from './components/reactbits/SplitText';
 import ScrollReveal from './components/reactbits/ScrollReveal';
-import { Bolt, Check, Drop, Sun, Wrench } from './components/Icons';
+import { Bolt, Check, Drop, Sun, Wrench, Arrow } from './components/Icons';
 import { Logo } from './components/Logo';
 import { COLORS } from './hero3d/state';
 import { hubSvg } from './art/hub';
@@ -89,6 +89,8 @@ const services = [
 ].map((m, i) => ({ ...m, ...t.services[i] }));
 
 const heroWords = t.heroWords;
+// one solid energy colour per rolling word (DESIGN.md: no gradient text)
+const heroColors = ['#FFC72C', COLORS.grid, COLORS.diesel, COLORS.storage, COLORS.water];
 const chapters = t.chapters;
 
 const sectors = [COLORS.diesel, COLORS.grid, COLORS.solar, COLORS.storage].map((color, i) => ({ color, ...t.sectors[i] }));
@@ -197,7 +199,7 @@ export default function App() {
                 {/* the word rolls through what CNG powers, and comes back to "progress" */}
                 <span className="hero-line hero-roll" aria-hidden="true">
                   <span className="roll-mask">
-                    <span className="roll-word" data-words={heroWords.join(',')}>{heroWords[0]}</span>
+                    <span className="roll-word" data-words={heroWords.join(',')} data-colors={heroColors.join(',')} style={{ color: heroColors[0] }}>{heroWords[0]}</span>
                   </span>
                   <span className="roll-dot">.</span>
                 </span>
@@ -206,7 +208,7 @@ export default function App() {
                 {t.heroSub}
               </p>
               <div className="actions hero-actions">
-                <a href="#contact" className="btn btn-primary">{t.requestPower}</a>
+                <a href="#contact" className="btn btn-signal">{t.requestPower}<Arrow className="btn-arrow" /></a>
                 <a href="#how" className="btn btn-outline-light">{t.nav.how}</a>
               </div>
             </div>
@@ -339,13 +341,13 @@ export default function App() {
               <Label color={COLORS.solar}>{t.nav.sectors}</Label>
               <h2 className="sr-only">{t.nav.sectors}</h2>
               <p className="powers" aria-hidden="true">
-                {t.heroLead} <span className="nowrap"><span className="powers-word">{sectors[0].word}</span>.</span>
+                {t.heroLead} <span className="nowrap"><span className="powers-word" style={{ '--c': sectors[0].color } as CSSProperties}>{sectors[0].word}</span>.</span>
               </p>
               <p className="lead" data-reveal>{t.sectorsLead}</p>
             </div>
             <div className="sector-list">
               {sectors.map(s => (
-                <article key={s.title} className="card sector" data-word={s.word} style={{ '--c': s.color } as CSSProperties}>
+                <article key={s.title} className="card sector" data-word={s.word} data-color={s.color} style={{ '--c': s.color } as CSSProperties}>
                   <h3 className="h3">{s.title}</h3>
                   <p className="body">{s.body}</p>
                   <ul className="checks">
@@ -419,7 +421,7 @@ export default function App() {
               <p className="lead on-dark" data-reveal>{t.contactLead}</p>
             </div>
             <div className="actions" data-reveal>
-              <a href="mailto:info@cngpowers.com" className="btn btn-light">{t.contactTeam}</a>
+              <a href="mailto:info@cngpowers.com" className="btn btn-signal">{t.contactTeam}<Arrow className="btn-arrow" /></a>
               <a href={investorsMail} className="btn btn-outline-light">{t.investors}</a>
             </div>
           </div>
