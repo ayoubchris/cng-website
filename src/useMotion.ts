@@ -52,13 +52,15 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>) {
       });
 
       // ---- Header: dark glass once the dark half of the page (why CNG onwards) is under it ----
-      if (header && document.querySelector('.dusk')) {
-        ScrollTrigger.create({
-          trigger: '.dusk',
-          start: 'top 40px',
-          end: 'max',
-          toggleClass: { targets: header, className: 'on-dark' }
-        });
+      // Measured from the section's live position, so it stays right after a resize or a jump.
+      const dusk = document.querySelector<HTMLElement>('.dusk');
+      if (header && dusk) {
+        const setDark = () => {
+          const line = header.offsetHeight / 2;
+          header.classList.toggle('on-dark', dusk.getBoundingClientRect().top <= line);
+        };
+        ScrollTrigger.create({ start: 0, end: 'max', onUpdate: setDark, onRefresh: setDark });
+        setDark();
       }
 
       // ---- Header: the link for the section in view stays underlined ----
