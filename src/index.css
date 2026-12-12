@@ -429,7 +429,8 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 /* two dark sections in a row read as one: no double gap between them */
 .dusk { padding-bottom: 64px; }
 .evening { padding-bottom: 72px; }
-@media (max-width: 640px) { .dusk { padding-bottom: 40px; } .evening { padding-bottom: 48px; } }
+.dusk + .evening { padding-top: 72px; }
+@media (max-width: 640px) { .dusk { padding-bottom: 40px; } .evening { padding-bottom: 48px; } .dusk + .evening { padding-top: 48px; } }
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center; }
 @media (max-width: 960px) { .split { grid-template-columns: 1fr; } }
 .facts { margin-top: 32px; border-bottom: 1px solid var(--line-dark); }
