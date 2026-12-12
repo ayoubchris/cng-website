@@ -38,5 +38,9 @@ function renderStudio(): Plugin {
 export default defineConfig({
   base: './',
   plugins: [react(), renderStudio()],
-  build: process.env.PREVIEW ? { outDir: 'dist-preview', assetsInlineLimit: 1_000_000 } : {},
+  build: {
+    // two pages: English at /, French at /fr/ (copy in src/i18n.ts, chosen by <html lang>)
+    rollupOptions: { input: { index: resolve(import.meta.dirname, 'index.html'), fr: resolve(import.meta.dirname, 'fr/index.html') } },
+    ...(process.env.PREVIEW ? { outDir: 'dist-preview', assetsInlineLimit: 1_000_000 } : {})
+  },
 })

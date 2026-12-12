@@ -4,20 +4,22 @@
 
 const SANS = "'Inter Variable', Inter, system-ui, sans-serif";
 
-type Site = { x: number; y: number; label: string; color: string; lx?: number; ly?: number; anchor?: string };
+type Site = { x: number; y: number; color: string; lx?: number; ly?: number; anchor?: string };
+export type HubText = { aria: string; hub: string; labels: string[] };
 
 const sites: Site[] = [
-  { x: 96, y: 104, label: 'Mining', color: '#ff9a2e', ly: 80 },
-  { x: 372, y: 92, label: 'Utilities', color: '#3d9bff', ly: 68 },
-  { x: 396, y: 292, label: 'Water', color: '#59d6ff', ly: 324 },
-  { x: 104, y: 338, label: 'Industry', color: '#ffd23f', ly: 370 },
-  { x: 262, y: 392, label: 'Hybrid', color: '#1fe0c0', lx: 282, ly: 397, anchor: 'start' }
+  { x: 96, y: 104, color: '#ff9a2e', ly: 80 },
+  { x: 372, y: 92, color: '#3d9bff', ly: 68 },
+  { x: 396, y: 292, color: '#59d6ff', ly: 324 },
+  { x: 104, y: 338, color: '#ffd23f', ly: 370 },
+  { x: 262, y: 392, color: '#1fe0c0', lx: 282, ly: 397, anchor: 'start' }
 ];
 
 const HUB = { x: 230, y: 220 };
 
-export const hubSvg = `
-<svg viewBox="0 0 460 460" width="100%" height="100%" role="img" aria-label="Hub-and-spoke plan: one regional hub keeping equipment, spares and crews close to every site it serves">
+/** Labels come from the page's copy (src/i18n.ts), so the figure reads in the page's language. */
+export const hubSvg = (text: HubText) => `
+<svg viewBox="0 0 460 460" width="100%" height="100%" role="img" aria-label="${text.aria}">
   <defs>
     <pattern id="hubGrid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="0.8"/></pattern>
     <radialGradient id="hubFade" cx="50%" cy="48%" r="55%"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
@@ -39,15 +41,15 @@ export const hubSvg = `
     <circle cx="${HUB.x}" cy="${HUB.y}" r="64" fill="url(#hubGlow)"/>
     <rect x="${HUB.x - 20}" y="${HUB.y - 20}" width="40" height="40" rx="10" fill="#FFC72C"/>
     <path d="M${HUB.x - 8} ${HUB.y} H${HUB.x + 8} M${HUB.x} ${HUB.y - 8} V${HUB.y + 8}" stroke="#0A2540" stroke-width="2" stroke-linecap="round"/>
-    <text x="${HUB.x}" y="${HUB.y + 44}" text-anchor="middle" font-family="${SANS}" font-size="12.5" font-weight="600" fill="#FFFFFF">Regional hub</text>
+    <text x="${HUB.x}" y="${HUB.y + 44}" text-anchor="middle" font-family="${SANS}" font-size="12.5" font-weight="600" fill="#FFFFFF">${text.hub}</text>
   </g>
   ${sites
     .map(
-      s => `<g class="hub-node">
+      (s, i) => `<g class="hub-node">
     <circle class="hub-ping" cx="${s.x}" cy="${s.y}" r="7" fill="none" stroke="${s.color}" stroke-width="1.2" opacity="0"/>
     <circle cx="${s.x}" cy="${s.y}" r="11" fill="${s.color}" fill-opacity="0.14"/>
     <circle cx="${s.x}" cy="${s.y}" r="5" fill="${s.color}"/>
-    <text x="${s.lx ?? s.x}" y="${s.ly ?? s.y - 18}" text-anchor="${s.anchor ?? 'middle'}" font-family="${SANS}" font-size="12.5" font-weight="500" fill="#C3D0E0">${s.label}</text>
+    <text x="${s.lx ?? s.x}" y="${s.ly ?? s.y - 18}" text-anchor="${s.anchor ?? 'middle'}" font-family="${SANS}" font-size="12.5" font-weight="500" fill="#C3D0E0">${text.labels[i]}</text>
   </g>`
     )
     .join('')}

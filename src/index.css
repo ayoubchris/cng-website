@@ -150,6 +150,13 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 .main-nav a.is-current::after { transform: scaleX(1); }
 @media (hover: hover) { .main-nav a:hover { color: var(--ink); } .main-nav a:hover::after { transform: scaleX(1); } }
 .header-actions { display: flex; align-items: center; gap: 10px; }
+/* language switch: a quiet two-letter link beside the contact button */
+.lang-switch { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; min-height: 40px; font-size: 13.5px; font-weight: 600; letter-spacing: 0.04em; color: var(--body); text-decoration: none; border-radius: 8px; transition: color 0.2s ease; }
+@media (hover: hover) { .lang-switch:hover { color: var(--ink); } }
+.site-header:not(.is-scrolled) .lang-switch { color: rgba(255, 255, 255, 0.82); }
+.site-header.on-dark .lang-switch { color: rgba(255, 255, 255, 0.72); }
+@media (hover: hover) { .site-header:not(.is-scrolled) .lang-switch:hover, .site-header.on-dark .lang-switch:hover { color: #fff; } }
+.mobile-lang { display: none; }
 .menu-btn { display: none; position: relative; width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--line-strong); background: rgba(255, 255, 255, 0.7); cursor: pointer; }
 .menu-btn span { position: absolute; left: 13px; right: 13px; height: 1.6px; border-radius: 2px; background: var(--ink); transition: transform 0.3s var(--ease), top 0.3s var(--ease); }
 .menu-btn span:first-child { top: 17px; }
@@ -170,6 +177,9 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
   .mobile-menu .container { display: flex; flex-direction: column; padding-block: 8px 20px; }
   .mobile-menu a { font-family: var(--display); font-size: 22px; font-weight: 500; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; padding: 14px 0; border-bottom: 1px solid var(--line); }
   .mobile-menu a:last-child { border-bottom: 0; }
+  /* phones: the language link moves from the header into the menu */
+  .lang-switch { display: none; }
+  .mobile-menu .mobile-lang { display: block; font-family: var(--sans); font-size: 15px; font-weight: 600; letter-spacing: 0; color: var(--body); padding-top: 18px; }
   .site-header:has(.mobile-menu.is-open) { background: rgba(247, 250, 253, 0.97); }
   .site-header:has(.mobile-menu.is-open) .logo-symbol { fill: #0A2540; }
   .site-header:has(.mobile-menu.is-open) .logo-word { fill: #0A2540; }
