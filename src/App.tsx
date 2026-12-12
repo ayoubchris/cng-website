@@ -117,7 +117,7 @@ const services = [
 ];
 
 // Hero headline: "CNG powers ___." The first word is the tagline and the one it settles back on.
-const heroWords = ['progress', 'cities', 'mines', 'concerts', 'industry'];
+const heroWords = ['progress', 'cities', 'mines', 'business', 'industry'];
 
 const chapters = [
   { title: 'Survey', body: 'Load study and site survey: where the plant goes, what it must carry and how it ties in.' },

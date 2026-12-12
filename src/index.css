@@ -394,8 +394,6 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 .dusk {
   overflow: hidden;
   background:
-    radial-gradient(70% 38% at 50% -6%, rgba(255, 154, 46, 0.16), transparent 70%),
-    radial-gradient(36% 30% at 85% 0%, rgba(255, 210, 63, 0.08), transparent 70%),
     linear-gradient(180deg, var(--dusk-top) 0%, var(--dusk) 100%);
 }
 .dusk::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 1px; background: linear-gradient(90deg, transparent, #ff9a2e 30%, #ffd23f 60%, transparent); opacity: 0.8; }
@@ -420,7 +418,8 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 .evening { background: linear-gradient(180deg, var(--dusk) 0%, var(--evening) 100%); }
 /* two dark sections in a row read as one: no double gap between them */
 .dusk { padding-bottom: 64px; }
-@media (max-width: 640px) { .dusk { padding-bottom: 40px; } }
+.evening { padding-bottom: 72px; }
+@media (max-width: 640px) { .dusk { padding-bottom: 40px; } .evening { padding-bottom: 48px; } }
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center; }
 @media (max-width: 960px) { .split { grid-template-columns: 1fr; } }
 .facts { margin-top: 32px; border-bottom: 1px solid var(--line-dark); }
