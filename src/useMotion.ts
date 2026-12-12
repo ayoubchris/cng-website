@@ -203,6 +203,13 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>) {
             scrollTrigger: { trigger: '.reasons', start: 'top 85%', once: true }
           });
 
+          // ---- Night band: the plant drifts slowly as the page passes ----
+          gsap.fromTo('.night-band img', { yPercent: -4 }, {
+            yPercent: 4,
+            ease: 'none',
+            scrollTrigger: { trigger: '.night-band', start: 'top bottom', end: 'bottom top', scrub: true }
+          });
+
           // ---- Footprint: figure 03 is drawn from the hub outward ----
           gsap
             .timeline({ defaults: { ease: EASE }, scrollTrigger: { trigger: '.hub-art', start: 'top 75%', once: true } })
