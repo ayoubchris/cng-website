@@ -51,6 +51,22 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>) {
         }
       });
 
+      // ---- Header: the link for the section in view stays underlined ----
+      document.querySelectorAll<HTMLAnchorElement>('.main-nav a[href^="#"]').forEach(link => {
+        const target = document.querySelector(link.getAttribute('href') ?? '');
+        if (!target) return;
+        ScrollTrigger.create({
+          trigger: target,
+          start: 'top 45%',
+          end: 'bottom 45%',
+          onToggle: self => {
+            link.classList.toggle('is-current', self.isActive);
+            if (self.isActive) link.setAttribute('aria-current', 'true');
+            else link.removeAttribute('aria-current');
+          }
+        });
+      });
+
       // ---- "CNG powers ___": the word follows the sector card in view ----
       const word = q('.powers-word')[0] as HTMLElement | undefined;
       const swapWord = (next: string) => {

@@ -347,7 +347,7 @@ export default function App() {
                         width={1800}
                         height={1125}
                       />
-                      <span className="chapter-num">{String(i + 1).padStart(2, '0')}</span>
+                      <span className="chapter-num">{i + 1}</span>
                       <div>
                         <h3 className="h3">{c.title}</h3>
                         <p className="body">{c.body}</p>
