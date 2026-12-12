@@ -201,7 +201,6 @@ export default function App() {
                   <span className="roll-mask">
                     <span className="roll-word" data-words={heroWords.join(',')} data-colors={heroColors.join(',')} style={{ color: heroColors[0] }}>{heroWords[0]}</span>
                   </span>
-                  <span className="roll-dot">.</span>
                 </span>
               </h1>
               <p className="lead on-dark hero-sub">
@@ -341,7 +340,7 @@ export default function App() {
               <Label color={COLORS.solar}>{t.nav.sectors}</Label>
               <h2 className="sr-only">{t.nav.sectors}</h2>
               <p className="powers" aria-hidden="true">
-                {t.heroLead} <span className="nowrap"><span className="powers-word" style={{ '--c': sectors[0].color } as CSSProperties}>{sectors[0].word}</span>.</span>
+                {t.heroLead} <span className="nowrap"><span className="powers-word" style={{ '--c': sectors[0].color } as CSSProperties}>{sectors[0].word}</span></span>
               </p>
               <p className="lead" data-reveal>{t.sectorsLead}</p>
             </div>

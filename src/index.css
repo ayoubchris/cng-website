@@ -266,7 +266,6 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 .roll-mask { display: inline-block; overflow: hidden; vertical-align: bottom; padding: 0.04em 0.06em 0.24em 0; margin-bottom: -0.24em; }
 /* each word has one solid energy colour, set from data-colors as it rolls in */
 .roll-word { display: inline-block; color: var(--signal); }
-.roll-dot { display: inline-block; color: #fff; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .hero3d .hero-sub { color: #dfe6ef; }
 .hero3d-services { position: absolute; inset: auto 0 0 0; border-top: 1px solid rgba(255, 255, 255, 0.16); background: linear-gradient(0deg, rgba(4, 13, 31, 0.72), rgba(4, 13, 31, 0.36)); }
