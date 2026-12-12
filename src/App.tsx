@@ -271,14 +271,14 @@ export default function App() {
             </div>
           </div>
           <div className="hero3d-services">
-            <div className="container hs-grid" aria-label="What we do">
+            <nav className="container hs-grid" aria-label="What we do">
               {services.map((s, i) => (
                 <a key={s.title} href="#services" className="hs-cell" style={{ '--c': s.color, '--i': i } as CSSProperties}>
                   <i className="hs-dot" />
                   <span className="hs-name">{s.title}</span>
                 </a>
               ))}
-            </div>
+            </nav>
           </div>
         </section>
 
@@ -392,6 +392,7 @@ export default function App() {
           <div className="container sectors">
             <div className="sectors-sticky">
               <Label color={COLORS.solar}>Who we serve</Label>
+              <h2 className="sr-only">Who we serve</h2>
               <p className="powers" aria-hidden="true">
                 CNG powers <span className="nowrap"><span className="powers-word">{sectors[0].word}</span>.</span>
               </p>
