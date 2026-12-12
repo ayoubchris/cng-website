@@ -275,14 +275,14 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 
 /* ---------- Morning: statement + stats ---------- */
 .statement {
-  padding: 160px 0 120px;
+  padding: 160px 0 40px;
   background:
     radial-gradient(70% 90% at 85% 0%, rgba(255, 210, 63, 0.12), transparent 60%),
     linear-gradient(180deg, #e2ecf8 0%, #edf3fa 55%, var(--morning) 100%);
 }
 .statement .scroll-reveal { margin: 0; }
 .statement-text .scroll-reveal-text { font-family: var(--display); font-size: clamp(28px, 3.9vw, 54px); line-height: 1.14; letter-spacing: -0.032em; font-weight: 500; color: var(--ink); max-width: 1060px; }
-@media (max-width: 640px) { .statement { padding: 96px 0 64px; } }
+@media (max-width: 640px) { .statement { padding: 96px 0 32px; } }
 
 
 /* ---------- Sections ---------- */
