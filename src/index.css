@@ -288,6 +288,9 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 /* ---------- Sections ---------- */
 .section { position: relative; padding: 136px 0; }
 @media (max-width: 640px) { .section { padding: 88px 0; } }
+/* services runs straight on into How it works: no double gap between them */
+#services { padding-bottom: 72px; }
+@media (max-width: 640px) { #services { padding-bottom: 32px; } }
 
 /* Day: services */
 #services { background: linear-gradient(180deg, var(--morning) 0%, var(--day) 100%); }
