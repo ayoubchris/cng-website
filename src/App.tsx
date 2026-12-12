@@ -13,7 +13,7 @@ const ASSET_V = '3';
 
 /**
  * Hero film: the photoreal dawn sequence rendered in Blender (3d/scene/build_scene.py --anim dawn).
- * Plays once and holds on its final morning frame. Phones get a lighter 1080p encode (hero-dawn-1080m).
+ * Plays once and holds on its final morning frame. Phones get a lighter 1080p encode (hero-dawn-1080s, about 3.4 MB).
  * Reduced motion: the final frame as a still, no video.
  */
 function HeroFilm({ onStage }: { onStage: (state: 'playing' | 'done') => void }) {
@@ -45,7 +45,7 @@ function HeroFilm({ onStage }: { onStage: (state: 'playing' | 'done') => void })
   if (still) return <img className="hero-video" src={`${assetRoot}media/hero-dawn-last.webp?v=${ASSET_V}`} alt="" fetchPriority="high" />;
   return (
     <video ref={ref} className="hero-video" poster={`${assetRoot}media/hero-dawn-first.webp?v=${ASSET_V}`} autoPlay muted playsInline preload="auto" disablePictureInPicture>
-      <source src={`${assetRoot}media/hero-dawn-1080m.mp4?v=${ASSET_V}`} type="video/mp4" media="(max-width: 760px)" />
+      <source src={`${assetRoot}media/hero-dawn-1080s.mp4?v=${ASSET_V}`} type="video/mp4" media="(max-width: 760px)" />
       <source src={`${assetRoot}media/hero-dawn-1080.mp4?v=${ASSET_V}`} type="video/mp4" />
     </video>
   );
