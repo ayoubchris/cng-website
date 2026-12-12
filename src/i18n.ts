@@ -161,22 +161,22 @@ const fr: Copy = {
   other: { href: '../', code: 'EN', name: 'English', label: 'EN, English version', lang: 'en' },
   nav: { services: 'Services', how: 'Notre méthode', sectors: 'Nos clients', company: 'Pourquoi CNG', footprint: 'Implantation' },
 
-  heroLabel: "Infrastructures d'énergie et d'eau",
+  heroLabel: "Infrastructures d’énergie et d’eau",
   heroLead: 'CNG alimente',
   heroTagline: 'CNG alimente le progrès.',
-  heroWords: ['le progrès', 'les villes', 'les mines', 'les usines', "l'industrie"],
+  heroWords: ['le progrès', 'les villes', 'les mines', 'les usines', "l’industrie"],
   heroSub:
     'Des centrales électriques conteneurisées, livrées, exploitées et entretenues par nos propres équipes. Prêtes quand le réseau fait défaut.',
   requestPower: 'Demander un devis',
   whatWeDo: 'Nos activités',
 
-  statement: `Nous ne nous contentons pas de louer des groupes électrogènes. Nous prenons en charge la centrale${N}: nous la livrons, la raccordons, l'exploitons et la maintenons en service, jusqu'à ce que votre site soit prêt pour la suite.`,
+  statement: `Nous ne nous contentons pas de louer des groupes électrogènes. Nous prenons en charge la centrale${N}: nous la livrons, la raccordons, l’exploitons et la maintenons en service, jusqu’à ce que votre site soit prêt pour la suite.`,
 
   servicesHeading: 'Une énergie livrée prête à fonctionner, et qui le reste',
-  servicesLead: "La location et l'exploitation sont notre cœur de métier. L'hybride et l'eau élargissent ce qu'un site peut accomplir.",
+  servicesLead: "La location et l’exploitation sont notre cœur de métier. L’hybride et l’eau élargissent ce qu’un site peut accomplir.",
   services: [
     {
-      title: "Location d'énergie",
+      title: "Location d’énergie",
       alt: 'Une rangée de groupes électrogènes conteneurisés au lever du soleil, raccordés au jeu de barres de la centrale',
       body: "Des groupes électrogènes conteneurisés, synchronisés en centrales complètes avec transformateurs, appareillage de commutation et stockage de carburant. Livrées, installées et mises en service par CNG.",
       points: ['Production principale et secours', 'Appui aux réseaux électriques', 'Mobilisation rapide depuis notre base']
@@ -185,46 +185,46 @@ const fr: Copy = {
       title: 'Exploitation et maintenance',
       alt: 'Des groupes électrogènes en marche la nuit sous les projecteurs du site',
       body: 'Nos propres équipes exploitent la centrale et en assurent la disponibilité, avec une maintenance préventive et des pièces de rechange stockées au plus près de votre site.',
-      points: ['Exploitation jour et nuit', "Pièces et équipes d'astreinte", 'Un seul interlocuteur responsable']
+      points: ['Exploitation jour et nuit', "Pièces et équipes d’astreinte", 'Un seul interlocuteur responsable']
     },
     {
       title: 'Hybride solaire et stockage',
-      alt: "Des conteneurs de stockage par batteries à côté d'un champ solaire",
+      alt: "Des conteneurs de stockage par batteries à côté d’un champ solaire",
       body: 'Du solaire et des batteries aux côtés des groupes électrogènes, pour réduire la consommation de carburant et la dépendance aux camions-citernes, sans rien céder sur la fiabilité.',
       points: ['Ajouté aux centrales existantes', 'Moins de carburant consommé', 'Un pilotage qui équilibre chaque source']
     },
     {
-      title: "Technologies de l'eau",
-      alt: "Une station de traitement d'eau conteneurisée et des réservoirs de stockage derrière un champ solaire",
-      body: "Osmose inverse, traitement des eaux usées et production d'eau à partir de l'air, pour les sites et les services publics essentiels.",
-      points: ['Traitement pour sites isolés', "Systèmes d'eaux usées", 'Approvisionnement des services publics']
+      title: "Technologies de l’eau",
+      alt: "Une station de traitement d’eau conteneurisée et des réservoirs de stockage derrière un champ solaire",
+      body: "Osmose inverse, traitement des eaux usées et production d’eau à partir de l’air, pour les sites et les services publics essentiels.",
+      points: ['Traitement pour sites isolés', "Systèmes d’eaux usées", 'Approvisionnement des services publics']
     }
   ],
 
-  howTitle: "De l'étude à une centrale en service",
+  howTitle: "De l’étude à une centrale en service",
   stageAlt: (n, title, body) => `Étape ${n}, ${title}${N}: ${body}`,
   stageOf: ['Étape', 'sur 5'],
   chapters: [
-    { title: 'Étude', body: `Étude de charge et visite du site${N}: où implanter la centrale, ce qu'elle doit alimenter et comment la raccorder.` },
+    { title: 'Étude', body: `Étude de charge et visite du site${N}: où implanter la centrale, ce qu’elle doit alimenter et comment la raccorder.` },
     { title: 'Déploiement', body: 'Les groupes électrogènes et le stockage de carburant arrivent de notre base régionale et sont posés sur des dalles préparées.' },
-    { title: 'Raccordement', body: "Les groupes sont synchronisés, puis raccordés par l'appareillage de commutation, les transformateurs et les lignes." },
+    { title: 'Raccordement', body: "Les groupes sont synchronisés, puis raccordés par l’appareillage de commutation, les transformateurs et les lignes." },
     { title: 'Exploitation', body: 'Nos propres équipes exploitent et entretiennent la centrale, jour et nuit, avec les pièces de rechange à portée de main.' },
-    { title: 'Évolution', body: "Le solaire et le stockage s'ajoutent aux groupes électrogènes pour réduire la consommation de carburant à mesure que le site se développe." }
+    { title: 'Évolution', body: "Le solaire et le stockage s’ajoutent aux groupes électrogènes pour réduire la consommation de carburant à mesure que le site se développe." }
   ],
 
-  sectorsLead: "Un seul opérateur pour les sites qui ne peuvent pas se permettre de s'arrêter.",
+  sectorsLead: "Un seul opérateur pour les sites qui ne peuvent pas se permettre de s’arrêter.",
   sectors: [
     {
       word: 'les mines',
       title: 'Mines et industrie',
-      body: "Énergie principale et de secours pour les mines et les usines isolées, avec une voie claire vers l'hybride à mesure que l'activité se développe.",
-      points: ['Production hors réseau', "Économies de carburant grâce à l'hybride", 'Eau et eaux usées sur site']
+      body: "Énergie principale et de secours pour les mines et les usines isolées, avec une voie claire vers l’hybride à mesure que l’activité se développe.",
+      points: ['Production hors réseau', "Économies de carburant grâce à l’hybride", 'Eau et eaux usées sur site']
     },
     {
       word: 'les villes',
-      title: "Sociétés d'électricité et pouvoirs publics",
-      body: "Capacité d'urgence et à moyen terme quand la demande dépasse le réseau, ainsi que des systèmes d'eau pour les services publics.",
-      points: ['Capacité déployée en urgence', 'Appui au réseau', "Systèmes d'eau municipaux"]
+      title: "Sociétés d’électricité et pouvoirs publics",
+      body: "Capacité d’urgence et à moyen terme quand la demande dépasse le réseau, ainsi que des systèmes d’eau pour les services publics.",
+      points: ['Capacité déployée en urgence', 'Appui au réseau', "Systèmes d’eau municipaux"]
     },
     {
       word: 'les entreprises',
@@ -236,7 +236,7 @@ const fr: Copy = {
       word: 'la croissance',
       title: 'Investisseurs et partenaires',
       body: 'Une plateforme en exploitation, déjà présente sur le terrain, conçue pour évoluer vers des actifs hybrides de long terme.',
-      points: ['Parc et équipes en activité', "Transition vers l'hybride", 'Potentiel de croissance']
+      points: ['Parc et équipes en activité', "Transition vers l’hybride", 'Potentiel de croissance']
     }
   ],
 
@@ -251,13 +251,13 @@ const fr: Copy = {
   footprintLabel: 'Notre implantation',
   footprintHeading: 'Une base au plus près de chaque site',
   footprintLead:
-    "Notre modèle en étoile garde équipements, pièces de rechange et équipes à portée de chaque centrale que nous exploitons. Nous nous développons en Afrique de l'Ouest et au-delà.",
+    "Notre modèle en étoile garde équipements, pièces de rechange et équipes à portée de chaque centrale que nous exploitons. Nous nous développons en Afrique de l’Ouest et au-delà.",
   hubFacts: [
     ['Parc', 'Groupes électrogènes, transformateurs et stockage de carburant prêts à la base.'],
     ['Pièces', 'Pièces critiques stockées à la base, au plus près de chaque site.'],
-    ['Équipes', "Équipes de terrain mobilisées depuis une seule base et maintenues d'astreinte."]
+    ['Équipes', "Équipes de terrain mobilisées depuis une seule base et maintenues d’astreinte."]
   ],
-  hubCaption: "Modèle d'exploitation en étoile",
+  hubCaption: "Modèle d’exploitation en étoile",
   hub: {
     aria: `Plan en étoile${N}: une base régionale qui garde équipements, pièces de rechange et équipes au plus près de chaque site desservi`,
     hub: 'Base régionale',
@@ -270,12 +270,12 @@ const fr: Copy = {
 
   contactLabel: 'Contact',
   contactHeading: `Que va alimenter CNG demain${N}?`,
-  contactLead: "Parlez à notre équipe de votre site, de votre appel d'offres ou d'un partenariat.",
+  contactLead: "Parlez à notre équipe de votre site, de votre appel d’offres ou d’un partenariat.",
   contactTeam: 'Contacter notre équipe',
   investors: 'Relations investisseurs',
   investorsSubject: 'Relations investisseurs',
 
-  footerLine: "Infrastructures d'énergie et d'eau, livrées et exploitées par nos propres équipes.",
+  footerLine: "Infrastructures d’énergie et d’eau, livrées et exploitées par nos propres équipes.",
   footerCompany: 'Entreprise',
   rights: '© 2026 CNG. Tous droits réservés.'
 };
