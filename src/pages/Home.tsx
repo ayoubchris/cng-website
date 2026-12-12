@@ -1,15 +1,13 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import SplitText from './components/reactbits/SplitText';
-import ScrollReveal from './components/reactbits/ScrollReveal';
-import { Bolt, Check, Drop, Sun, Wrench, Arrow } from './components/Icons';
-import { Logo } from './components/Logo';
-import { COLORS } from './hero3d/state';
-import { hubSvg } from './art/hub';
-import { usePageMotion, useSmoothScroll } from './useMotion';
-import { assetRoot, t } from './i18n';
-
-/** Bump when renders or the hero film are re-rendered, so browsers fetch the new files instead of cached ones. */
-const ASSET_V = '3';
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import ScrollReveal from '../components/reactbits/ScrollReveal';
+import { Bolt, Check, Drop, Sun, Wrench, Arrow } from '../components/Icons';
+import { COLORS } from '../hero3d/state';
+import { ContactBand, Footer, Header, Heading, Label, SERVICE_IDS } from '../components/Chrome';
+import { HybridDay } from '../components/HybridDay';
+import { HubMap } from '../components/HubMap';
+import { usePageMotion, useSmoothScroll } from '../useMotion';
+import { t } from '../i18n';
+import { ASSET_V, assetRoot, href, render, renderSet } from '../site';
 
 /**
  * Hero film: the photoreal dawn sequence rendered in Blender (3d/scene/build_scene.py --anim dawn).
@@ -51,35 +49,6 @@ function HeroFilm({ onStage }: { onStage: (state: 'playing' | 'done') => void })
   );
 }
 
-/** Section heading with the React Bits SplitText reveal (masked rise, once). */
-const Heading = ({ text, light = false }: { text: string; light?: boolean }) => (
-  <SplitText
-    text={text}
-    tag="h2"
-    className={`h2${light ? ' on-dark' : ''}`}
-    splitType="words"
-    effect="rise"
-    mask
-    delay={35}
-    duration={0.9}
-    textAlign="left"
-    rootMargin="-60px"
-  />
-);
-
-/** Section eyebrow: a small frosted chip, like the callouts in the 3D scene. */
-const Label = ({ children, light = false, color }: { children: ReactNode; light?: boolean; color?: string }) => (
-  <div className={`label${light ? ' on-dark' : ''}`} data-reveal>
-    <i className="label-dot" style={color ? { background: color } : undefined} />
-    {children}
-  </div>
-);
-
-/** Renders of the 3D models (made with the dev-only render studio, public/renders/). */
-const render = (name: string) => `${assetRoot}renders/${name}.webp?v=${ASSET_V}`;
-// Phones and 1x screens take the 960px copy (scripts/render-960.py); larger screens the full render.
-const renderSet = (name: string, full: number) => `${render(`${name}-960`)} 960w, ${render(name)} ${full}w`;
-
 // Copy lives in src/i18n.ts; icons, colours and renders stay here.
 const services = [
   { icon: Bolt, color: COLORS.diesel, img: 'svc-power' },
@@ -95,36 +64,12 @@ const chapters = t.chapters;
 
 const sectors = [COLORS.diesel, COLORS.grid, COLORS.solar, COLORS.storage].map((color, i) => ({ color, ...t.sectors[i] }));
 
-const navLinks: [string, string][] = [
-  ['#services', t.nav.services],
-  ['#how', t.nav.how],
-  ['#sectors', t.nav.sectors],
-  ['#company', t.nav.company],
-  ['#footprint', t.nav.footprint]
-];
-
 const reasons = t.reasons;
 const hubFacts = t.hubFacts;
-const investorsMail = `mailto:info@cngpowers.com?subject=${encodeURIComponent(t.investorsSubject)}`;
 
-/** Link to the same page in the other language. */
-const LangSwitch = ({ className, full = false, onClick }: { className: string; full?: boolean; onClick?: () => void }) => (
-  <a
-    className={className}
-    href={t.other.href}
-    hrefLang={t.other.lang}
-    lang={t.other.lang}
-    aria-label={full ? undefined : t.other.label}
-    onClick={onClick}
-  >
-    {full ? t.other.name : t.other.code}
-  </a>
-);
-
-export default function App() {
+export default function Home() {
   const root = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLElement>(null);
-  const [menuOpen, setMenuOpen] = useState(false);
   const [film, setFilm] = useState<'waiting' | 'playing' | 'done'>('waiting');
   const onStage = useCallback((state: 'playing' | 'done') => setFilm(f => (f === 'done' ? f : state)), []);
   // if the film never starts (slow network, autoplay held back without an error), light the bar anyway
@@ -132,15 +77,6 @@ export default function App() {
     const t = window.setTimeout(() => setFilm(f => (f === 'waiting' ? 'done' : f)), 5000);
     return () => window.clearTimeout(t);
   }, []);
-  const closeMenu = () => setMenuOpen(false);
-  useEffect(() => {
-    if (!menuOpen) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setMenuOpen(false); };
-    const onResize = () => { if (window.innerWidth > 900) setMenuOpen(false); };
-    window.addEventListener('keydown', onKey);
-    window.addEventListener('resize', onResize);
-    return () => { window.removeEventListener('keydown', onKey); window.removeEventListener('resize', onResize); };
-  }, [menuOpen]);
   useSmoothScroll();
   usePageMotion(root);
 
@@ -148,44 +84,11 @@ export default function App() {
     <div ref={root}>
       <a className="skip-link" href="#main">{t.skip}</a>
 
-      <header className="site-header">
-        <div className="container header-row">
-          <a href="#top" className="brand" aria-label={t.home}>
-            <Logo />
-          </a>
-          <nav aria-label={t.navMain} className="main-nav">
-            {navLinks.map(([href, text]) => (
-              <a key={href} href={href}>{text}</a>
-            ))}
-          </nav>
-          <div className="header-actions">
-            <LangSwitch className="lang-switch" />
-            <a href="#contact" className="btn btn-primary btn-sm">{t.contactUs}</a>
-            <button
-              type="button"
-              className={`menu-btn${menuOpen ? ' is-open' : ''}`}
-              aria-expanded={menuOpen}
-              aria-controls="mobile-menu"
-              aria-label={menuOpen ? t.menuClose : t.menuOpen}
-              onClick={() => setMenuOpen(o => !o)}
-            >
-              <span /><span />
-            </button>
-          </div>
-        </div>
-        <nav id="mobile-menu" aria-label={t.navMobile} className={`mobile-menu${menuOpen ? ' is-open' : ''}`} hidden={!menuOpen}>
-          <div className="container">
-            {navLinks.map(([href, text]) => (
-              <a key={href} href={href} onClick={closeMenu}>{text}</a>
-            ))}
-            <LangSwitch className="mobile-lang" full onClick={closeMenu} />
-          </div>
-        </nav>
-      </header>
+      <Header />
 
       <main id="main">
         {/* Hero: photoreal film of a CNG site switching on at dawn. */}
-        <section id="top" className={`hero3d film-${film}`} ref={heroRef}>
+        <section id="top" className={`hero3d film-${film}`} ref={heroRef} data-dark>
           <div className="hero3d-stage" aria-hidden="true">
             <HeroFilm onStage={onStage} />
           </div>
@@ -207,7 +110,7 @@ export default function App() {
                 {t.heroSub}
               </p>
               <div className="actions hero-actions">
-                <a href="#contact" className="btn btn-signal">{t.requestPower}<Arrow className="btn-arrow" /></a>
+                <a href={href.contactAbout('power')} className="btn btn-signal">{t.requestPower}<Arrow className="btn-arrow" /></a>
                 <a href="#how" className="btn btn-outline-light">{t.nav.how}</a>
               </div>
             </div>
@@ -215,7 +118,7 @@ export default function App() {
           <div className="hero3d-services">
             <nav className="container hs-grid" aria-label={t.whatWeDo}>
               {services.map((s, i) => (
-                <a key={s.title} href="#services" className="hs-cell" style={{ '--c': s.color, '--i': i } as CSSProperties}>
+                <a key={s.title} href={`${href.services}#${SERVICE_IDS[i]}`} className="hs-cell" style={{ '--c': s.color, '--i': i } as CSSProperties}>
                   <i className="hs-dot" />
                   <span className="hs-name">{s.title}</span>
                 </a>
@@ -265,6 +168,9 @@ export default function App() {
                   </div>
                 </article>
               ))}
+            </div>
+            <div className="section-more" data-reveal>
+              <a href={href.services} className="btn btn-primary">{t.allServices}<Arrow className="btn-arrow" /></a>
             </div>
           </div>
         </section>
@@ -333,6 +239,16 @@ export default function App() {
           </div>
         </section>
 
+        {/* Built to evolve: one illustrative day as solar and storage join the gensets */}
+        <section id="evolve" className="section evolve">
+          <div className="container">
+            <Label color={COLORS.storage}>{t.evolve.label}</Label>
+            <Heading text={t.evolve.heading} />
+            <p className="lead narrow" data-reveal>{t.evolve.lead}</p>
+            <HybridDay />
+          </div>
+        </section>
+
         {/* Who we serve: sticky "CNG powers ___" with the word changing per card */}
         <section id="sectors" className="section afternoon">
           <div className="container sectors">
@@ -361,7 +277,7 @@ export default function App() {
         </section>
 
         {/* Why CNG */}
-        <section id="company" className="section dusk">
+        <section id="company" className="section dusk" data-dark>
           <div className="container">
             <Label color={COLORS.diesel} light>{t.nav.company}</Label>
             <Heading text={t.companyHeading} light />
@@ -378,7 +294,7 @@ export default function App() {
         </section>
 
         {/* Footprint: hub-and-spoke, no place names */}
-        <section id="footprint" className="section evening">
+        <section id="footprint" className="section evening" data-dark>
           <div className="container split">
             <div className="split-left">
               <Label color={COLORS.storage} light>{t.footprintLabel}</Label>
@@ -397,13 +313,13 @@ export default function App() {
             </div>
             <figure className="hub-figure" data-reveal>
               <figcaption className="sr-only">{t.hubCaption}</figcaption>
-              <div className="hub-art" dangerouslySetInnerHTML={{ __html: hubSvg(t.hub) }} />
+              <HubMap />
             </figure>
           </div>
         </section>
 
         {/* Night band: the plant after dark, full width (real project stories go here once they can be shown) */}
-        <section className="night-band" aria-label={t.nightLabel}>
+        <section className="night-band" aria-label={t.nightLabel} data-dark>
           <img src={render('night')} srcSet={renderSet('night', 1920)} sizes="100vw" alt={t.nightAlt} loading="lazy" decoding="async" width={1920} height={1080} />
           <div className="night-band-shade" aria-hidden="true" />
           <div className="container night-band-copy">
@@ -411,55 +327,10 @@ export default function App() {
           </div>
         </section>
 
-        {/* CTA */}
-        <section id="contact" className="cta">
-          <div className="container cta-row">
-            <div className="cta-copy">
-              <Label color={COLORS.solar} light>{t.contactLabel}</Label>
-              <Heading text={t.contactHeading} light />
-              <p className="lead on-dark" data-reveal>{t.contactLead}</p>
-            </div>
-            <div className="actions" data-reveal>
-              <a href="mailto:info@cngpowers.com" className="btn btn-signal">{t.contactTeam}<Arrow className="btn-arrow" /></a>
-              <a href={investorsMail} className="btn btn-outline-light">{t.investors}</a>
-            </div>
-          </div>
-        </section>
+        <ContactBand heading={t.contactHeading} lead={t.contactLead} />
       </main>
 
-      <footer className="footer">
-        <div className="container">
-          <div className="footer-grid">
-            <div className="footer-brand">
-              <Logo title="CNG" />
-              <p>{t.footerLine}</p>
-            </div>
-            <nav aria-label={t.nav.services} className="footer-col">
-              <div className="footer-title">{t.nav.services}</div>
-              {services.map(s => (
-                <a key={s.title} href="#services">{s.title}</a>
-              ))}
-            </nav>
-            <nav aria-label={t.footerCompany} className="footer-col">
-              <div className="footer-title">{t.footerCompany}</div>
-              <a href="#company">{t.nav.company}</a>
-              <a href="#how">{t.nav.how}</a>
-              <a href="#sectors">{t.nav.sectors}</a>
-              <a href="#footprint">{t.nav.footprint}</a>
-            </nav>
-            <div className="footer-col">
-              <div className="footer-title">{t.contactLabel}</div>
-              <a href="mailto:info@cngpowers.com">info@cngpowers.com</a>
-              <a href="#contact">{t.requestPower}</a>
-              <a href={investorsMail}>{t.investors}</a>
-            </div>
-          </div>
-          <div className="footer-base">
-            <span>{t.rights}</span>
-            <span className="footer-tag">{t.heroTagline}</span>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }

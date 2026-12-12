@@ -51,13 +51,18 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>) {
         }
       });
 
-      // ---- Header: dark glass once the dark half of the page (why CNG onwards) is under it ----
-      // Measured from the section's live position, so it stays right after a resize or a jump.
-      const dusk = document.querySelector<HTMLElement>('.dusk');
-      if (header && dusk) {
+      // ---- Header: dark glass while a dark section (marked data-dark) is under it ----
+      // Measured from the sections' live positions, so it stays right after a resize or a jump.
+      const darks = Array.from(document.querySelectorAll<HTMLElement>('main [data-dark], footer[data-dark]'));
+      if (header && darks.length) {
         const setDark = () => {
           const line = header.offsetHeight / 2;
-          header.classList.toggle('on-dark', dusk.getBoundingClientRect().top <= line);
+          const over = darks.some(d => {
+            const r = d.getBoundingClientRect();
+            return r.top <= line && r.bottom > line;
+          });
+          // over the home hero the header stays clear until you scroll (its own transparent state)
+          header.classList.toggle('on-dark', over);
         };
         ScrollTrigger.create({ start: 0, end: 'max', onUpdate: setDark, onRefresh: setDark });
         setDark();
@@ -119,6 +124,46 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>) {
 
           if (!motion) return;
 
+          const has = (sel: string) => q(sel).length > 0;
+
+          // ---- Generic reveals ----
+          gsap.set('[data-reveal]', { autoAlpha: 0, y: 24 });
+          ScrollTrigger.batch('[data-reveal]', {
+            start: 'top 88%',
+            once: true,
+            onEnter: batch => gsap.to(batch, { autoAlpha: 1, y: 0, stagger: 0.08, duration: 0.8, ease: EASE }),
+            // a jump past a block (menu link, back button) still shows it when you scroll back up to it
+            onEnterBack: batch => gsap.to(batch, { autoAlpha: 1, y: 0, stagger: 0.08, duration: 0.8, ease: EASE })
+          });
+
+
+          // ---- Inner pages: the title rises, the picture behind it settles ----
+          if (has('.page-hero')) {
+            gsap
+              .timeline({ defaults: { ease: EASE } })
+              .from('.page-hero-label', { autoAlpha: 0, duration: 0.6 }, 0.15)
+              .from('.page-hero-img', { scale: 1.08, autoAlpha: 0, duration: 1.6, ease: 'power2.out' }, 0);
+            if (has('.page-hero-img')) {
+              gsap.to('.page-hero-img', { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '.page-hero', start: 'top top', end: 'bottom top', scrub: true } });
+            }
+          }
+
+          // ---- Pictures marked data-clip open from the bottom edge as they arrive, once ----
+          q('[data-clip]').forEach(box => {
+            const img = (box as HTMLElement).querySelector('img');
+            gsap
+              .timeline({ scrollTrigger: { trigger: box, start: 'top 85%', once: true } })
+              .fromTo(box, { clipPath: 'inset(18% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: 'power3.out' })
+              .fromTo(img, { scale: 1.1 }, { scale: 1, duration: 1.4, ease: 'power3.out' }, 0);
+          });
+
+          // ---- Services page: the lifecycle line draws across ----
+          if (has('.cycle-line')) {
+            gsap.from('.cycle-line', { ...(desktop ? { scaleX: 0, transformOrigin: '0 50%' } : { scaleY: 0, transformOrigin: '50% 0' }), duration: 1.4, ease: 'power2.inOut', scrollTrigger: { trigger: '.cycle', start: 'top 80%', once: true } });
+          }
+
+          if (!has('.hero3d')) return;
+
           // ---- Hero: headline settles while the 3D site switches on behind it ----
           gsap
             .timeline({ defaults: { ease: EASE } })
@@ -164,20 +209,11 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>) {
             scrollTrigger: { trigger: '.hero3d', start: 'top top', end: '65% top', scrub: true }
           });
 
-          // ---- Generic reveals ----
-          gsap.set('[data-reveal]', { autoAlpha: 0, y: 24 });
-          ScrollTrigger.batch('[data-reveal]', {
-            start: 'top 88%',
-            once: true,
-            onEnter: batch => gsap.to(batch, { autoAlpha: 1, y: 0, stagger: 0.08, duration: 0.8, ease: EASE }),
-            // a jump past a block (menu link, back button) still shows it when you scroll back up to it
-            onEnterBack: batch => gsap.to(batch, { autoAlpha: 1, y: 0, stagger: 0.08, duration: 0.8, ease: EASE })
-          });
-
           // ---- How it works ----
           // Desktop: the section locks and the five stage renders build the site up as you scroll.
           // Phones: no locking (it fought the scroll); each stage is its own card that settles in as it arrives.
-          const how = q('.how')[0] as HTMLElement;
+          const how = q('.how')[0] as HTMLElement | undefined;
+          if (!how) return;
           const chapterEls = q('.chapter');
           const shots = q('.how-shot');
           const stageNum = q('.stage-num')[0] as HTMLElement | undefined;
@@ -242,7 +278,7 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>) {
           }
 
           // ---- Why CNG: rules draw across ----
-          gsap.from('.reason-rule', {
+          if (has('.reason-rule')) gsap.from('.reason-rule', {
             scaleX: 0,
             transformOrigin: '0 50%',
             duration: 1,
@@ -252,32 +288,11 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>) {
           });
 
           // ---- Night band: the plant drifts slowly as the page passes ----
-          gsap.fromTo('.night-band img', { yPercent: -4 }, {
+          if (has('.night-band')) gsap.fromTo('.night-band img', { yPercent: -4 }, {
             yPercent: 4,
             ease: 'none',
             scrollTrigger: { trigger: '.night-band', start: 'top bottom', end: 'bottom top', scrub: true }
           });
-
-          // ---- Footprint: figure 03 is drawn from the hub outward ----
-          gsap
-            .timeline({ defaults: { ease: EASE }, scrollTrigger: { trigger: '.hub-art', start: 'top 75%', once: true } })
-            .from('.hub-art .hub-core', { autoAlpha: 0, duration: 0.5 })
-            .from('.hub-art .hub-spoke', { drawSVG: 0, duration: 0.7, stagger: 0.06, ease: 'power1.inOut' }, '-=0.1')
-            .from('.hub-art .hub-node', { autoAlpha: 0, scale: 0.6, transformOrigin: '50% 50%', duration: 0.45, stagger: 0.06 }, '-=0.45')
-            // one pulse travels out along each spoke, and each site answers with a single ring
-            .add(() => {
-              q('.hub-art .hub-pulse').forEach((dot, i) => {
-                const el = dot as Element;
-                gsap
-                  .timeline({ delay: i * 0.12 })
-                  .set(el, { attr: { cx: 230, cy: 220 }, opacity: 1 })
-                  .to(el, { attr: { cx: Number(el.getAttribute('data-x')), cy: Number(el.getAttribute('data-y')) }, duration: 0.9, ease: 'power2.inOut' })
-                  .to(el, { opacity: 0, duration: 0.2 }, '-=0.1');
-              });
-              q('.hub-art .hub-ping').forEach((ring, i) => {
-                gsap.fromTo(ring, { attr: { r: 6 }, opacity: 0.9 }, { attr: { r: 22 }, opacity: 0, duration: 1, ease: 'power2.out', delay: 0.8 + i * 0.12 });
-              });
-            });
 
           return () => how.classList.remove('is-pinned');
         }

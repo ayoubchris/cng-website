@@ -47,6 +47,32 @@ export const Check = (p: SVGProps<SVGSVGElement>) => (
   <svg {...base({ strokeWidth: 2.2, ...p })}><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
 );
 
+export const Clipboard = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base(p)}><rect x="5" y="4" width="14" height="17" rx="1.5" /><path d="M9 4V2.8h6V4M9 10h6M9 14h6M9 18h3" /></svg>
+);
+export const Truck = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base(p)}><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7" /><circle cx="6" cy="18" r="2" /><circle cx="17" cy="18" r="2" /></svg>
+);
+export const Battery = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base(p)}><rect x="2" y="7" width="18" height="10" rx="1.5" /><path d="M22 10.5v3M6 10v4M10 10v4" /></svg>
+);
+export const Mail = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base(p)}><rect x="3" y="5" width="18" height="14" rx="1.5" /><path d="M3.5 6l8.5 7 8.5-7" /></svg>
+);
+export const Copy = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base(p)}><rect x="8" y="8" width="12" height="12" rx="1.5" /><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8" /></svg>
+);
+export const Plus = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base({ strokeWidth: 2, ...p })}><path d="M12 5v14M5 12h14" /></svg>
+);
+
+export const Clock = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base(p)}><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3.5 2" /></svg>
+);
+export const Pin = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base(p)}><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
+);
+
 /** Button arrow: slides a few pixels on hover (see .btn-arrow). */
 export const Arrow = (p: SVGProps<SVGSVGElement>) => (
   <svg {...base({ width: 18, height: 18, strokeWidth: 2, ...p })}><path d="M5 12h14M13 6l6 6-6 6" /></svg>

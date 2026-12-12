@@ -39,8 +39,12 @@ export default defineConfig({
   base: './',
   plugins: [react(), renderStudio()],
   build: {
-    // two pages: English at /, French at /fr/ (copy in src/i18n.ts, chosen by <html lang>)
-    rollupOptions: { input: { index: resolve(import.meta.dirname, 'index.html'), fr: resolve(import.meta.dirname, 'fr/index.html') } },
+    // English at /, French at /fr/, each with /services/ and /contact/ (copy in src/i18n.ts, chosen by <html lang>; page by data-page)
+    rollupOptions: {
+      input: Object.fromEntries(
+        ['', 'services/', 'contact/', 'fr/', 'fr/services/', 'fr/contact/'].map(p => [p.replace(/\//g, '-').replace(/-$/, '') || 'index', resolve(import.meta.dirname, `${p}index.html`)])
+      )
+    },
     ...(process.env.PREVIEW ? { outDir: 'dist-preview', assetsInlineLimit: 1_000_000 } : {})
   },
 })

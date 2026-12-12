@@ -6,12 +6,9 @@
  * The same content rules hold in both languages (see CLAUDE.md): no figures, no place names,
  * Africa named once, in Footprint.
  */
-export type Lang = 'en' | 'fr';
+import { href, lang } from './site';
 
-export const lang: Lang = document.documentElement.lang.toLowerCase().startsWith('fr') ? 'fr' : 'en';
-
-/** The French page lives one folder down (/fr/), so its relative asset paths step back up. */
-export const assetRoot = lang === 'fr' ? '../' : '';
+export { assetRoot, lang } from './site';
 
 // French typography: a no-break space before : ; ? !
 const N = ' ';
@@ -25,8 +22,9 @@ const en = {
   menuClose: 'Close menu',
   contactUs: 'Contact us',
   // link to the other language
-  other: { href: 'fr/', code: 'FR', name: 'Français', label: 'FR, version française', lang: 'fr' },
-  nav: { services: 'Services', how: 'How it works', sectors: 'Who we serve', company: 'Why CNG', footprint: 'Footprint' },
+  other: { href: href.otherLang, code: 'FR', name: 'Français', label: 'FR, version française', lang: 'fr' },
+  nav: { services: 'Services', how: 'How it works', sectors: 'Who we serve', company: 'Why CNG', footprint: 'Footprint', contact: 'Contact' },
+  allServices: 'All services',
 
   heroLabel: 'Power & water infrastructure',
   heroLead: 'CNG powers',
@@ -129,7 +127,15 @@ const en = {
   hub: {
     aria: 'Hub-and-spoke plan: one regional hub keeping equipment, spares and crews close to every site it serves',
     hub: 'Regional hub',
-    labels: ['Mining', 'Utilities', 'Water', 'Industry', 'Hybrid']
+    labels: ['Mining', 'Utilities', 'Water', 'Industry', 'Hybrid'],
+    pick: 'Choose a site type',
+    details: [
+      'Off-grid prime power for remote mines, with a path to hybrid as the site grows.',
+      'Fast-track capacity and grid support when demand outruns the grid.',
+      'Treatment and supply for remote sites and critical public services.',
+      'Dedicated plants and backup for operations that cannot stop.',
+      'Solar and storage added beside running gensets to cut fuel use.'
+    ]
   },
 
   nightLabel: 'Day and night operation',
@@ -145,7 +151,121 @@ const en = {
 
   footerLine: 'Power and water infrastructure, delivered and operated by our own crews.',
   footerCompany: 'Company',
-  rights: '© 2026 CNG. All rights reserved.'
+  rights: '© 2026 CNG. All rights reserved.',
+  pages: 'Pages',
+
+  // Home: one illustrative day of a site's power, as solar and storage join the gensets
+  evolve: {
+    label: 'Built to evolve',
+    heading: 'Start with gensets. Add sun and storage as the site grows.',
+    lead: "A hybrid plant doesn't retire the generators. It lets them rest. Here is how one day of a site's power changes as solar and storage join the plant.",
+    tabsLabel: 'Plant setup',
+    steps: [
+      { tab: 'Gensets', title: 'Gensets carry the whole day', body: 'Generator sets run around the clock and follow the load. Reliable from the first day, with the fuel deliveries to match.' },
+      { tab: '+ Solar', title: 'Solar takes the middle of the day', body: 'From mid-morning to late afternoon, the solar field carries most of the load and the gensets throttle back.' },
+      { tab: '+ Storage', title: 'Batteries carry the sun into the night', body: 'Surplus solar charges the batteries at midday. After sunset they run the site, and the gensets start only when they are needed.' }
+    ],
+    legend: { diesel: 'Gensets', solar: 'Solar', storage: 'Batteries', charge: 'Charging', load: 'Site demand' },
+    meter: 'Energy from gensets',
+    note: 'Illustrative day, not data from a CNG site.',
+    chartAria: 'Chart of one illustrative day: site demand over 24 hours and the share carried by gensets, solar and batteries.'
+  },
+
+  servicesPage: {
+    label: 'Services',
+    title: 'Power and water, delivered and run by one team',
+    lead: 'Rental and operations are our core. Hybrid and water extend what a site can do. Every plant comes with the crew that keeps it running.',
+    jump: 'On this page',
+    included: "What's included",
+    fit: 'A good fit for',
+    details: [
+      {
+        tagline: 'Complete plants, not just generators',
+        included: ['Containerized generator sets, synchronized into one plant', 'Transformers, switchgear and fuel storage', 'Delivery, installation and commissioning', 'Prime, standby and grid-support duty'],
+        fit: 'Mines and industrial sites, utilities that need capacity fast, and businesses that cannot go dark.'
+      },
+      {
+        tagline: 'Our crews keep it running, day and night',
+        included: ['Day-and-night operation by our own crews', 'Preventive maintenance', 'Spares held at our hub, close to your site', 'One point of accountability for the plant'],
+        fit: 'Every plant we install, and any site that wants one team answerable for keeping the power on.'
+      },
+      {
+        tagline: 'Less fuel, the same reliability',
+        included: ['Solar fields sized to the site', 'Battery storage in containers', 'Controls that balance gensets, solar and batteries', 'Added to new or existing plants'],
+        fit: 'Sites that run long hours and depend on fuel deliveries.'
+      },
+      {
+        tagline: "Clean water where the network doesn't reach",
+        included: ['Reverse osmosis treatment', 'Wastewater treatment', 'Water-from-air systems', 'Containerized units for remote sites'],
+        fit: 'Remote sites and critical public services.'
+      }
+    ],
+    lifecycleLabel: 'One team, start to finish',
+    briefLabel: 'Planning a project',
+    briefHeading: 'What helps us prepare a proposal',
+    brief: [
+      { title: 'Your load', body: 'What the plant must carry, and how demand moves through the day.' },
+      { title: 'Your site', body: 'Where the plant would sit, access for trucks and any grid connection.' },
+      { title: 'Your timeline', body: 'When you need power, and for how long.' },
+      { title: 'Fuel and water', body: 'How fuel reaches the site today, and any water needs.' }
+    ],
+    faqLabel: 'Questions',
+    faqHeading: 'Common questions',
+    faq: [
+      { q: 'Do you only rent the equipment?', a: 'No. We deliver the plant, connect it, operate it and maintain it with our own crews, so one team is accountable for it.' },
+      { q: 'Can solar and storage be added to a plant that is already running?', a: 'Yes. Solar and batteries can be added beside existing generator sets to cut fuel use, without giving up reliability.' },
+      { q: 'Do you work with utilities and public bodies?', a: 'Yes. We provide emergency and medium-term capacity when demand outruns the grid, and water systems for public services.' },
+      { q: 'What happens after we get in touch?', a: 'We come back with questions about your load, site and timeline, survey the site where needed, then propose a plant and the terms to run it.' }
+    ],
+    ctaHeading: 'Tell us about your site',
+    ctaLead: 'Share what the site needs and when. We come back with questions, then a plan.',
+    ctaButton: 'Request a proposal'
+  },
+
+  contactPage: {
+    label: 'Contact',
+    title: 'Tell us about your site',
+    lead: 'Power for a site, a tender, a partnership or an investment: start here and the right person at CNG will pick it up.',
+    formTitle: 'Your request',
+    name: 'Your name',
+    org: 'Organization',
+    email: 'Email',
+    phone: 'Phone',
+    optional: 'optional',
+    topic: 'What is it about?',
+    topics: [
+      ['power', 'Power for a site'],
+      ['om', 'Operations and maintenance'],
+      ['hybrid', 'Hybrid solar and storage'],
+      ['water', 'Water technology'],
+      ['tender', 'Tender or public project'],
+      ['partner', 'Partnership'],
+      ['investors', 'Investor relations'],
+      ['other', 'Something else']
+    ] as [string, string][],
+    timeline: 'When do you need it?',
+    timelines: ['As soon as possible', 'Within 3 months', 'In 3 to 12 months', 'Still planning'],
+    message: 'About the site',
+    messageHint: 'What the plant must run, the kind of site, any equipment already there.',
+    submit: 'Open in my email app',
+    submitNote: 'Your email app opens with these details filled in. Nothing is sent until you press send there.',
+    errName: 'Add your name.',
+    errEmail: 'Add an email address we can reply to.',
+    errMessage: 'Tell us a little about the site.',
+    done: "Your email app should open now. If it doesn't, write to us at {email}.",
+    bodyLabels: { name: 'Name', org: 'Organization', email: 'Email', phone: 'Phone', timeline: 'Timeline', message: 'About the site' },
+    directTitle: 'Prefer to write directly?',
+    copy: 'Copy address',
+    copied: 'Copied',
+    nextTitle: 'What happens next',
+    next: [
+      { title: 'We read your request', body: 'We come back with questions about your load, site and timeline.' },
+      { title: 'We study the site', body: 'With a load study, and a site survey where needed.' },
+      { title: 'We propose a plant', body: 'And the terms to deliver, run and maintain it.' }
+    ],
+    investorsTitle: 'Investors and partners',
+    investorsBody: 'For investment, financing and partnership enquiries, choose Investor relations or Partnership in the form.'
+  }
 };
 
 export type Copy = typeof en;
@@ -158,8 +278,9 @@ const fr: Copy = {
   menuOpen: 'Ouvrir le menu',
   menuClose: 'Fermer le menu',
   contactUs: 'Nous contacter',
-  other: { href: '../', code: 'EN', name: 'English', label: 'EN, English version', lang: 'en' },
-  nav: { services: 'Services', how: 'Notre méthode', sectors: 'Nos clients', company: 'Pourquoi CNG', footprint: 'Implantation' },
+  other: { href: href.otherLang, code: 'EN', name: 'English', label: 'EN, English version', lang: 'en' },
+  nav: { services: 'Services', how: 'Notre méthode', sectors: 'Nos clients', company: 'Pourquoi CNG', footprint: 'Implantation', contact: 'Contact' },
+  allServices: 'Tous nos services',
 
   heroLabel: "Infrastructures d’énergie et d’eau",
   heroLead: 'CNG alimente',
@@ -261,7 +382,15 @@ const fr: Copy = {
   hub: {
     aria: `Plan en étoile${N}: une base régionale qui garde équipements, pièces de rechange et équipes au plus près de chaque site desservi`,
     hub: 'Base régionale',
-    labels: ['Mines', 'Réseaux', 'Eau', 'Industrie', 'Hybride']
+    labels: ['Mines', 'Réseaux', 'Eau', 'Industrie', 'Hybride'],
+    pick: 'Choisissez un type de site',
+    details: [
+      'Énergie principale hors réseau pour les mines isolées, avec une voie vers l’hybride à mesure que le site grandit.',
+      'Capacité déployée en urgence et appui au réseau quand la demande le dépasse.',
+      'Traitement et approvisionnement pour les sites isolés et les services publics essentiels.',
+      'Centrales dédiées et secours pour les activités qui ne peuvent pas s’arrêter.',
+      'Solaire et stockage ajoutés aux groupes en service pour réduire la consommation de carburant.'
+    ]
   },
 
   nightLabel: 'Exploitation jour et nuit',
@@ -277,7 +406,120 @@ const fr: Copy = {
 
   footerLine: "Infrastructures d’énergie et d’eau, livrées et exploitées par nos propres équipes.",
   footerCompany: 'Entreprise',
-  rights: '© 2026 CNG. Tous droits réservés.'
+  rights: '© 2026 CNG. Tous droits réservés.',
+  pages: 'Pages',
+
+  evolve: {
+    label: 'Pensés pour évoluer',
+    heading: 'Des groupes électrogènes d’abord. Le soleil et le stockage ensuite.',
+    lead: `Une centrale hybride ne met pas les groupes électrogènes à la retraite${N}: elle les laisse souffler. Voici comment une journée d’énergie sur un site évolue quand le solaire et le stockage rejoignent la centrale.`,
+    tabsLabel: 'Configuration de la centrale',
+    steps: [
+      { tab: 'Groupes', title: 'Les groupes portent toute la journée', body: 'Les groupes électrogènes tournent jour et nuit et suivent la charge. Fiables dès le premier jour, avec les livraisons de carburant qui vont avec.' },
+      { tab: '+ Solaire', title: 'Le solaire prend le relais en journée', body: 'Du milieu de matinée à la fin d’après-midi, le champ solaire porte l’essentiel de la charge et les groupes réduisent leur régime.' },
+      { tab: '+ Stockage', title: 'Les batteries prolongent le soleil la nuit', body: 'Le surplus solaire charge les batteries à la mi-journée. Après le coucher du soleil, elles alimentent le site, et les groupes ne démarrent que lorsque c’est nécessaire.' }
+    ],
+    legend: { diesel: 'Groupes', solar: 'Solaire', storage: 'Batteries', charge: 'Recharge', load: 'Demande du site' },
+    meter: 'Énergie fournie par les groupes',
+    note: 'Journée type à titre d’illustration, pas des données d’un site CNG.',
+    chartAria: `Graphique d’une journée type${N}: la demande du site sur 24 heures et la part fournie par les groupes, le solaire et les batteries.`
+  },
+
+  servicesPage: {
+    label: 'Services',
+    title: 'L’énergie et l’eau, livrées et exploitées par une seule équipe',
+    lead: 'La location et l’exploitation sont notre cœur de métier. L’hybride et l’eau élargissent ce qu’un site peut accomplir. Chaque centrale arrive avec l’équipe qui la fait tourner.',
+    jump: 'Sur cette page',
+    included: 'Ce qui est inclus',
+    fit: 'Pour qui',
+    details: [
+      {
+        tagline: 'Des centrales complètes, pas seulement des groupes',
+        included: ['Groupes électrogènes conteneurisés, synchronisés en une seule centrale', 'Transformateurs, appareillage de commutation et stockage de carburant', 'Livraison, installation et mise en service', 'Production principale, secours et appui au réseau'],
+        fit: 'Les mines et sites industriels, les sociétés d’électricité qui ont besoin de capacité rapidement, et les entreprises qui ne peuvent pas se permettre une coupure.'
+      },
+      {
+        tagline: 'Nos équipes la font tourner, jour et nuit',
+        included: ['Exploitation jour et nuit par nos propres équipes', 'Maintenance préventive', 'Pièces de rechange stockées à notre base, près de votre site', 'Un seul interlocuteur responsable de la centrale'],
+        fit: 'Chaque centrale que nous installons, et tout site qui veut une seule équipe garante de la continuité de l’alimentation.'
+      },
+      {
+        tagline: 'Moins de carburant, la même fiabilité',
+        included: ['Champs solaires dimensionnés pour le site', 'Stockage par batteries en conteneurs', 'Un pilotage qui équilibre groupes, solaire et batteries', 'Ajouté aux centrales neuves ou existantes'],
+        fit: 'Les sites qui tournent de longues heures et dépendent des livraisons de carburant.'
+      },
+      {
+        tagline: 'De l’eau propre là où le réseau n’arrive pas',
+        included: ['Traitement par osmose inverse', 'Traitement des eaux usées', 'Production d’eau à partir de l’air', 'Unités conteneurisées pour sites isolés'],
+        fit: 'Les sites isolés et les services publics essentiels.'
+      }
+    ],
+    lifecycleLabel: 'Une seule équipe, du début à la fin',
+    briefLabel: 'Préparer un projet',
+    briefHeading: 'Ce qui nous aide à préparer une offre',
+    brief: [
+      { title: 'Votre charge', body: 'Ce que la centrale doit alimenter, et comment la demande évolue au fil de la journée.' },
+      { title: 'Votre site', body: 'L’emplacement de la centrale, l’accès pour les camions et un éventuel raccordement au réseau.' },
+      { title: 'Votre calendrier', body: 'Quand vous avez besoin d’énergie, et pour combien de temps.' },
+      { title: 'Carburant et eau', body: 'Comment le carburant arrive aujourd’hui sur le site, et vos besoins en eau.' }
+    ],
+    faqLabel: 'Questions',
+    faqHeading: 'Questions fréquentes',
+    faq: [
+      { q: `Louez-vous seulement le matériel${N}?`, a: `Non. Nous livrons la centrale, la raccordons, l’exploitons et l’entretenons avec nos propres équipes${N}: une seule équipe en est responsable.` },
+      { q: `Peut-on ajouter du solaire et du stockage à une centrale déjà en service${N}?`, a: 'Oui. Le solaire et les batteries peuvent s’ajouter aux groupes électrogènes existants pour réduire la consommation de carburant, sans rien céder sur la fiabilité.' },
+      { q: `Travaillez-vous avec les sociétés d’électricité et les pouvoirs publics${N}?`, a: 'Oui. Nous apportons une capacité d’urgence et à moyen terme quand la demande dépasse le réseau, ainsi que des systèmes d’eau pour les services publics.' },
+      { q: `Que se passe-t-il une fois que nous vous avons contactés${N}?`, a: 'Nous revenons vers vous avec des questions sur votre charge, votre site et votre calendrier, nous visitons le site si nécessaire, puis nous proposons une centrale et les conditions pour l’exploiter.' }
+    ],
+    ctaHeading: 'Parlez-nous de votre site',
+    ctaLead: 'Dites-nous ce dont le site a besoin, et quand. Nous revenons avec des questions, puis un plan.',
+    ctaButton: 'Demander une offre'
+  },
+
+  contactPage: {
+    label: 'Contact',
+    title: 'Parlez-nous de votre site',
+    lead: `Énergie pour un site, appel d’offres, partenariat ou investissement${N}: commencez ici, et la bonne personne chez CNG prendra le relais.`,
+    formTitle: 'Votre demande',
+    name: 'Votre nom',
+    org: 'Organisation',
+    email: 'E-mail',
+    phone: 'Téléphone',
+    optional: 'facultatif',
+    topic: `De quoi s’agit-il${N}?`,
+    topics: [
+      ['power', 'Énergie pour un site'],
+      ['om', 'Exploitation et maintenance'],
+      ['hybrid', 'Hybride solaire et stockage'],
+      ['water', 'Technologies de l’eau'],
+      ['tender', 'Appel d’offres ou projet public'],
+      ['partner', 'Partenariat'],
+      ['investors', 'Relations investisseurs'],
+      ['other', 'Autre demande']
+    ],
+    timeline: `Pour quand${N}?`,
+    timelines: ['Dès que possible', 'Sous 3 mois', 'Dans 3 à 12 mois', 'En phase de réflexion'],
+    message: 'À propos du site',
+    messageHint: 'Ce que la centrale doit alimenter, le type de site, les équipements déjà en place.',
+    submit: 'Ouvrir dans ma messagerie',
+    submitNote: 'Votre messagerie s’ouvre avec ces informations déjà remplies. Rien n’est envoyé tant que vous n’appuyez pas sur Envoyer.',
+    errName: 'Indiquez votre nom.',
+    errEmail: 'Indiquez une adresse e-mail pour vous répondre.',
+    errMessage: 'Dites-nous quelques mots sur le site.',
+    done: 'Votre messagerie devrait s’ouvrir. Sinon, écrivez-nous à {email}.',
+    bodyLabels: { name: 'Nom', org: 'Organisation', email: 'E-mail', phone: 'Téléphone', timeline: 'Calendrier', message: 'À propos du site' },
+    directTitle: `Vous préférez écrire directement${N}?`,
+    copy: 'Copier l’adresse',
+    copied: 'Adresse copiée',
+    nextTitle: 'Et ensuite',
+    next: [
+      { title: 'Nous lisons votre demande', body: 'Nous revenons vers vous avec des questions sur votre charge, votre site et votre calendrier.' },
+      { title: 'Nous étudions le site', body: 'Avec une étude de charge, et une visite du site si nécessaire.' },
+      { title: 'Nous proposons une centrale', body: 'Et les conditions pour la livrer, l’exploiter et l’entretenir.' }
+    ],
+    investorsTitle: 'Investisseurs et partenaires',
+    investorsBody: 'Pour toute demande d’investissement, de financement ou de partenariat, choisissez Relations investisseurs ou Partenariat dans le formulaire.'
+  }
 };
 
 export const t: Copy = lang === 'fr' ? fr : en;
