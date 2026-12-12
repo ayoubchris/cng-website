@@ -77,6 +77,8 @@ const Label = ({ children, light = false, color }: { children: ReactNode; light?
 
 /** Renders of the 3D models (made with the dev-only render studio, public/renders/). */
 const render = (name: string) => `${assetRoot}renders/${name}.webp?v=${ASSET_V}`;
+// Phones and 1x screens take the 960px copy (scripts/render-960.py); larger screens the full render.
+const renderSet = (name: string, full: number) => `${render(`${name}-960`)} 960w, ${render(name)} ${full}w`;
 
 // Copy lives in src/i18n.ts; icons, colours and renders stay here.
 const services = [
@@ -246,7 +248,7 @@ export default function App() {
               {services.map(({ icon: Icon, color, img, alt, title, body, points }) => (
                 <article key={title} className="service" style={{ '--c': color } as CSSProperties} data-reveal>
                   <div className="service-media">
-                    <img src={render(img)} alt={alt} loading="lazy" decoding="async" width={1600} height={1100} />
+                    <img src={render(img)} srcSet={renderSet(img, 1600)} sizes="(max-width: 760px) 100vw, 50vw" alt={alt} loading="lazy" decoding="async" width={1600} height={1000} />
                   </div>
                   <div className="service-body">
                     <h3 className="h3 service-title">
@@ -280,6 +282,8 @@ export default function App() {
                       <img
                         className="chapter-shot"
                         src={render(`stage-${i + 1}`)}
+                        srcSet={renderSet(`stage-${i + 1}`, 1800)}
+                        sizes="100vw"
                         alt={t.stageAlt(i + 1, c.title, c.body)}
                         loading="lazy"
                         decoding="async"
@@ -302,6 +306,8 @@ export default function App() {
                       key={c.title}
                       className="how-shot"
                       src={render(`stage-${i + 1}`)}
+                      srcSet={renderSet(`stage-${i + 1}`, 1800)}
+                      sizes="(max-width: 900px) 100vw, 60vw"
                       alt={t.stageAlt(i + 1, c.title, c.body)}
                       loading="lazy"
                       decoding="async"
@@ -397,7 +403,7 @@ export default function App() {
 
         {/* Night band: the plant after dark, full width (real project stories go here once they can be shown) */}
         <section className="night-band" aria-label={t.nightLabel}>
-          <img src={render('night')} alt={t.nightAlt} loading="lazy" decoding="async" width={1920} height={1080} />
+          <img src={render('night')} srcSet={renderSet('night', 1920)} sizes="100vw" alt={t.nightAlt} loading="lazy" decoding="async" width={1920} height={1080} />
           <div className="night-band-shade" aria-hidden="true" />
           <div className="container night-band-copy">
             <p className="night-band-text" data-reveal>{t.nightText}</p>
