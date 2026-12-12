@@ -161,6 +161,7 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>) {
           const chapterEls = q('.chapter');
           const shots = q('.how-shot');
           const stageNum = q('.stage-num')[0] as HTMLElement | undefined;
+          const steps = q('.how-steps li');
 
           if (!desktop) {
             gsap.set(chapterEls, { autoAlpha: 0, y: 24 });
@@ -189,8 +190,11 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>) {
               },
               onUpdate: () => {
                 if (!stageNum) return;
-                const stage = String(Math.min(5, Math.floor(tl.progress() * 5) + 1));
-                if (stageNum.textContent !== stage) stageNum.textContent = stage;
+                const n = Math.min(5, Math.floor(tl.progress() * 5) + 1);
+                const stage = String(n);
+                if (stageNum.textContent === stage) return;
+                stageNum.textContent = stage;
+                steps.forEach((step, k) => step.classList.toggle('is-active', k === n - 1));
               }
             });
 

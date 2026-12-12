@@ -377,6 +377,11 @@ export default function App() {
                 <div className="how-rail" aria-hidden="true">
                   <span className="how-fill" />
                 </div>
+                <ol className="how-steps" aria-hidden="true">
+                  {chapters.map((c, i) => (
+                    <li key={c.title} className={i === 0 ? 'is-active' : undefined}>{c.title}</li>
+                  ))}
+                </ol>
               </figure>
             </div>
           </div>
