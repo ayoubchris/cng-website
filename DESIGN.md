@@ -33,7 +33,7 @@ What the good ones share: real imagery at full width, one accent used sparingly,
 | `--signal` | `#FFC72C` | Logo yellow. The one main action on dark (hero, contact), with navy text (10.6:1). Never on light backgrounds. |
 | `--blue` | `#0B63CE` | Text links and the focus ring. |
 
-Energy colours code the four services and nothing else: diesel amber `#FF9A2E`, solar gold `#FFD23F`, storage teal `#1FE0C0`, delivered power blue `#3D9BFF`, water aqua `#59D6FF` (`src/hero3d/state.ts`). They appear as dots, 2px rules, the How it works rail and the rolling hero word (one solid colour per word). On paper, an energy colour used for text is mixed 55% with navy so it passes 3:1 at display size. No gradient text, no rainbow glows, no colour washes behind sections.
+Energy colours code the four services and nothing else: diesel amber `#FF9A2E`, solar gold `#FFD23F`, storage teal `#1FE0C0`, delivered power blue `#3D9BFF`, water aqua `#59D6FF` (`src/hero3d/state.ts`). They appear as dots, 2px rules, the How it works rail and the rolling hero word (one solid colour per word). On paper, energy colours never colour text (yellow and teal can't hold contrast there): the word stays ink and the colour runs under it as a thick rule. No gradient text, no rainbow glows, no colour washes behind sections.
 
 ## Typography
 

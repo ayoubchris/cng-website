@@ -120,9 +120,10 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 .hero-label { font-weight: 500; }
 .hero-label::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--signal); flex: none; }
 /* section rule: every section opens on a full-width hairline, the label 20px under it */
-.section > .container > .label:first-child, .sectors-sticky > .label:first-child, .how-grid .label:first-child, .cta-copy > .label:first-child, .split .label:first-child, .statement .container::before {
-  content: ''; display: block; width: 100%; margin-bottom: 40px; border-top: 1px solid var(--line);
+.section > .container > .label:first-child, .sectors-sticky > .label:first-child, .how-grid .label:first-child, .cta-copy > .label:first-child, .split .label:first-child {
+  width: 100%; padding-top: 20px; border-top: 1px solid var(--line);
 }
+.statement .container::before { content: ''; display: block; width: 100%; margin-bottom: 40px; border-top: 1px solid var(--line); }
 .label.on-dark:first-child { border-top-color: var(--line-dark) !important; }
 
 /* ---------- Buttons ---------- */
@@ -150,7 +151,7 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 /* ---------- Header ---------- */
 .site-header {
   position: fixed; inset: 0 0 auto 0; z-index: 50;
-  background: rgba(245, 243, 238, 0.86);
+  background: rgba(245, 243, 238, 0.95);
   backdrop-filter: blur(14px) saturate(160%);
   -webkit-backdrop-filter: blur(14px) saturate(160%);
   border-bottom: 1px solid transparent;
@@ -219,7 +220,7 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 .site-header:has(.mobile-menu.is-open) .menu-btn span { background: var(--ink); }
 
 /* over the dark half of the page (why CNG to the footer) the header turns to dark glass */
-.site-header.on-dark { background: rgba(7, 17, 31, 0.82); border-bottom-color: rgba(255, 255, 255, 0.08); }
+.site-header.on-dark { background: rgba(7, 17, 31, 0.94); border-bottom-color: rgba(255, 255, 255, 0.08); }
 .site-header.on-dark .logo-symbol { fill: #FFC72C; }
 .site-header.on-dark .logo-word { fill: #fff; }
 .site-header.on-dark .main-nav a { color: rgba(255, 255, 255, 0.72); }
@@ -412,8 +413,8 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 .sectors { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; }
 .sectors-sticky { position: sticky; top: 120px; align-self: start; display: flex; flex-direction: column; gap: 22px; }
 .powers { font-family: var(--display); font-weight: 400; font-size: clamp(40px, 5vw, 72px); line-height: 1.02; letter-spacing: -0.045em; color: var(--ink); }
-/* the sector's colour, deepened with navy so it holds 3:1 on paper */
-.powers-word { --c: var(--diesel); display: inline-block; color: color-mix(in srgb, var(--c) 55%, var(--navy)); transition: color 0.3s ease; }
+/* the word stays in ink; the sector's colour runs under it as a thick rule (yellow text can't hold contrast on paper) */
+.powers-word { --c: var(--diesel); display: inline-block; color: var(--ink); background: linear-gradient(var(--c), var(--c)) 0 100% / 100% 0.07em no-repeat; padding-bottom: 0.04em; transition: background-color 0.3s ease; }
 .sector-list { display: flex; flex-direction: column; gap: 0; border-bottom: 1px solid var(--line); }
 .sector { --c: var(--blue-bright); position: relative; opacity: 0.55; overflow: hidden; }
 .sector::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--c); transform: scaleY(0); transform-origin: 50% 0; transition: transform 0.6s var(--ease); }
