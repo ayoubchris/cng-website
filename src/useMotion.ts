@@ -48,7 +48,10 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>) {
           header.classList.toggle('is-scrolled', y > 8);
           const menuOpen = header.querySelector('.mobile-menu.is-open');
           header.classList.toggle('is-hidden', !menuOpen && self.direction === 1 && y > 480);
-        }
+        },
+        // a refresh (resize, or a filter changing the page height) can report a stale scroll
+        // mid-measure: read the real position again on the next frame
+        onRefresh: () => requestAnimationFrame(() => header?.classList.toggle('is-scrolled', window.scrollY > 8))
       });
 
       // ---- Header: dark glass while a dark section (marked data-dark) is under it ----
@@ -64,7 +67,7 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>) {
           // over the home hero the header stays clear until you scroll (its own transparent state)
           header.classList.toggle('on-dark', over);
         };
-        ScrollTrigger.create({ start: 0, end: 'max', onUpdate: setDark, onRefresh: setDark });
+        ScrollTrigger.create({ start: 0, end: 'max', onUpdate: setDark, onRefresh: () => requestAnimationFrame(setDark) });
         setDark();
       }
 
