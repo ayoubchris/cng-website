@@ -75,6 +75,8 @@ Radius: `--r-sm` 6px (buttons, chips), `--r-md` 10px (images, figures), `--r-lg`
 - **Lifecycle**: five numbered steps on night joined by a line that draws in on scroll (across on desktop, down on phones).
 - **Form**: white card, 48px fields on paper fill, labels above, optional fields marked in muted text, errors under the field. It opens the visitor's mail app; nothing sends until they press Send there.
 
+- **Project card**: line drawing on squared drawing paper, a 2px rule in the project's energy colour under it, sector dot, title, one-line body, tag chips. Drawings build in on scroll (items rise, cables draw), still under reduced motion.
+
 ## Imagery and icons
 
 Photoreal renders of CNG equipment (white containers, radiators, BESS and RO containers) until real site photos exist; real photos replace them one for one. Images are never tinted with brand colours; dark scrims only where text sits on them. Icons: the stroke set in `src/components/Icons.tsx`, 1.6px stroke, 18–20px.
