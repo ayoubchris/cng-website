@@ -5,6 +5,7 @@ import { COLORS } from '../hero3d/state';
 import { ContactBand, Footer, Header, Heading, Label, SERVICE_IDS } from '../components/Chrome';
 import { HybridDay } from '../components/HybridDay';
 import { HubMap } from '../components/HubMap';
+import { ProjectCard, type ProjectItem } from '../components/ProjectCard';
 import { usePageMotion, useSmoothScroll } from '../useMotion';
 import { t } from '../i18n';
 import { ASSET_V, assetRoot, href, render, renderSet } from '../site';
@@ -66,6 +67,13 @@ const sectors = [COLORS.diesel, COLORS.grid, COLORS.solar, COLORS.storage].map((
 
 const reasons = t.reasons;
 const hubFacts = t.hubFacts;
+
+/** Home teaser: the mountain case study, the port and water from air (copy: t.projects). */
+const fp = t.projects.featured;
+const workTeaser: ProjectItem[] = [
+  { id: 'case-mountain', cat: 'power', art: 'mountain', sector: fp.sector, title: fp.title, body: fp.blocks[2].p, tags: [fp.facts[0].v, fp.facts[1].v], alt: fp.artAlt },
+  ...['port', 'water-from-air'].map(id => t.projects.items.find(p => p.id === id)!)
+];
 
 export default function Home() {
   const root = useRef<HTMLDivElement>(null);
@@ -272,6 +280,25 @@ export default function Home() {
                   </ul>
                 </article>
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Projects teaser: the case study and two others, then the full Projects page */}
+        <section id="work" className="section work">
+          <div className="container">
+            <div className="project-head">
+              <div>
+                <Label color={COLORS.grid}>{t.projects.label}</Label>
+                <Heading text={t.projects.homeHeading} />
+                <p className="lead" data-reveal>{t.projects.homeLead}</p>
+              </div>
+              <div data-reveal>
+                <a href={href.projects} className="btn btn-primary">{t.projects.homeLink}<Arrow className="btn-arrow" /></a>
+              </div>
+            </div>
+            <div className="project-grid">
+              {workTeaser.map(p => <ProjectCard key={p.id} p={p} />)}
             </div>
           </div>
         </section>

@@ -23,7 +23,7 @@ const en = {
   contactUs: 'Contact us',
   // link to the other language
   other: { href: href.otherLang, code: 'FR', name: 'Français', label: 'FR, version française', lang: 'fr' },
-  nav: { services: 'Services', how: 'How it works', sectors: 'Who we serve', company: 'Why CNG', footprint: 'Footprint', contact: 'Contact' },
+  nav: { services: 'Services', how: 'How it works', sectors: 'Who we serve', company: 'Why CNG', footprint: 'Footprint', contact: 'Contact', projects: 'Projects' },
   allServices: 'All services',
 
   heroLabel: 'Power & water infrastructure',
@@ -171,6 +171,51 @@ const en = {
     chartAria: 'Chart of one illustrative day: site demand over 24 hours and the share carried by gensets, solar and batteries.'
   },
 
+  // Projects page and the home-page teaser. Clients and countries are not named; no MW or generation figures.
+  projects: {
+    label: 'Projects',
+    title: 'Work our crews have delivered',
+    lead: 'Utility grids in peak season, a mountain camp, a port, a shopping centre, farms and building sites. A few of the plants our engineers and crews have designed, delivered and run.',
+    filtersLabel: 'Show projects by type',
+    filters: { all: 'All', power: 'Power', hybrid: 'Hybrid & solar', water: 'Water' },
+    featuredLabel: 'Case study',
+    featured: {
+      sector: 'Infrastructure & construction',
+      title: 'Off-grid power above the snowline',
+      blocks: [
+        { h: 'The challenge', p: 'A construction base camp 2,500 metres up in remote mountains, with no grid, winter snow and a schedule that could not slip.' },
+        { h: 'What we did', p: 'A complete diesel plant at 33 kV, engineered for altitude and cold. Our crews mobilised, installed and commissioned it on a tight timeline, then stayed on to run it.' },
+        { h: 'The result', p: 'Commissioned two weeks after mobilisation, the plant has powered the camp without interruption since it was switched on.' }
+      ],
+      facts: [
+        { v: '2,500 m', k: 'above sea level' },
+        { v: '33 kV', k: 'plant voltage' },
+        { v: '2 weeks', k: 'from mobilisation to commissioning' },
+        { v: 'No grid', k: 'fully off-grid' }
+      ],
+      artAlt: 'Line drawing of a containerized power plant on a snowy mountain ridge, cabled down to a base camp.'
+    },
+    listLabel: 'Selected projects',
+    listHeading: 'Power and water where the grid falls short',
+    items: [
+      { id: 'port', cat: 'power', art: 'port', sector: 'Ports & logistics', title: 'Temporary power for a critical port', body: 'A temporary diesel plant at 13.8 kV, delivered and installed on the quay so a busy port kept working.', tags: ['13.8 kV', 'Temporary'], alt: 'Line drawing of gensets on a quay cabled to a ship-to-shore crane.' },
+      { id: 'grid-support', cat: 'power', art: 'grid', sector: 'Utilities', title: 'Holding the grid through peak summer', body: "An on-grid plant tied into a national utility's network, keeping supply steady through the hottest months of the year.", tags: ['On-grid', 'Peak support'], alt: 'Line drawing of gensets and a transformer feeding a utility transmission tower.' },
+      { id: 'substation-testing', cat: 'hybrid', art: 'hybrid', sector: 'Leisure & development', title: 'Hybrid power for substation testing', body: 'A medium-voltage plant at 13.8 kV with a solar field alongside, powering substation testing for a landmark leisure development.', tags: ['13.8 kV', 'Gensets + solar'], alt: 'Line drawing of a solar field and gensets feeding a substation building.' },
+      { id: 'turnkey', cat: 'power', art: 'offgrid', sector: 'Infrastructure', title: 'A turnkey plant for a flagship project', body: 'Designed, delivered and commissioned as one package at 33 kV, giving a major infrastructure project a supply of its own.', tags: ['33 kV', 'Turnkey'], alt: 'Line drawing of a fuel tank, a row of gensets and an overhead line to a project site.' },
+      { id: 'overnight', cat: 'power', art: 'mall', sector: 'Retail', title: 'Overnight power for a shopping centre', body: 'Heavy generator units delivered and connected in a single night, so a busy shopping centre kept trading without a break.', tags: ['Emergency', 'Overnight'], alt: 'Line drawing of two gensets at night cabled into a shopping centre.' },
+      { id: 'site-offices', cat: 'hybrid', art: 'offices', sector: 'Construction', title: 'Solar-hybrid power for site offices', body: "A turnkey solar-hybrid system running a contractor's modular site offices and cutting the site's dependence on diesel.", tags: ['Off-grid', 'Less diesel'], alt: 'Line drawing of solar panels, a battery and a genset powering stacked site cabins.' },
+      { id: 'light-towers', cat: 'hybrid', art: 'lights', sector: 'Oil & gas', title: 'Solar light towers for a remote site', body: 'Quick-to-deploy lighting that runs on the sun: no fuel, no emissions and very little upkeep on a remote oilfield site.', tags: ['Zero emission', 'Remote'], alt: 'Line drawing of three solar-powered light towers.' },
+      { id: 'solar-pumping', cat: 'water', art: 'pump', sector: 'Agriculture', title: 'Solar water pumping for a farm', body: 'A solar field driving a large irrigation pump through a variable-speed drive, with no fuel deliveries to the well.', tags: ['Solar', 'Irrigation'], alt: 'Line drawing of a solar field driving a well pump that waters crops.' },
+      { id: 'water-from-air', cat: 'water', art: 'air', sector: 'Environment & public services', title: 'Drinking water from air, run by the sun', body: 'An off-grid unit that draws clean drinking water from the air, powered entirely by solar, for an environmental services group.', tags: ['Off-grid', 'Water from air'], alt: 'Line drawing of a solar-powered unit drawing water from the air into a tank.' }
+    ],
+    note: "Clients aren't named here. We're glad to talk through projects like yours.",
+    ctaHeading: 'Have a site like one of these?',
+    ctaLead: "Tell us what it needs to run, and we'll show you how we would power it.",
+    homeHeading: 'Plants our crews have delivered',
+    homeLead: 'From a mountain camp with no grid to a port that had to keep working.',
+    homeLink: 'See all projects'
+  },
+
   servicesPage: {
     label: 'Services',
     title: 'Power and water, delivered and run by one team',
@@ -279,7 +324,7 @@ const fr: Copy = {
   menuClose: 'Fermer le menu',
   contactUs: 'Nous contacter',
   other: { href: href.otherLang, code: 'EN', name: 'English', label: 'EN, English version', lang: 'en' },
-  nav: { services: 'Services', how: 'Notre méthode', sectors: 'Nos clients', company: 'Pourquoi CNG', footprint: 'Implantation', contact: 'Contact' },
+  nav: { services: 'Services', how: 'Notre méthode', sectors: 'Nos clients', company: 'Pourquoi CNG', footprint: 'Implantation', contact: 'Contact', projects: 'Projets' },
   allServices: 'Tous nos services',
 
   heroLabel: "Infrastructures d’énergie et d’eau",
@@ -423,6 +468,50 @@ const fr: Copy = {
     meter: 'Énergie fournie par les groupes',
     note: 'Journée type à titre d’illustration, pas des données d’un site CNG.',
     chartAria: `Graphique d’une journée type${N}: la demande du site sur 24 heures et la part fournie par les groupes, le solaire et les batteries.`
+  },
+
+  projects: {
+    label: 'Projets',
+    title: 'Des centrales livrées par nos équipes',
+    lead: `Réseaux électriques en pleine saison, camp de montagne, port, centre commercial, exploitations agricoles et chantiers${N}: quelques-unes des centrales que nos ingénieurs et nos équipes ont conçues, livrées et exploitées.`,
+    filtersLabel: 'Afficher les projets par type',
+    filters: { all: 'Tous', power: 'Énergie', hybrid: 'Hybride et solaire', water: 'Eau' },
+    featuredLabel: 'Étude de cas',
+    featured: {
+      sector: 'Infrastructures et construction',
+      title: 'Hors réseau, au-dessus des neiges',
+      blocks: [
+        { h: 'Le défi', p: 'Un camp de base de chantier à 2 500 mètres d’altitude, en montagne isolée, sans réseau, sous la neige l’hiver, avec un calendrier qui ne pouvait pas glisser.' },
+        { h: 'Notre réponse', p: 'Une centrale diesel complète en 33 kV, conçue pour l’altitude et le froid. Nos équipes l’ont mobilisée, installée et mise en service dans des délais serrés, puis sont restées pour l’exploiter.' },
+        { h: 'Le résultat', p: 'Mise en service deux semaines après la mobilisation, la centrale alimente le camp sans interruption depuis son démarrage.' }
+      ],
+      facts: [
+        { v: '2 500 m', k: 'd’altitude' },
+        { v: '33 kV', k: 'tension de la centrale' },
+        { v: '2 semaines', k: 'de la mobilisation à la mise en service' },
+        { v: 'Sans réseau', k: 'entièrement hors réseau' }
+      ],
+      artAlt: 'Dessin au trait d’une centrale conteneurisée sur une crête enneigée, raccordée à un camp de base.'
+    },
+    listLabel: 'Projets choisis',
+    listHeading: 'L’énergie et l’eau là où le réseau ne suffit pas',
+    items: [
+      { id: 'port', cat: 'power', art: 'port', sector: 'Ports et logistique', title: 'Une centrale temporaire pour un port stratégique', body: 'Une centrale diesel temporaire en 13,8 kV, livrée et installée sur le quai pour que l’activité d’un grand port ne s’arrête pas.', tags: ['13,8 kV', 'Temporaire'], alt: 'Dessin au trait de groupes électrogènes sur un quai, raccordés à une grue portuaire.' },
+      { id: 'grid-support', cat: 'power', art: 'grid', sector: 'Sociétés d’électricité', title: 'Soutenir le réseau au cœur de l’été', body: 'Une centrale raccordée au réseau d’une société d’électricité nationale, pour stabiliser l’alimentation pendant les mois les plus chauds de l’année.', tags: ['Sur réseau', 'Appui en pointe'], alt: 'Dessin au trait de groupes électrogènes et d’un transformateur alimentant un pylône.' },
+      { id: 'substation-testing', cat: 'hybrid', art: 'hybrid', sector: 'Loisirs et aménagement', title: 'Une centrale hybride pour tester des postes électriques', body: 'Une centrale moyenne tension en 13,8 kV, complétée par un champ solaire, pour alimenter les essais des postes électriques d’un grand projet de loisirs.', tags: ['13,8 kV', 'Groupes + solaire'], alt: 'Dessin au trait d’un champ solaire et de groupes électrogènes alimentant un poste électrique.' },
+      { id: 'turnkey', cat: 'power', art: 'offgrid', sector: 'Infrastructures', title: 'Une centrale clés en main pour un projet phare', body: 'Conçue, livrée et mise en service d’un seul tenant en 33 kV, pour donner à un grand projet d’infrastructure sa propre alimentation.', tags: ['33 kV', 'Clés en main'], alt: 'Dessin au trait d’une cuve, d’une rangée de groupes électrogènes et d’une ligne aérienne vers un chantier.' },
+      { id: 'overnight', cat: 'power', art: 'mall', sector: 'Commerce', title: 'Une alimentation installée en une nuit', body: 'Des groupes électrogènes lourds livrés et raccordés en une seule nuit, pour qu’un grand centre commercial reste ouvert sans interruption.', tags: ['Urgence', 'En une nuit'], alt: 'Dessin au trait de deux groupes électrogènes, la nuit, raccordés à un centre commercial.' },
+      { id: 'site-offices', cat: 'hybrid', art: 'offices', sector: 'Construction', title: 'Des bureaux de chantier en hybride solaire', body: 'Un système hybride solaire clés en main pour les bureaux modulaires d’une entreprise de construction, qui réduit la dépendance du chantier au diesel.', tags: ['Hors réseau', 'Moins de diesel'], alt: 'Dessin au trait de panneaux solaires, d’une batterie et d’un groupe alimentant des bungalows de chantier.' },
+      { id: 'light-towers', cat: 'hybrid', art: 'lights', sector: 'Pétrole et gaz', title: 'Des tours d’éclairage solaires pour un site isolé', body: `Un éclairage rapide à déployer et alimenté par le soleil${N}: ni carburant, ni émissions, et très peu d’entretien sur un site pétrolier isolé.`, tags: ['Zéro émission', 'Site isolé'], alt: 'Dessin au trait de trois tours d’éclairage solaires.' },
+      { id: 'solar-pumping', cat: 'water', art: 'pump', sector: 'Agriculture', title: 'Un pompage solaire pour une exploitation agricole', body: 'Un champ solaire qui entraîne une grande pompe d’irrigation par un variateur de vitesse, sans aucune livraison de carburant au forage.', tags: ['Solaire', 'Irrigation'], alt: 'Dessin au trait d’un champ solaire entraînant une pompe qui irrigue des cultures.' },
+      { id: 'water-from-air', cat: 'water', art: 'air', sector: 'Environnement et services publics', title: 'De l’eau potable tirée de l’air, grâce au soleil', body: 'Une unité hors réseau qui produit de l’eau potable à partir de l’air, entièrement alimentée par le solaire, pour un groupe de services environnementaux.', tags: ['Hors réseau', 'Eau tirée de l’air'], alt: 'Dessin au trait d’une unité solaire qui tire l’eau de l’air vers une cuve.' }
+    ],
+    note: 'Nos clients ne sont pas nommés ici. Nous présentons volontiers des projets comparables au vôtre.',
+    ctaHeading: `Votre site ressemble à l’un de ceux-ci${N}?`,
+    ctaLead: 'Dites-nous ce qu’il doit faire tourner, et nous vous montrerons comment nous l’alimenterions.',
+    homeHeading: 'Des centrales livrées par nos équipes',
+    homeLead: 'D’un camp de montagne sans réseau à un port qui ne pouvait pas s’arrêter.',
+    homeLink: 'Voir tous les projets'
   },
 
   servicesPage: {

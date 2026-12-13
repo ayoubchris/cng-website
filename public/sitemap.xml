@@ -42,4 +42,18 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://cngpowers.com/fr/contact/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://cngpowers.com/contact/" />
   </url>
+  <url>
+    <loc>https://cngpowers.com/projects/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cngpowers.com/projects/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cngpowers.com/fr/projects/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cngpowers.com/projects/" />
+  </url>
+  <url>
+    <loc>https://cngpowers.com/fr/projects/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cngpowers.com/projects/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cngpowers.com/fr/projects/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cngpowers.com/projects/" />
+  </url>
 </urlset>

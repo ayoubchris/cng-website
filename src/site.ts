@@ -1,17 +1,17 @@
 /**
  * Which page this is, and how to link between pages and languages.
  *
- * Every HTML entry sets <html lang> and data-page. English pages sit at /, /services/, /contact/;
- * French ones one folder down at /fr/, /fr/services/, /fr/contact/. All links stay relative (base './'),
+ * Every HTML entry sets <html lang> and data-page. English pages sit at /, /services/, /projects/, /contact/;
+ * French ones one folder down at /fr/, /fr/services/, /fr/projects/, /fr/contact/. All links stay relative (base './'),
  * so the build works on any host or sub-path.
  */
 export type Lang = 'en' | 'fr';
-export type Page = 'home' | 'services' | 'contact';
+export type Page = 'home' | 'services' | 'projects' | 'contact';
 
 const html = document.documentElement;
 export const lang: Lang = html.lang.toLowerCase().startsWith('fr') ? 'fr' : 'en';
 const raw = html.dataset.page;
-export const page: Page = raw === 'services' || raw === 'contact' ? raw : 'home';
+export const page: Page = raw === 'services' || raw === 'projects' || raw === 'contact' ? raw : 'home';
 
 /** Relative path from this page up to the site root (where media/, renders/ and the favicons live). */
 export const assetRoot = (lang === 'fr' ? '../' : '') + (page === 'home' ? '' : '../');
@@ -22,6 +22,7 @@ const langRoot = page === 'home' ? './' : '../';
 export const href = {
   home: langRoot,
   services: `${langRoot}services/`,
+  projects: `${langRoot}projects/`,
   contact: `${langRoot}contact/`,
   /** a section of the home page: a plain anchor on the home page itself */
   section: (id: string) => (page === 'home' ? `#${id}` : `${langRoot}#${id}`),

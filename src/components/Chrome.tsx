@@ -45,9 +45,10 @@ const LangSwitch = ({ className, full = false, onClick }: { className: string; f
 
 type NavLink = { to: string; text: string; current?: boolean };
 
-/** Services is its own page; the rest are sections of the home page. */
+/** Services and Projects are pages of their own; the rest are sections of the home page. */
 const navLinks: NavLink[] = [
   { to: href.services, text: t.nav.services, current: page === 'services' },
+  { to: href.projects, text: t.nav.projects, current: page === 'projects' },
   { to: href.section('how'), text: t.nav.how },
   { to: href.section('sectors'), text: t.nav.sectors },
   { to: href.section('company'), text: t.nav.company },
@@ -122,6 +123,7 @@ export function Footer() {
           <nav aria-label={t.footerCompany} className="footer-col">
             <div className="footer-title">{t.footerCompany}</div>
             <a href={href.section('company')}>{t.nav.company}</a>
+            <a href={href.projects}>{t.nav.projects}</a>
             <a href={href.section('how')}>{t.nav.how}</a>
             <a href={href.section('sectors')}>{t.nav.sectors}</a>
             <a href={href.section('footprint')}>{t.nav.footprint}</a>
