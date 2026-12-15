@@ -158,17 +158,22 @@ const en = {
   evolve: {
     label: 'Built to evolve',
     heading: 'Start with gensets. Add sun and storage as the site grows.',
-    lead: "A hybrid plant doesn't retire the generators. It lets them rest. Here is how one day of a site's power changes as solar and storage join the plant.",
+    lead: "A hybrid plant doesn't retire the generators. It lets them rest. Watch one day at the same plant as solar and storage join it, or drag the hour yourself.",
     tabsLabel: 'Plant setup',
     steps: [
       { tab: 'Gensets', title: 'Gensets carry the whole day', body: 'Generator sets run around the clock and follow the load. Reliable from the first day, with the fuel deliveries to match.' },
       { tab: '+ Solar', title: 'Solar takes the middle of the day', body: 'From mid-morning to late afternoon, the solar field carries most of the load and the gensets throttle back.' },
       { tab: '+ Storage', title: 'Batteries carry the sun into the night', body: 'Surplus solar charges the batteries at midday. After sunset they run the site, and the gensets start only when they are needed.' }
     ],
-    legend: { diesel: 'Gensets', solar: 'Solar', storage: 'Batteries', charge: 'Charging', load: 'Site demand' },
+    legend: { diesel: 'Gensets', solar: 'Solar', storage: 'Batteries', charge: 'Charging the batteries', load: 'Site demand' },
+    carries: { diesel: 'Gensets carry the site', solar: 'Solar carries the site', storage: 'Batteries carry the site' },
+    shared: { 'diesel-solar': 'Solar and gensets share the load', 'diesel-storage': 'Batteries hand over to the gensets', 'solar-storage': 'Batteries take over from the sun' },
+    state: { running: 'Running', throttled: 'Throttled back', resting: 'Resting', producing: 'Producing', waiting: 'Waiting for sunrise', charging: 'Charging', discharging: 'Powering the site', standby: 'Standing by' },
+    hour: 'Hour of the day',
+    play: 'Play the day',
+    pause: 'Pause the day',
     meter: 'Energy from gensets',
-    note: 'Illustrative day, not data from a CNG site.',
-    chartAria: 'Chart of one illustrative day: site demand over 24 hours and the share carried by gensets, solar and batteries.'
+    note: 'Illustrative day, not data from a CNG site.'
   },
 
   servicesPage: {
@@ -412,17 +417,22 @@ const fr: Copy = {
   evolve: {
     label: 'Pensés pour évoluer',
     heading: 'Des groupes électrogènes d’abord. Le soleil et le stockage ensuite.',
-    lead: `Une centrale hybride ne met pas les groupes électrogènes à la retraite${N}: elle les laisse souffler. Voici comment une journée d’énergie sur un site évolue quand le solaire et le stockage rejoignent la centrale.`,
+    lead: `Une centrale hybride ne met pas les groupes électrogènes à la retraite${N}: elle les laisse souffler. Suivez une journée dans la même centrale à mesure que le solaire et le stockage la rejoignent, ou faites défiler les heures vous-même.`,
     tabsLabel: 'Configuration de la centrale',
     steps: [
       { tab: 'Groupes', title: 'Les groupes portent toute la journée', body: 'Les groupes électrogènes tournent jour et nuit et suivent la charge. Fiables dès le premier jour, avec les livraisons de carburant qui vont avec.' },
       { tab: '+ Solaire', title: 'Le solaire prend le relais en journée', body: 'Du milieu de matinée à la fin d’après-midi, le champ solaire porte l’essentiel de la charge et les groupes réduisent leur régime.' },
       { tab: '+ Stockage', title: 'Les batteries prolongent le soleil la nuit', body: 'Le surplus solaire charge les batteries à la mi-journée. Après le coucher du soleil, elles alimentent le site, et les groupes ne démarrent que lorsque c’est nécessaire.' }
     ],
-    legend: { diesel: 'Groupes', solar: 'Solaire', storage: 'Batteries', charge: 'Recharge', load: 'Demande du site' },
+    legend: { diesel: 'Groupes', solar: 'Solaire', storage: 'Batteries', charge: 'Recharge des batteries', load: 'Demande du site' },
+    carries: { diesel: 'Les groupes alimentent le site', solar: 'Le solaire alimente le site', storage: 'Les batteries alimentent le site' },
+    shared: { 'diesel-solar': 'Le solaire et les groupes se partagent la charge', 'diesel-storage': 'Les batteries passent le relais aux groupes', 'solar-storage': 'Les batteries prennent le relais du soleil' },
+    state: { running: 'En marche', throttled: 'Au ralenti', resting: 'Au repos', producing: 'En production', waiting: 'En attente du soleil', charging: 'En charge', discharging: 'Alimentent le site', standby: 'En veille' },
+    hour: 'Heure de la journée',
+    play: 'Lancer la journée',
+    pause: 'Mettre la journée en pause',
     meter: 'Énergie fournie par les groupes',
-    note: 'Journée type à titre d’illustration, pas des données d’un site CNG.',
-    chartAria: `Graphique d’une journée type${N}: la demande du site sur 24 heures et la part fournie par les groupes, le solaire et les batteries.`
+    note: 'Journée type à titre d’illustration, pas des données d’un site CNG.'
   },
 
   servicesPage: {

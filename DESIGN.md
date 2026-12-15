@@ -69,7 +69,7 @@ Radius: `--r-sm` 6px (buttons, chips), `--r-md` 10px (images, figures), `--r-lg`
 - **Sector row**: hairline-separated rows; the row in view turns white with an energy rule on its left.
 - **Reason column**: 2px energy rule on top, title, text; four across, two on tablets, one on phones.
 - **Footer**: night, four columns, tagline in the base row.
-- **Hybrid day chart**: white card, stacked areas in the energy colours over 24 hours, night bands shaded, demand as a navy line; three tabs beside it and a meter for the genset share. Labelled as illustrative. On phones the chart sits above the tabs.
+- **Day film (Built to evolve)**: full-width film of the plant over 24 hours; the day's power runs edge to edge along the foreground in the energy colours, full strength up to the hour on screen and quiet after it, demand as a white line. Large clock and one-line status top left; name-and-state tags with a 2px energy leader sit on the equipment. The three setups stand side by side on paper below, each with an energy rule that fills when it is chosen and a bar for the genset share. Labelled as illustrative; no figures. On phones the film, tags, curve and three tabs stack.
 - **Hub figure**: hub-and-spoke plan on the night footprint section; choosing a site draws its route and updates the text beside it. No real place names.
 - **Page hero (Services, Contact)**: night band with a render behind a scrim, label, split-word heading, intro and jump links as outline chips with energy dots; a four-colour energy rule closes it.
 - **Lifecycle**: five numbered steps on night joined by a line that draws in on scroll (across on desktop, down on phones).

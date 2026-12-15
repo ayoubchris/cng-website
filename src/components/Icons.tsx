@@ -66,6 +66,12 @@ export const Plus = (p: SVGProps<SVGSVGElement>) => (
   <svg {...base({ strokeWidth: 2, ...p })}><path d="M12 5v14M5 12h14" /></svg>
 );
 
+export const Play = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base(p)}><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg>
+);
+export const Pause = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base(p)} strokeWidth={2.5}><path d="M8.5 6v12M15.5 6v12" /></svg>
+);
 export const Clock = (p: SVGProps<SVGSVGElement>) => (
   <svg {...base(p)}><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3.5 2" /></svg>
 );

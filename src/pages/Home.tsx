@@ -239,14 +239,16 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Built to evolve: one illustrative day as solar and storage join the gensets */}
+        {/* Built to evolve: one plant filmed over a day, as solar and storage join the gensets */}
         <section id="evolve" className="section evolve">
           <div className="container">
             <Label color={COLORS.storage}>{t.evolve.label}</Label>
-            <Heading text={t.evolve.heading} />
-            <p className="lead narrow" data-reveal>{t.evolve.lead}</p>
-            <HybridDay />
+            <div className="evolve-intro">
+              <Heading text={t.evolve.heading} />
+              <p className="lead" data-reveal>{t.evolve.lead}</p>
+            </div>
           </div>
+          <HybridDay />
         </section>
 
         {/* Who we serve: sticky "CNG powers ___" with the word changing per card */}

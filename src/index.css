@@ -524,42 +524,140 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 .brief-grid .label:first-child, .faq-grid .label:first-child, .aside-block > .label:first-child { width: 100%; padding-top: 20px; border-top: 1px solid var(--line); }
 @keyframes rise-in { from { opacity: 0; transform: translateY(6px); } }
 
-/* Built to evolve: one illustrative day of a site's power */
+/* Built to evolve: one plant, one day. A locked-camera film with the day's power running along the foreground. */
 .evolve { background: var(--paper); padding-top: 48px; }
-.hday { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 56px; margin-top: 56px; align-items: start; }
-.hday-tabs { display: inline-flex; gap: 2px; padding: 4px; border-radius: 8px; background: #fff; box-shadow: inset 0 0 0 1px var(--line-strong); }
-.hday-tab { min-height: 40px; padding: 0 16px; border: 0; border-radius: 5px; background: transparent; font: 600 14px var(--sans); color: var(--body); cursor: pointer; white-space: nowrap; transition: background-color 0.25s ease, color 0.25s ease; }
-@media (hover: hover) { .hday-tab:not(.is-active):hover { color: var(--ink); background: var(--paper); } }
-.hday-tab.is-active { background: var(--navy); color: #fff; }
-.hday-text { margin-top: 32px; min-height: 10.5em; }
-.hday-text > * { animation: rise-in 0.5s var(--ease) both; }
-.hday-text .body { margin-top: 10px; }
-.hday-legend { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 10px 20px; font-size: 14px; font-weight: 500; color: var(--ink); }
-.hday-legend li { display: flex; align-items: center; gap: 8px; transition: opacity 0.4s ease; }
-.hday-legend li::before { content: ''; width: 12px; height: 12px; border-radius: 3px; background: var(--c); }
-.hday-legend li.is-off { opacity: 0.35; }
-.hday-legend li.is-line::before { width: 16px; height: 2px; border-radius: 2px; background: var(--ink); }
-.hday-meter { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
-.hday-meter-label { font-size: 13.5px; font-weight: 600; color: var(--ink); }
-.hday-meter-track { position: relative; height: 8px; border-radius: 4px; background: var(--paper-2); overflow: hidden; }
-.hday-meter-fill { position: absolute; inset: 0; background: var(--diesel); transform-origin: 0 50%; }
-.hday-figure { background: #fff; border-radius: var(--r-md); padding: 20px 20px 16px; box-shadow: inset 0 0 0 1px var(--line); }
-.hday-figure svg { width: 100%; height: auto; overflow: visible; }
-.hday-night { fill: rgba(11, 27, 47, 0.045); }
-.hday-grid { stroke: var(--line); stroke-dasharray: 2 5; }
-.hday-charge { fill: rgba(31, 224, 192, 0.16); stroke: #1fe0c0; stroke-width: 1; stroke-dasharray: 3 3; }
-.hday-load { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
-.hday-axis { stroke: var(--line-strong); }
-.hday-tick { font: 500 12.5px var(--sans); fill: var(--muted); }
-.hday-charge-label { font: 600 12.5px var(--sans); fill: #0b6f5f; transition: opacity 0.5s ease; }
-.hday-note { margin-top: 10px; font-size: 13px; color: var(--muted); }
-@media (max-width: 960px) {
-  .hday { grid-template-columns: 1fr; gap: 32px; margin-top: 40px; }
-  .hday-tabs { display: flex; width: 100%; }
-  .hday-tab { flex: 1; padding: 0 8px; }
-  .hday-text { min-height: 0; margin-top: 24px; }
-  /* on a phone the chart comes first, so it is on screen when the setups play through */
-  .hday-figure { order: -1; padding: 12px 10px 12px; }
+.evolve-intro { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px 64px; align-items: end; }
+.evolve-intro .h2 { margin-bottom: 0; }
+.evolve-intro .lead { padding-bottom: 6px; }
+.eday { --h: 0.1875; --load: 0.42; margin-top: 56px; }
+.eday-stage { position: relative; overflow: hidden; height: clamp(540px, min(77svh, 60vw), 960px); container-type: size; background: var(--night); color: #fff; isolation: isolate; }
+
+/* the film covers the stage; the tags use the same box, so they stay on the equipment at any size */
+.eday-film, .eday-tags {
+  position: absolute; left: 50%; top: 0; width: max(100cqw, 100cqh * 16 / 9); aspect-ratio: 16 / 9;
+  transform: translate(-50%, calc((100cqh - max(100cqh, 100cqw * 9 / 16)) * 0.3));
+}
+.eday-cut { position: absolute; inset: 0; opacity: 0; transition: opacity 1.1s ease 0.35s; }
+.eday-cut.is-on { z-index: 1; opacity: 1; transition-delay: 0s; }
+.eday-cut > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.eday-cut video { opacity: 0; pointer-events: none; }
+.eday-cut.is-ready video { opacity: 1; }
+.eday-shade { position: absolute; inset: 0; pointer-events: none; background:
+  linear-gradient(0deg, rgba(7, 17, 31, 0.94) 0%, rgba(7, 17, 31, 0.72) 20%, rgba(7, 17, 31, 0) 46%),
+  linear-gradient(180deg, rgba(7, 17, 31, 0.5) 0%, rgba(7, 17, 31, 0) 24%); }
+
+.eday-top { position: relative; z-index: 3; display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; padding-top: 32px; }
+.eday-now { display: flex; align-items: baseline; gap: 20px; }
+.eday-clock { font-family: var(--display); font-weight: 400; font-size: clamp(44px, 4.6vw, 68px); line-height: 1; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; min-width: 2.6em; }
+.eday-status { display: flex; align-items: center; gap: 6px; font-family: var(--display); font-size: 20px; font-weight: 500; letter-spacing: -0.015em; animation: rise-in 0.45s var(--ease) both; }
+.eday-status i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+.eday-status i:last-of-type { margin-right: 6px; }
+.eday-tools { display: flex; align-items: center; gap: 16px; }
+.eday-note { font-size: 13px; color: rgba(255, 255, 255, 0.86); }
+.eday-play { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--r-sm); border: 1px solid rgba(255, 255, 255, 0.34); background: rgba(7, 17, 31, 0.42); color: #fff; cursor: pointer; transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s var(--ease); }
+.eday-play:active { transform: scale(0.97); }
+@media (hover: hover) { .eday-play:hover { border-color: #fff; background: rgba(7, 17, 31, 0.66); } }
+
+/* name and state above each part of the plant, with a leader down to it */
+.eday-tags { list-style: none; margin: 0; padding: 0; z-index: 2; pointer-events: none; }
+.eday-tag { --drop: 5%; position: absolute; display: flex; flex-direction: column; gap: 3px; padding: 0 0 0 12px; font-size: 13.5px; line-height: 1.25; white-space: nowrap; opacity: 0; transform: translateY(10px); transition: opacity 0.6s ease, transform 0.8s var(--ease); text-shadow: 0 0 14px rgba(7, 17, 31, 0.75), 0 1px 2px rgba(7, 17, 31, 0.6); }
+.eday-tag::before { content: ''; position: absolute; left: 0; top: 2px; width: 2px; height: calc(100% + var(--leader)); background: linear-gradient(180deg, var(--c) 55%, transparent); opacity: 0.45; transition: opacity 0.5s ease; }
+.eday-tag.is-in { opacity: 1; transform: none; transition-delay: 0.5s; }
+.eday-tag.is-on::before { opacity: 1; }
+.eday-tag strong { font-weight: 600; }
+.eday-tag span { color: rgba(255, 255, 255, 0.86); }
+.at-diesel { left: 18.4%; top: 35.5%; --leader: 26px; }
+.at-storage { left: 63.4%; top: 35.5%; --leader: 62px; }
+.at-solar { left: 79%; top: 35.5%; --leader: 26px; }
+
+/* the day's power, edge to edge: bright up to the hour on screen, quiet after it */
+.eday-chart { position: absolute; z-index: 3; inset: auto 0 0 0; height: 33%; display: flex; flex-direction: column; }
+.eday-plot { position: relative; flex: 1; min-height: 0; }
+.eday-plot svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* the colour settles toward the ground instead of sitting as a flat slab */
+.eday-ahead, .eday-past { mask-image: linear-gradient(180deg, #000 48%, rgba(0, 0, 0, 0.5) 100%); }
+.eday-ahead { position: absolute; inset: 0; opacity: 0.36; }
+.eday-past { position: absolute; inset: 0; clip-path: inset(-20px calc((1 - var(--h)) * 100%) 0 0); }
+.eday-area { stroke: none; }
+.eday-area.is-diesel { fill: var(--diesel); }
+.eday-area.is-solar { fill: var(--solar); }
+.eday-area.is-storage { fill: var(--storage); }
+.eday-area.is-charge { fill: var(--storage); fill-opacity: 0.38; }
+.eday-load path { fill: none; stroke: #fff; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.eday-load-label, .eday-charge-label { position: absolute; font-size: 13px; font-weight: 500; line-height: 1; color: #fff; pointer-events: none; text-shadow: 0 0 10px rgba(7, 17, 31, 0.8); }
+.eday-load-label { left: 24px; margin-bottom: 9px; }
+.eday-charge-label { left: 50.5%; top: 17%; transform: translateX(-50%); opacity: 0; transition: opacity 0.6s ease; }
+.eday-charge-label.is-in { opacity: 1; transition-delay: 0.7s; }
+.eday-axis { position: relative; flex: none; height: 38px; background: var(--night); font-size: 12.5px; font-weight: 500; color: var(--on-dark); font-variant-numeric: tabular-nums; }
+.eday-axis span { position: absolute; top: 50%; transform: translate(-50%, -50%); }
+
+/* a real range input lies over the plot; the line and handle below it are what you see */
+.eday-range { position: absolute; z-index: 2; inset: -24px 0 0 0; width: 100%; height: calc(100% + 24px); margin: 0; padding: 0; opacity: 0; appearance: none; -webkit-appearance: none; cursor: ew-resize; touch-action: pan-y; }
+.eday-range::-webkit-slider-runnable-track { height: 100%; }
+.eday-range::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 2px; height: 100%; }
+.eday-range::-moz-range-track { height: 100%; }
+.eday-range::-moz-range-thumb { width: 2px; height: 100%; border: 0; border-radius: 0; }
+.eday-head { position: absolute; z-index: 1; left: calc(var(--h) * 100%); top: -24px; bottom: 0; width: 0; pointer-events: none; }
+.eday-head i { position: absolute; left: -1px; top: 0; bottom: 0; width: 2px; background: linear-gradient(180deg, rgba(255, 255, 255, 0), #fff 24px); }
+.eday-head b { position: absolute; left: -11px; bottom: calc((100% - 24px) * var(--load) - 11px); width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 2px 10px rgba(7, 17, 31, 0.5); transition: transform 0.2s var(--ease); }
+.eday-head b::after { content: ''; position: absolute; inset: 7px; border-radius: 50%; background: var(--navy); }
+.eday-range:active ~ .eday-head b { transform: scale(1.14); }
+@media (hover: hover) { .eday-range:hover ~ .eday-head b { transform: scale(1.14); } }
+.eday-range:focus-visible ~ .eday-head b { box-shadow: 0 0 0 3px var(--night), 0 0 0 6px var(--signal); }
+
+/* the three setups, always readable side by side */
+.eday-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 40px; }
+.eday-step { --c: var(--diesel); position: relative; padding-top: 22px; border-top: 1px solid var(--line-strong); }
+.eday-step::before { content: ''; position: absolute; inset: -2px 0 auto 0; height: 3px; background: var(--c); transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.9s var(--ease); }
+.eday-step.is-on::before { transform: none; }
+.eday-step-head { margin: 0; font: inherit; }
+.eday-step-head button { display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.eday-step-head button::after { content: ''; position: absolute; inset: 0; }
+.eday-step-head button:focus-visible { outline: 0; }
+.eday-step:has(button:focus-visible) { outline: 2px solid var(--blue); outline-offset: 10px; border-radius: 2px; }
+.eday-step-tab { display: block; margin-bottom: 10px; font: 600 13.5px/1 var(--sans); color: var(--muted); transition: color 0.3s ease; }
+.eday-step-title { display: block; font-family: var(--display); font-weight: 500; font-size: 24px; line-height: 1.18; letter-spacing: -0.02em; color: var(--ink); text-wrap: balance; }
+.eday-step-text > .eday-step-title { display: none; }
+.eday-step.is-on .eday-step-tab { color: var(--ink); }
+.eday-step .body { margin-top: 10px; font-size: 15.5px; }
+.eday-share { display: grid; gap: 10px; margin-top: 20px; font-size: 13.5px; font-weight: 500; color: var(--body); }
+.eday-share i { height: 6px; border-radius: 3px; background: linear-gradient(var(--diesel), var(--diesel)) 0 0 / calc(var(--s) * 100%) 100% no-repeat, #ddd8cd; }
+@media (hover: hover) { .eday-step:not(.is-on):hover::before { transform: scaleX(0.16); } .eday-step:hover .eday-step-tab { color: var(--ink); } }
+
+@media (max-width: 900px) {
+  .evolve-intro { grid-template-columns: 1fr; }
+  .evolve-intro .lead { padding-bottom: 0; }
+  .eday { margin-top: 36px; }
+  /* phones and small tablets: the film on top, the plant's state and the day's power under it on night */
+  .eday-stage { height: auto; container-type: inline-size; }
+  .eday-film { position: relative; left: auto; top: auto; width: 108%; margin-left: -4%; transform: none; }
+  .eday-shade { inset: 0 0 auto 0; height: calc(108cqw * 9 / 16 + 1px); background: linear-gradient(0deg, var(--night) 0%, rgba(7, 17, 31, 0) 26%), linear-gradient(180deg, rgba(7, 17, 31, 0.62) 0%, rgba(7, 17, 31, 0) 46%); }
+  .eday-top { position: absolute; inset: 0 0 auto 0; padding-top: 14px; gap: 12px; }
+  .eday-now { flex-direction: column; gap: 6px; }
+  .eday-clock { font-size: 36px; }
+  .eday-status { font-size: 15px; }
+  .eday-status i { width: 8px; height: 8px; }
+  .eday-note { display: none; }
+  .eday-tags { position: static; width: auto; aspect-ratio: auto; transform: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: -34px; padding: 0 20px; }
+  .eday-tag { position: relative; font-size: 13px; padding-left: 10px; white-space: normal; text-shadow: none; transform: none; }
+  .eday-tag::before { --leader: 0px; height: calc(100% - 4px); background: var(--c); }
+  .eday-tag { left: auto; top: auto; }
+  .eday-chart { position: relative; inset: auto; height: 190px; margin-top: 30px; }
+  .eday-load-label { left: 20px; }
+  .eday-axis span:nth-child(odd) { display: none; }
+  /* the setups become three tabs, with the chosen one explained under them */
+  .eday-steps { grid-template-columns: repeat(3, 1fr); gap: 0 10px; margin-top: 24px; }
+  .eday-step { position: static; display: contents; }
+  .eday-step-head { grid-row: 1; position: relative; }
+  .eday-step-head .eday-step-title { display: none; }
+  .eday-step-head button { min-height: 48px; border-top: 3px solid var(--line-strong); transition: border-color 0.4s ease; }
+  .eday-step-head .eday-step-tab { margin: 0; font-size: 15px; }
+  .eday-step.is-on button { border-top-color: var(--c); }
+  .eday-step:has(button:focus-visible) { outline: 0; }
+  .eday-step-head button:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+  .eday-step-text { grid-row: 2; grid-column: 1 / -1; grid-area: 2 / 1 / 3 / -1; visibility: hidden; padding-top: 12px; }
+  .eday-step.is-on .eday-step-text { visibility: visible; animation: rise-in 0.5s var(--ease) both; }
+  .eday-step-text > .eday-step-title { display: block; }
 }
 
 /* Footprint: interactive hub figure */

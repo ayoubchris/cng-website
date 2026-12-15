@@ -36,6 +36,9 @@ export const EMAIL = 'info@cngpowers.com';
 /** Bump when renders or the hero film are re-rendered, so browsers fetch the new files instead of cached ones. */
 export const ASSET_V = '3';
 
+/** Same, for the three day films behind "Built to evolve" (public/media/day/). */
+export const DAY_V = '1';
+
 /** Renders of the 3D models (public/renders/). */
 export const render = (name: string) => `${assetRoot}renders/${name}.webp?v=${ASSET_V}`;
 /** Phones and 1x screens take the 960px copy (scripts/render-960.py); larger screens the full render. */
