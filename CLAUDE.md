@@ -47,7 +47,7 @@
 ## Key animations (keep them working)
 - Hero: photoreal 10 s film (`public/media/hero-dawn-*`): night under floodlights → gensets start (amber) → power out on the lines (blue) → sunrise, solar (gold) → batteries (teal); camera settles with the plant on the right. Plays once and holds on the last frame; lighter 1080p file on phones; reduced motion shows the last frame as a still; slight push-in on scroll. Services bar with energy-colour dots at the bottom. Headline "CNG powers ___." rolls through `heroWords` in `src/pages/Home.tsx` (progress, cities, mines, business, industry), each held ~2.4 s, looping back to "progress"; paused off screen; static "progress" under reduced motion.
 - How it works: pins on ≥960px at its natural height, locking when centred in the screen (a forced 100vh height left empty bands above and below on tall screens); the five stage renders (survey, deploy, connect, operate, evolve) crossfade as you scroll, chapter text, stage badge and energy-gradient rail follow. Scrubbed without pinning on mobile; reduced motion shows the finished plant.
-- Who we serve: "CNG powers ___." stays sticky and the word follows the card in view.
+- Who we serve (`src/current/Serve.tsx`, `serveArt.ts`): a night scene each for cities, mines and events; the plant's cable runs underground and each place lights up as it passes, then slow ambient motion (paused off screen). Reduced motion shows every scene lit and still.
 - Footprint: Fig. 03 hub appears, spokes draw out.
 - Header hides on scroll down and shows on scroll up. Dashed lines fade in (drawing them would remove the dashes).
 

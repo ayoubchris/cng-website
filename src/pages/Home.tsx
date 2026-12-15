@@ -6,7 +6,8 @@ import { Footer, Header, Heading, Label } from '../components/Chrome';
 import { HubMap } from '../components/HubMap';
 import { Flow } from '../current/Flow';
 import { EvolveScene } from '../current/EvolveScene';
-import { PlantArt, SectorArt, ServiceArt } from '../current/LightArt';
+import { PlantArt, ServiceArt } from '../current/LightArt';
+import { Serve } from '../current/Serve';
 import { Machines, PowerContact, Pt } from '../current/parts';
 import { usePageMotion, useSmoothScroll } from '../useMotion';
 import { t } from '../i18n';
@@ -22,7 +23,6 @@ import '../current/current.css';
 
 const SVC_TAPS = ['0', '1', '1,2', '2'];
 const STAGE_TAPS = ['1', '0', '1', '0', '1,2'];
-const SECTOR_TAPS = ['0', '1', '2', '0,1,2'];
 const heroWords = t.heroWords;
 const heroColors = ['#FFC72C', COLORS.diesel, COLORS.solar, COLORS.storage, '#FFC72C'];
 const reasonColors = [COLORS.diesel, COLORS.solar, COLORS.storage, '#FFC72C'];
@@ -150,34 +150,8 @@ export default function Home() {
           <EvolveScene />
         </section>
 
-        {/* Who we serve: the cable runs between "CNG powers ___" and the sites it powers */}
-        <section id="sectors" className="section cur-sectors" data-dark>
-          <div className="container sectors">
-            <Pt f="b" x="var(--gut)" y="0%" w={34} mx="22px" my="0%" mw={12} />
-            <div className="sectors-sticky">
-              <Label color={COLORS.solar} light>{t.nav.sectors}</Label>
-              <h2 className="sr-only">{t.nav.sectors}</h2>
-              <p className="powers" aria-hidden="true">
-                {t.heroLead} <span className="nowrap"><span className="powers-word" style={{ '--c': COLORS.diesel } as CSSProperties}>{t.sectors[0].word}</span></span>
-              </p>
-              <p className="lead on-dark" data-reveal>{t.sectorsLead}</p>
-            </div>
-            <div className="sector-list">
-              {t.sectors.map((s, i) => (
-                <article key={s.title} className="card sector" data-word={s.word} data-color={[COLORS.diesel, COLORS.solar, COLORS.storage, '#FFC72C'][i]}
-                  style={{ '--c': [COLORS.diesel, COLORS.solar, COLORS.storage, '#FFC72C'][i] } as CSSProperties}>
-                  <div className="cur-sector-art" data-tap={SECTOR_TAPS[i]}><SectorArt kind={i} /></div>
-                  <div>
-                    <h3 className="h3">{s.title}</h3>
-                    <p className="body">{s.body}</p>
-                    <ul className="checks">{s.points.map(p => <li key={p}><Check width={16} height={16} />{p}</li>)}</ul>
-                  </div>
-                </article>
-              ))}
-            </div>
-            <Pt f="b" x="var(--gut)" y="100%" w={34} mx="22px" my="100%" mw={12} />
-          </div>
-        </section>
+        {/* Who we serve: a night scene per sector, each lit by the plant's cable */}
+        <Serve />
 
         {/* Why CNG: four reasons, each plugged in from the cable on the right */}
         <section id="company" className="section cur-company" data-dark>

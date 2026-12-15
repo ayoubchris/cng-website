@@ -79,26 +79,38 @@ const en = {
   ],
 
   sectorsLead: 'One operator for the sites that can\'t afford to stop.',
+  // the first three are the night scenes (Who we serve); the last two are listed below them
   sectors: [
     {
-      word: 'mines',
-      title: 'Mining & industrial',
-      body: 'Prime and backup power for remote mines and plants, with a clear path to hybrid as operations grow.',
-      points: ['Off-grid prime power', 'Hybrid fuel savings', 'Site water & wastewater']
-    },
-    {
+      name: 'Cities',
       word: 'cities',
       title: 'Utilities & governments',
       body: 'Emergency and medium-term capacity when demand outruns the grid, plus water systems for public services.',
       points: ['Fast-track capacity', 'Grid support', 'Municipal water systems']
     },
     {
+      name: 'Mines',
+      word: 'mines',
+      title: 'Mining & industrial',
+      body: 'Prime and backup power for remote mines and plants, with a clear path to hybrid as operations grow.',
+      points: ['Off-grid prime power', 'Hybrid fuel savings', 'Site water & wastewater']
+    },
+    {
+      name: 'Events',
+      word: 'events',
+      title: 'Events & festivals',
+      body: 'Temporary power for concerts, festivals and public events, in place before the doors open and running until the last light goes off.',
+      points: ['Temporary power', 'Backup for every stage', 'Our crews on site throughout']
+    },
+    {
+      name: 'Business',
       word: 'business',
       title: 'Businesses & critical services',
       body: 'Dependable power for banks, hotels, telecoms, factories and critical public services that cannot afford to go dark.',
       points: ['Dedicated plants', 'Backup and peak support', 'Full O&M included']
     },
     {
+      name: 'Investors',
       word: 'growth',
       title: 'Investors & partners',
       body: 'An operating platform, already on the ground, built to grow into long-term hybrid assets.',
@@ -338,24 +350,35 @@ const fr: Copy = {
   sectorsLead: "Un seul opérateur pour les sites qui ne peuvent pas se permettre de s’arrêter.",
   sectors: [
     {
-      word: 'les mines',
-      title: 'Mines et industrie',
-      body: "Énergie principale et de secours pour les mines et les usines isolées, avec une voie claire vers l’hybride à mesure que l’activité se développe.",
-      points: ['Production hors réseau', "Économies de carburant grâce à l’hybride", 'Eau et eaux usées sur site']
-    },
-    {
+      name: 'Villes',
       word: 'les villes',
       title: "Sociétés d’électricité et pouvoirs publics",
       body: "Capacité d’urgence et à moyen terme quand la demande dépasse le réseau, ainsi que des systèmes d’eau pour les services publics.",
       points: ['Capacité déployée en urgence', 'Appui au réseau', "Systèmes d’eau municipaux"]
     },
     {
+      name: 'Mines',
+      word: 'les mines',
+      title: 'Mines et industrie',
+      body: "Énergie principale et de secours pour les mines et les usines isolées, avec une voie claire vers l’hybride à mesure que l’activité se développe.",
+      points: ['Production hors réseau', "Économies de carburant grâce à l’hybride", 'Eau et eaux usées sur site']
+    },
+    {
+      name: 'Événements',
+      word: 'les événements',
+      title: 'Événements et festivals',
+      body: "Une alimentation temporaire pour les concerts, les festivals et les événements publics, en place avant l’ouverture des portes et maintenue jusqu’à l’extinction des dernières lumières.",
+      points: ['Alimentation temporaire', 'Secours pour chaque scène', 'Nos équipes sur place du début à la fin']
+    },
+    {
+      name: 'Entreprises',
       word: 'les entreprises',
       title: 'Entreprises et services essentiels',
       body: 'Une énergie fiable pour les banques, les hôtels, les opérateurs télécoms, les usines et les services publics essentiels qui ne peuvent pas se permettre une coupure.',
       points: ['Centrales dédiées', 'Secours et appoint en pointe', 'Exploitation et maintenance incluses']
     },
     {
+      name: 'Investisseurs',
       word: 'la croissance',
       title: 'Investisseurs et partenaires',
       body: 'Une plateforme en exploitation, déjà présente sur le terrain, conçue pour évoluer vers des actifs hybrides de long terme.',
