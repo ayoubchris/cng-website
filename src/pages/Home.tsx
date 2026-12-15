@@ -7,6 +7,7 @@ import { HubMap } from '../components/HubMap';
 import { Flow } from '../current/Flow';
 import { EvolveScene } from '../current/EvolveScene';
 import { PlantArt, SectorArt, ServiceArt } from '../current/LightArt';
+import { Machines, PowerContact, Pt } from '../current/parts';
 import { usePageMotion, useSmoothScroll } from '../useMotion';
 import { t } from '../i18n';
 import { href, render, renderSet } from '../site';
@@ -18,11 +19,6 @@ import '../current/current.css';
  * switch each section on as you scroll; at the end they draw the site that CNG powers next.
  * The cable is drawn by <Flow>; the markers below (Pt) only say where it runs at each breakpoint.
  */
-
-/** A waypoint for the cable: x, y within its parent, w the ribbon's half-width in px. m* are the phone values. */
-const Pt = ({ f = 'a', x, y, w, mx, my, mw }: { f?: string; x: string; y: string; w: number; mx?: string; my?: string; mw?: number }) => (
-  <i className="fp" data-flow={f} style={{ '--x': x, '--y': y, '--w': `${w}px`, '--mx': mx ?? x, '--my': my ?? y, '--mw': `${mw ?? w}px` } as CSSProperties} />
-);
 
 const SVC_TAPS = ['0', '1', '1,2', '2'];
 const STAGE_TAPS = ['1', '0', '1', '0', '1,2'];
@@ -58,9 +54,7 @@ export default function Home() {
       <main id="main">
         {/* Hero: the genset, the solar table and the battery start up, and their ribbons run down into the page */}
         <section id="top" className="hero3d cur-hero" data-dark>
-          <i className="cur-machine m-gen" data-machine="0" />
-          <i className="cur-machine m-pan" data-machine="1" />
-          <i className="cur-machine m-bat" data-machine="2" />
+          <Machines />
           <div className="container cur-hero-inner">
             <div className="hero3d-copy">
               <div className="label on-dark hero-label">{t.heroLabel}</div>
@@ -159,7 +153,7 @@ export default function Home() {
         {/* Who we serve: the cable runs between "CNG powers ___" and the sites it powers */}
         <section id="sectors" className="section cur-sectors" data-dark>
           <div className="container sectors">
-            <Pt f="b" x="calc(5 / 12 * (100% - 160px) + 80px)" y="0%" w={34} mx="22px" my="0%" mw={12} />
+            <Pt f="b" x="var(--gut)" y="0%" w={34} mx="22px" my="0%" mw={12} />
             <div className="sectors-sticky">
               <Label color={COLORS.solar} light>{t.nav.sectors}</Label>
               <h2 className="sr-only">{t.nav.sectors}</h2>
@@ -181,7 +175,7 @@ export default function Home() {
                 </article>
               ))}
             </div>
-            <Pt f="b" x="calc(5 / 12 * (100% - 160px) + 80px)" y="100%" w={34} mx="22px" my="100%" mw={12} />
+            <Pt f="b" x="var(--gut)" y="100%" w={34} mx="22px" my="100%" mw={12} />
           </div>
         </section>
 
@@ -238,25 +232,7 @@ export default function Home() {
         </section>
 
         {/* Contact: the cable draws the next site */}
-        <section id="contact" className="cta cur-cta" data-dark>
-          <div className="container cta-row">
-            <div className="cta-copy">
-              <Label color="var(--solar)" light>{t.contactLabel}</Label>
-              <Heading text={t.contactHeading} light />
-              <p className="lead on-dark" data-reveal>{t.contactLead}</p>
-            </div>
-            <div className="actions" data-reveal>
-              <a href={href.contact} className="btn btn-signal">{t.contactTeam}<Arrow className="btn-arrow" /></a>
-              <a href={href.contactAbout('investors')} className="btn btn-outline-light">{t.investors}</a>
-            </div>
-          </div>
-          <Pt f="b" x="88%" y="0%" w={44} mx="calc(100% - 22px)" my="0%" mw={14} />
-          <div className="cur-finale" data-finale aria-hidden="true">
-            {/* the cable comes down the right, crosses under the buttons and draws the site from the left */}
-            <Pt f="b" x="89%" y="-170px" w={44} mx="96%" my="-120px" mw={14} />
-            <Pt f="b" x="-19%" y="-24px" w={44} mx="-18%" my="-20px" mw={14} />
-          </div>
-        </section>
+        <PowerContact heading={t.contactHeading} lead={t.contactLead} />
       </main>
 
       <Footer />

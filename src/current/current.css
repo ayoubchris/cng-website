@@ -1,6 +1,6 @@
 /*
- * Concept "Current": the home page on deep navy, powered by one cable of light (src/current/Flow.tsx).
- * Everything here is scoped under .cur, so the Services and Contact pages keep the light design.
+ * Concept "Current": the site on deep navy, powered by one cable of light (src/current/Flow.tsx).
+ * Everything here is scoped under .cur (the home, Services and Contact pages all carry it).
  */
 html:has(.cur) { background: #050a1a; }
 .cur {
@@ -91,7 +91,8 @@ html:has(.cur) { background: #050a1a; }
 .cur-how-sticky { position: sticky; top: max(96px, calc(50vh - 22vw)); }
 .cur-how-end { position: absolute; left: 0; right: 0; bottom: 0; aspect-ratio: 860 / 620; pointer-events: none; }
 .cur .how-badge { position: static; display: inline-flex; margin-top: 8px; background: rgba(255, 255, 255, 0.06); color: var(--body); }
-@media (max-width: 959px) {
+/* phones only: tablets keep the two columns, so the cable keeps its gap between them */
+@media (max-width: 760px) {
   .cur-how-grid { grid-template-columns: 1fr; }
   .cur-how-figure { display: none; }
   .cur-chapters { gap: 64px; padding-bottom: 0; }
@@ -114,14 +115,19 @@ html:has(.cur) { background: #050a1a; }
 @media (max-width: 760px) { .es-title, .es-steps, .es-caption { left: 20px; } .es-steps button { padding: 0 14px; font-size: 15px; } .es-tag { font-size: 13px; } .es-caption { display: none; } }
 
 /* ---------- who we serve ---------- */
-.cur .cur-sectors .sectors { position: relative; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 160px; }
+.cur .cur-sectors .sectors { --gut: calc(5 / 12 * (100% - 160px) + 80px); position: relative; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 160px; }
+@media (min-width: 761px) and (max-width: 959px) {
+  .cur .cur-sectors .sectors { --gut: calc(5 / 12 * (100% - 96px) + 48px); grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 96px; }
+  .cur .sector { flex-direction: column; align-items: stretch; opacity: 1; }
+  .cur-sector-art { flex: none; max-width: 320px; }
+}
 .cur .sector { flex-direction: row; gap: 28px; align-items: center; border-top-color: var(--line); padding: 36px 0 36px 0; opacity: 0.5; }
 .cur .sector.is-active { background: transparent; opacity: 1; }
 .cur .sector::before { display: none; }
 .cur-sector-art { flex: 0 0 44%; }
 .cur .powers-word { color: var(--c); background: none; }
 .cur .sector-list { border-bottom-color: var(--line); }
-@media (max-width: 959px) {
+@media (max-width: 760px) {
   .cur .cur-sectors .sectors { grid-template-columns: 1fr; gap: 40px; }
   .cur .sector { flex-direction: column; align-items: stretch; opacity: 1; }
   .cur-sector-art { flex: none; max-width: 360px; }
@@ -168,3 +174,100 @@ html:has(.cur) { background: #050a1a; }
 
 /* the rolling word drops below its mask: keep the lead paragraph clear of it */
 .cur .cur-hero .hero-title { margin-bottom: 40px; }
+
+/* =========================================================================
+   Services and Contact pages in the same look: dark, the machines in the header, the cable through the page
+   ========================================================================= */
+.cur .cur-page-hero { background: none; min-height: min(86vh, 820px); }
+.cur .cur-page-hero.page-hero-plain { background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px); min-height: min(76vh, 720px); padding-bottom: 96px; }
+.cur .cur-page-hero.page-hero-plain::after { display: none; }
+.cur .cur-page-hero .page-hero-inner > * { max-width: min(560px, 38vw); }
+/* the machines sit further right than on the home page, clear of the longer page titles */
+@media (min-width: 761px) {
+  .cur .cur-page-hero .m-gen { left: 53%; width: clamp(200px, 19vw, 320px); }
+  .cur .cur-page-hero .m-pan { left: 69.5%; top: 31%; width: clamp(150px, 14vw, 240px); }
+  .cur .cur-page-hero .m-bat { left: 81.5%; width: clamp(150px, 14vw, 240px); }
+}
+.cur .cur-page-hero .h2.page-title { font-size: clamp(40px, 4.6vw, 72px); }
+@media (max-width: 760px) {
+  /* phones: the copy first, the machines in a row under it, the cable down from them */
+  .cur .cur-page-hero, .cur .cur-page-hero.page-hero-plain { min-height: 0; padding-bottom: calc(40vw + 64px); }
+  .cur .cur-page-hero .page-hero-inner > * { max-width: none; }
+  .cur .cur-page-hero .m-gen, .cur .cur-page-hero .m-pan, .cur .cur-page-hero .m-bat { top: auto; bottom: 64px; }
+  .cur .cur-page-hero .m-pan { bottom: 65px; }
+}
+
+/* Services: each service in depth, alternating either side of the cable */
+.cur .cur-svc-page { padding-top: 40px; }
+.cur-svc { scroll-margin-top: 80px; }
+.cur .cur-svc .h2.svc-title { font-size: clamp(26px, 2.4vw, 36px); margin: 16px 0 14px; color: var(--ink); }
+.cur .cur-svc .svc-lists { display: block; margin-top: 24px; }
+.cur .cur-svc .svc-lists::before { background: var(--c); }
+.cur .cur-svc .svc-lists .checks { margin: 0 0 22px; padding: 0; border: 0; }
+.cur .service-icon { color: var(--c); background: rgba(255, 255, 255, 0.06); }
+.cur .svc-sub { color: var(--ink); }
+
+/* Services: the lifecycle, steps on the left, the plant builds on the right */
+.cur .cur-life { padding-top: 120px; }
+.cur-life-grid { position: relative; display: grid; grid-template-columns: minmax(0, 36%) minmax(0, 1fr); gap: 0 12%; align-items: end; margin-top: 64px; }
+.cur-life-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 40px; }
+.cur-life-plant { position: relative; padding: 20px 0 100px; }
+.cur-life-plug { position: absolute; left: 4%; bottom: 20px; width: 2px; height: 60px; pointer-events: none; }
+.cur-life-out { position: absolute; left: 50%; bottom: 0; width: 120px; height: 2px; transform: translateX(-50%); pointer-events: none; }
+
+/* Services: proposal brief and questions, the cable in the gutter between the columns */
+.cur .cur-brief, .cur .cur-faq { background: transparent; }
+.cur .brief-grid, .cur .faq-grid { position: relative; gap: 0 120px; }
+.cur .brief-list { grid-template-columns: 1fr; }
+.cur .brief-list li:nth-child(even) { padding-left: 0; border-left: 0; }
+.cur .brief-icon { color: var(--ink); background: rgba(255, 255, 255, 0.06); transition: color 0.6s ease, background-color 0.6s ease; }
+.cur .brief-list li.is-on .brief-icon { color: #ffc72c; background: rgba(255, 199, 44, 0.12); }
+.cur .faq-item summary { color: var(--ink); }
+
+/* Contact: the form, the cable in the gutter, and the side column it plugs into */
+.cur .contact-body { background: transparent; }
+.cur .contact-grid { position: relative; gap: 0 120px; }
+.cur .contact-form { background: rgba(255, 255, 255, 0.035); box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow 1.2s ease; }
+.cur .contact-form.is-on { box-shadow: inset 0 0 0 1px rgba(255, 199, 44, 0.28), 0 0 80px -30px rgba(255, 154, 46, 0.35); }
+.cur .field label, .cur .next-title, .cur .direct-mail { color: var(--ink); }
+.cur .field input, .cur .field textarea, .cur .select select { background: rgba(255, 255, 255, 0.05); border-color: var(--line-strong); color: var(--ink); }
+.cur .field input:focus, .cur .field textarea:focus, .cur .select select:focus { background: rgba(255, 255, 255, 0.08); border-color: #ffc72c; }
+.cur .select select option { background: #0a1030; color: var(--ink); }
+.cur .field [aria-invalid='true'] { background: rgba(255, 120, 100, 0.08); border-color: #ff7a66; }
+.cur .field-error { color: #ff9a8a; }
+.cur .form-done { color: #5fe0b4; }
+.cur .aside-block { position: relative; }
+.cur .aside-block .label:first-child { border-top-color: var(--line); }
+.cur-plug { position: absolute; left: -2px; top: 64px; width: 2px; height: 40px; pointer-events: none; }
+.cur .cur-plugged.is-on .label { color: #fff; }
+
+@media (max-width: 760px) {
+  .cur-life-grid { grid-template-columns: 1fr; gap: 48px; padding-left: 60px; }
+  .cur-life-plug { left: 0; }
+  .cur .brief-grid, .cur .faq-grid { grid-template-columns: 1fr; gap: 32px; padding-left: 52px; }
+  .cur .contact-grid { grid-template-columns: 1fr; gap: 56px; padding-left: 44px; }
+  .cur .contact-form { padding: 24px 18px; }
+  .cur .field-row { grid-template-columns: 1fr; }
+}
+/* tablets: keep two columns, so the cable keeps its gutter between them */
+@media (min-width: 761px) {
+  .cur .contact-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .cur .brief-grid, .cur .faq-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+}
+@media (min-width: 761px) and (max-width: 960px) {
+  .cur .contact-grid, .cur .brief-grid, .cur .faq-grid { gap: 0 80px; }
+  .cur .field-row { grid-template-columns: 1fr; }
+}
+/* the gutter the cable runs down, matching each grid's columns and gap */
+.cur .brief-grid, .cur .faq-grid { --gut: calc(5 / 12 * (100% - 120px) + 60px); }
+.cur .contact-grid { --gut: calc(7 / 12 * (100% - 120px) + 60px); }
+@media (max-width: 960px) {
+  .cur .brief-grid, .cur .faq-grid { --gut: calc(5 / 12 * (100% - 80px) + 40px); }
+  .cur .contact-grid { --gut: calc(7 / 12 * (100% - 80px) + 40px); }
+}
+/* the hub map's names stay readable where the cable runs behind them */
+.cur .hub-art text { paint-order: stroke; stroke: rgba(5, 10, 26, 0.92); stroke-width: 7px; stroke-linejoin: round; }
+/* tablets: narrower text column and a wider gap, so the cable at 42% clears the step text */
+@media (min-width: 761px) and (max-width: 959px) {
+  .cur-how-grid, .cur-life-grid { grid-template-columns: minmax(0, 32%) minmax(0, 1fr); gap: 0 20%; }
+}

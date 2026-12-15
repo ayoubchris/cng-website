@@ -1,42 +1,61 @@
-import { useRef, type CSSProperties } from 'react';
-import { Arrow, Bolt, Check, Clipboard, Clock, Drop, Pin, Plus, Pylon, Sliders, Sun, Truck, Wrench } from '../components/Icons';
-import { ContactBand, Footer, Header, Heading, Label, SERVICE_IDS } from '../components/Chrome';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { Bolt, Check, Clock, Drop, Pin, Plus, Sliders, Sun, Wrench, Arrow } from '../components/Icons';
+import { Footer, Header, Heading, Label, SERVICE_IDS } from '../components/Chrome';
 import { COLORS } from '../hero3d/state';
+import { Flow } from '../current/Flow';
+import { PlantArt, ServiceArt } from '../current/LightArt';
+import { Machines, PowerContact, Pt } from '../current/parts';
 import { usePageMotion, useSmoothScroll } from '../useMotion';
 import { t } from '../i18n';
-import { href, render, renderSet } from '../site';
+import { href } from '../site';
+import '../current/current.css';
 
 /**
- * Services page (/services/, /fr/services/): each service in depth, the lifecycle as one team,
- * what we need to prepare a proposal, and common questions. Copy: t.servicesPage in src/i18n.ts.
+ * Services page (/services/, /fr/services/), in the "Current" look: the same cable as the home page starts at the
+ * machines in the header, plugs in each service, builds the plant through the five stages, then runs through what we
+ * need for a proposal and the questions, and draws the next site at the bottom. Copy: t.servicesPage in src/i18n.ts.
  */
 const copy = t.servicesPage;
 
 const services = [
-  { icon: Bolt, color: COLORS.diesel, img: 'svc-power' },
-  { icon: Wrench, color: COLORS.grid, img: 'svc-om' },
-  { icon: Sun, color: COLORS.solar, img: 'svc-hybrid' },
-  { icon: Drop, color: COLORS.water, img: 'svc-water' }
+  { icon: Bolt, color: COLORS.diesel },
+  { icon: Wrench, color: '#FFC72C' },
+  { icon: Sun, color: COLORS.solar },
+  { icon: Drop, color: COLORS.storage }
 ].map((m, i) => ({ ...m, ...t.services[i], ...copy.details[i], id: SERVICE_IDS[i] }));
 
-const lifecycleIcons = [Clipboard, Truck, Pylon, Wrench, Sun];
-const lifecycleColors = [COLORS.grid, COLORS.diesel, COLORS.grid, COLORS.diesel, COLORS.solar];
+const SVC_TAPS = ['0', '1', '1,2', '2'];
+const STAGE_TAPS = ['1', '0', '1', '0', '1,2'];
+const BRIEF_TAPS = ['0', '1', '2', '1'];
 const briefIcons = [Sliders, Pin, Clock, Drop];
 
 export default function Services() {
   const root = useRef<HTMLDivElement>(null);
+  const steps = useRef<HTMLOListElement>(null);
+  const [stage, setStage] = useState(0);
   useSmoothScroll();
   usePageMotion(root);
 
+  // the plant builds one stage for each step the cable has reached
+  useEffect(() => {
+    const list = steps.current;
+    if (!list) return;
+    const count = () => setStage(list.querySelectorAll('.is-on').length);
+    const mo = new MutationObserver(count);
+    mo.observe(list, { subtree: true, attributes: true, attributeFilter: ['class'] });
+    count();
+    return () => mo.disconnect();
+  }, []);
+
   return (
-    <div ref={root}>
+    <div ref={root} className="cur">
+      <Flow root={root} />
       <a className="skip-link" href="#main">{t.skip}</a>
       <Header />
 
       <main id="main">
-        <section className="page-hero" data-dark>
-          <img className="page-hero-img" src={render('stage-5')} srcSet={renderSet('stage-5', 1800)} sizes="100vw" alt="" fetchPriority="high" width={1800} height={1125} />
-          <div className="page-hero-shade" aria-hidden="true" />
+        <section className="page-hero cur-hero cur-page-hero" data-dark>
+          <Machines />
           <div className="container page-hero-inner">
             <div className="label on-dark hero-label page-hero-label">{copy.label}</div>
             <Heading text={copy.title} tag="h1" light className="page-title" />
@@ -49,76 +68,83 @@ export default function Services() {
               ))}
             </nav>
           </div>
+          <Pt x="74.5%" y="99%" w={70} mx="50%" my="99%" mw={34} />
         </section>
 
-        {services.map(({ id, icon: Icon, color, img, alt, title, body, tagline, included, fit }, i) => (
-          <section key={id} id={id} className={`svc-block${i % 2 ? ' is-flip' : ''}`} style={{ '--c': color } as CSSProperties}>
-            <div className="container svc-grid">
-              <div className="svc-media" data-clip>
-                <img src={render(img)} srcSet={renderSet(img, 1600)} sizes="(max-width: 900px) 100vw, 55vw" alt={alt} loading={i ? 'lazy' : 'eager'} decoding="async" width={1600} height={1000} />
-              </div>
-              <div className="svc-copy">
-                <div className="label svc-label" data-reveal>
-                  <span className="service-icon"><Icon width={18} height={18} /></span>
-                  {title}
-                </div>
-                <Heading text={tagline} className="svc-title" />
-                <p className="lead" data-reveal>{body}</p>
-                <div className="svc-lists">
-                  <div data-reveal>
-                    <h3 className="svc-sub">{copy.included}</h3>
-                    <ul className="checks">
-                      {included.map(p => (
-                        <li key={p}><Check width={15} height={15} />{p}</li>
-                      ))}
-                    </ul>
+        {/* Each service in depth: the cable runs down the middle and plugs each one in */}
+        <section className="section cur-services cur-svc-page" data-dark>
+          <div className="container">
+            <div className="cur-rows">
+              <Pt x="50%" y="0%" w={40} mx="22px" my="0%" mw={12} />
+              {services.map(({ id, icon: Icon, color, title, body, tagline, included, fit }, i) => (
+                <article key={id} id={id} className={`cur-row cur-svc${i % 2 ? ' is-flip' : ''}`} style={{ '--c': color } as CSSProperties}>
+                  <div className="cur-art" data-tap={SVC_TAPS[i]}><ServiceArt kind={i} /></div>
+                  <div className="cur-copy">
+                    <div className="label svc-label" data-reveal>
+                      <span className="service-icon"><Icon width={18} height={18} /></span>
+                      {title}
+                    </div>
+                    <Heading text={tagline} className="svc-title" light />
+                    <p className="body" data-reveal>{body}</p>
+                    <div className="svc-lists" data-reveal>
+                      <h3 className="svc-sub">{copy.included}</h3>
+                      <ul className="checks">
+                        {included.map(p => <li key={p}><Check width={15} height={15} />{p}</li>)}
+                      </ul>
+                      <h3 className="svc-sub">{copy.fit}</h3>
+                      <p className="body">{fit}</p>
+                    </div>
                   </div>
-                  <div data-reveal>
-                    <h3 className="svc-sub">{copy.fit}</h3>
-                    <p className="body">{fit}</p>
-                  </div>
-                </div>
+                </article>
+              ))}
+              <Pt x="50%" y="100%" w={40} mx="22px" my="100%" mw={12} />
+            </div>
+          </div>
+        </section>
+
+        {/* The whole lifecycle with one team: each step the cable reaches adds a stage to the plant */}
+        <section className="section cur-life" data-dark>
+          <div className="container">
+            <Label color={COLORS.solar} light>{copy.lifecycleLabel}</Label>
+            <Heading text={t.howTitle} light />
+            <div className="cur-life-grid">
+              <Pt x="42%" y="0%" w={34} mx="22px" my="0%" mw={12} />
+              <ol className="cur-life-steps" ref={steps}>
+                {t.chapters.map((c, i) => (
+                  <li key={c.title} className="cur-chapter" data-tap={STAGE_TAPS[i]}>
+                    <span className="chapter-num">{i + 1}</span>
+                    <div>
+                      <h3 className="h3">{c.title}</h3>
+                      <p className="body">{c.body}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              <div className="cur-life-plant" role="img" aria-label={t.stageAlt(5, t.chapters[4].title, t.chapters[4].body)}>
+                <PlantArt stage={stage} />
+                <i className="cur-life-plug" data-flow="a-end" />
+                <i className="cur-life-out" data-flow="b-start" />
               </div>
             </div>
-          </section>
-        ))}
-
-        {/* The whole lifecycle with one team: the same five stages as the home page */}
-        <section className="section lifecycle" data-dark>
-          <div className="container">
-            <Label color={COLORS.grid} light>{copy.lifecycleLabel}</Label>
-            <Heading text={t.howTitle} light />
-            <ol className="cycle">
-              <span className="cycle-line" aria-hidden="true" />
-              {t.chapters.map((c, i) => {
-                const Icon = lifecycleIcons[i];
-                return (
-                  <li key={c.title} className="cycle-step" style={{ '--c': lifecycleColors[i] } as CSSProperties} data-reveal>
-                    <span className="cycle-icon"><Icon width={20} height={20} /></span>
-                    <h3 className="h3">{c.title}</h3>
-                    <p className="body">{c.body}</p>
-                  </li>
-                );
-              })}
-            </ol>
           </div>
         </section>
 
         {/* What helps us prepare a proposal */}
-        <section className="section brief">
+        <section className="section brief cur-brief" data-dark>
           <div className="container brief-grid">
+            <Pt f="b" x="var(--gut)" y="0%" w={30} mx="22px" my="0%" mw={12} />
             <div>
-              <Label color={COLORS.diesel}>{copy.briefLabel}</Label>
-              <Heading text={copy.briefHeading} />
+              <Label color={COLORS.diesel} light>{copy.briefLabel}</Label>
+              <Heading text={copy.briefHeading} light />
               <div data-reveal>
-                <a href={href.contactAbout('power')} className="btn btn-primary">{copy.ctaButton}<Arrow className="btn-arrow" /></a>
+                <a href={href.contactAbout('power')} className="btn btn-signal">{copy.ctaButton}<Arrow className="btn-arrow" /></a>
               </div>
             </div>
             <ul className="brief-list">
               {copy.brief.map((b, i) => {
                 const Icon = briefIcons[i];
                 return (
-                  <li key={b.title} data-reveal>
+                  <li key={b.title} data-tap={BRIEF_TAPS[i]}>
                     <span className="brief-icon"><Icon width={20} height={20} /></span>
                     <div>
                       <h3 className="h3">{b.title}</h3>
@@ -132,11 +158,11 @@ export default function Services() {
         </section>
 
         {/* Common questions */}
-        <section className="section faq">
+        <section className="section faq cur-faq" data-dark>
           <div className="container faq-grid">
             <div>
-              <Label color={COLORS.solar}>{copy.faqLabel}</Label>
-              <Heading text={copy.faqHeading} />
+              <Label color={COLORS.storage} light>{copy.faqLabel}</Label>
+              <Heading text={copy.faqHeading} light />
             </div>
             <div className="faq-list">
               {copy.faq.map(f => (
@@ -149,10 +175,11 @@ export default function Services() {
                 </details>
               ))}
             </div>
+            <Pt f="b" x="var(--gut)" y="100%" w={30} mx="22px" my="100%" mw={12} />
           </div>
         </section>
 
-        <ContactBand heading={copy.ctaHeading} lead={copy.ctaLead} />
+        <PowerContact heading={copy.ctaHeading} lead={copy.ctaLead} />
       </main>
 
       <Footer />
