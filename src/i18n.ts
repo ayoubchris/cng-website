@@ -160,6 +160,8 @@ const en = {
     heading: 'Start with gensets. Add sun and storage as the site grows.',
     lead: "A hybrid plant doesn't retire the generators. It lets them rest. Here is how one day of a site's power changes as solar and storage join the plant.",
     tabsLabel: 'Plant setup',
+    tags: ['Gensets', 'Solar', 'Storage'],
+    yourSite: 'Your site',
     steps: [
       { tab: 'Gensets', title: 'Gensets carry the whole day', body: 'Generator sets run around the clock and follow the load. Reliable from the first day, with the fuel deliveries to match.' },
       { tab: '+ Solar', title: 'Solar takes the middle of the day', body: 'From mid-morning to late afternoon, the solar field carries most of the load and the gensets throttle back.' },
@@ -414,6 +416,8 @@ const fr: Copy = {
     heading: 'Des groupes électrogènes d’abord. Le soleil et le stockage ensuite.',
     lead: `Une centrale hybride ne met pas les groupes électrogènes à la retraite${N}: elle les laisse souffler. Voici comment une journée d’énergie sur un site évolue quand le solaire et le stockage rejoignent la centrale.`,
     tabsLabel: 'Configuration de la centrale',
+    tags: ['Groupes', 'Solaire', 'Stockage'],
+    yourSite: 'Votre site',
     steps: [
       { tab: 'Groupes', title: 'Les groupes portent toute la journée', body: 'Les groupes électrogènes tournent jour et nuit et suivent la charge. Fiables dès le premier jour, avec les livraisons de carburant qui vont avec.' },
       { tab: '+ Solaire', title: 'Le solaire prend le relais en journée', body: 'Du milieu de matinée à la fin d’après-midi, le champ solaire porte l’essentiel de la charge et les groupes réduisent leur régime.' },

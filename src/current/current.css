@@ -1,0 +1,170 @@
+/*
+ * Concept "Current": the home page on deep navy, powered by one cable of light (src/current/Flow.tsx).
+ * Everything here is scoped under .cur, so the Services and Contact pages keep the light design.
+ */
+html:has(.cur) { background: #050a1a; }
+.cur {
+  --ink: #f2f5fb; --body: rgba(226, 233, 242, 0.74); --muted: rgba(226, 233, 242, 0.56);
+  --line: rgba(255, 255, 255, 0.12); --line-strong: rgba(255, 255, 255, 0.22);
+  --paper: transparent; --paper-2: rgba(255, 255, 255, 0.04); --night: transparent; --night-2: transparent; --evening: #070d24;
+  position: relative; isolation: isolate; color: var(--ink);
+  background: linear-gradient(180deg, #050a1a 0%, #0a1030 14%, #071127 34%, #0a0f2c 52%, #061020 70%, #080d26 86%, #040814 100%);
+}
+.cur .flow-canvas { position: absolute; left: 0; top: 0; width: 100%; pointer-events: none; z-index: 0; will-change: transform; }
+.cur main > section { position: relative; }
+.cur .fp { position: absolute; left: var(--x); top: var(--y); width: calc(var(--w) * 2); height: 2px; transform: translateX(-50%); pointer-events: none; }
+@media (max-width: 760px) { .cur .fp { left: var(--mx); top: var(--my); width: calc(var(--mw) * 2); } }
+.cur ::selection { background: #ffc72c; color: #0a2540; }
+.cur .h2, .cur .h3, .cur .powers, .cur .checks { color: var(--ink); }
+.cur .label { color: #e2e9f2; }
+.cur .checks svg { color: var(--c, #ffc72c); }
+
+/* light drawings: every stroke draws in when its card switches on (.is-on). Keyframes, not transitions,
+   so the drawing starts the moment the class lands; reduced motion drops the animation and shows the end state. */
+.la { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 0 6px rgba(255, 190, 90, 0.18)); }
+.la-part path.la-s { stroke: color-mix(in srgb, var(--c) 82%, #fff); stroke-dasharray: 1 1; stroke-dashoffset: 1; opacity: 0; }
+.la-part path.la-dash { stroke-dasharray: 0.006 0.01; stroke-dashoffset: 0; }
+.la-face { fill: color-mix(in srgb, var(--c) calc(var(--o) * 100%), #060b20); opacity: 0; }
+.la-fill { fill: var(--c); opacity: 0; }
+.la-sun { fill: color-mix(in srgb, var(--c) 70%, #fff); opacity: 0; }
+.la-beam { fill: rgba(255, 236, 190, 0.06); opacity: 0; }
+.la-glow { fill: color-mix(in srgb, var(--c) 18%, transparent); filter: blur(30px); opacity: 0; }
+.is-on .la-part path.la-s { stroke-dashoffset: 0; opacity: 1; animation: la-draw 1.6s cubic-bezier(0.4, 0, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 0.14s); }
+.is-on .la-part path.la-dash { animation-name: la-fade; animation-duration: 1.2s; }
+.is-on .la-face, .is-on .la-sun, .is-on .la-beam, .is-on .la-glow { opacity: 1; animation: la-fade 1s ease 0.5s both; }
+.is-on .la-fill { opacity: 0.9; animation: la-fill 0.5s ease both; animation-delay: var(--d, 0.6s); }
+@keyframes la-draw { from { stroke-dashoffset: 1; opacity: 1; } to { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes la-fade { from { opacity: 0; } }
+@keyframes la-fill { from { opacity: 0; } to { opacity: 0.9; } }
+/* phones: each chapter's own plant drawing waits for the cable like everything else */
+.cur-chapter:not(.is-on) .la-part path.la-s, .cur-chapter:not(.is-on) .la-face, .cur-chapter:not(.is-on) .la-sun, .cur-chapter:not(.is-on) .la-beam, .cur-chapter:not(.is-on) .la-glow, .cur-chapter:not(.is-on) .la-fill { opacity: 0; animation: none; }
+
+/* ---------- hero ---------- */
+.cur .cur-hero { background: none; min-height: 700px; }
+.cur .cur-hero .hero3d-copy { max-width: min(620px, 46vw); }
+.cur-hero-inner { position: relative; height: 100%; display: flex; align-items: center; padding-bottom: 40px; }
+.cur-machine { position: absolute; pointer-events: none; }
+.m-gen { left: 48.6%; top: 50%; width: clamp(220px, 21.5vw, 360px); aspect-ratio: 310 / 134; }
+.m-pan { left: 66.6%; top: 29%; width: clamp(170px, 16vw, 270px); aspect-ratio: 230 / 100; }
+.m-bat { left: 79.8%; top: 51%; width: clamp(170px, 16vw, 270px); aspect-ratio: 230 / 104; }
+@media (max-width: 760px) {
+  .cur .cur-hero .hero3d-copy { max-width: none; }
+  .cur-hero-inner { align-items: flex-start; padding-top: 104px; }
+  .m-gen, .m-pan, .m-bat { top: 74%; width: 27vw; }
+  .m-gen { left: 5%; aspect-ratio: 2.3; }
+  .m-pan { left: 36.5%; aspect-ratio: 2.3; top: calc(74% + 1px); }
+  .m-bat { left: 68%; aspect-ratio: 2.2; }
+}
+
+/* ---------- statement ---------- */
+.cur .cur-statement { padding: 150px 0 40px; }
+.cur .cur-statement .statement-text .scroll-reveal-text { color: var(--ink); max-width: 64%; }
+.cur .statement .container::before { border-top-color: var(--line); }
+@media (max-width: 760px) { .cur .cur-statement .statement-text .scroll-reveal-text { max-width: none; } .cur .cur-statement .container { padding-right: 52px; } }
+
+/* ---------- services: cable down the middle ---------- */
+.cur .cur-services { padding-bottom: 120px; }
+.cur .cur-services .lead { max-width: 560px; }
+.cur-rows { position: relative; margin-top: 96px; display: flex; flex-direction: column; gap: 96px; padding: 60px 0; }
+.cur-row { display: grid; grid-template-columns: minmax(0, 1fr) 200px minmax(0, 1fr); align-items: center; }
+.cur-row .cur-art { grid-column: 1; }
+.cur-row .cur-copy { grid-column: 3; }
+.cur-row.is-flip .cur-art { grid-column: 3; grid-row: 1; }
+.cur-row.is-flip .cur-copy { grid-column: 1; grid-row: 1; }
+.cur-art { max-width: 520px; width: 100%; justify-self: center; }
+.cur-copy .h3 { font-size: 28px; margin-bottom: 12px; }
+.cur-copy .checks { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+.cur .section-more { margin-top: 40px; display: flex; justify-content: center; }
+
+/* ---------- how it works: chapters, cable, plant ---------- */
+.cur .cur-how { padding-top: 120px; }
+.cur-how-grid { position: relative; display: grid; grid-template-columns: minmax(0, 36%) minmax(0, 1fr); gap: 0 12%; }
+.cur-how-text .how-title { font-size: clamp(30px, 3vw, 46px); margin-bottom: 56px; }
+.cur-chapters { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 30vh; padding-bottom: 24vh; }
+.cur-chapter { display: flex; gap: 18px; opacity: 0.4; transition: opacity 0.8s ease; }
+.cur-chapter.is-on { opacity: 1; }
+.cur-chapter .h3 { margin: 4px 0 8px; }
+.cur .chapter-num { border-color: var(--line-strong); color: var(--ink); transition: background-color 0.6s ease, color 0.6s ease, border-color 0.6s ease; }
+.cur-chapter.is-on .chapter-num { background: #ffc72c; border-color: #ffc72c; color: #0a2540; }
+.cur-chapter-art { display: none; }
+.cur-how-figure { position: relative; }
+.cur-how-sticky { position: sticky; top: max(96px, calc(50vh - 22vw)); }
+.cur-how-end { position: absolute; left: 0; right: 0; bottom: 0; aspect-ratio: 860 / 620; pointer-events: none; }
+.cur .how-badge { position: static; display: inline-flex; margin-top: 8px; background: rgba(255, 255, 255, 0.06); color: var(--body); }
+@media (max-width: 959px) {
+  .cur-how-grid { grid-template-columns: 1fr; }
+  .cur-how-figure { display: none; }
+  .cur-chapters { gap: 64px; padding-bottom: 0; }
+  .cur-chapter { flex-wrap: wrap; opacity: 1; }
+  .cur-chapter-art { display: block; width: 100%; }
+}
+
+/* ---------- built to evolve: the scene ---------- */
+.cur-evolve { height: 100svh; min-height: 620px; max-height: 1000px; }
+.es { position: relative; height: 100%; overflow: hidden; }
+.es canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.es-title { position: absolute; left: max(32px, calc((100% - 1240px) / 2 + 32px)); top: clamp(48px, 9vh, 96px); max-width: min(560px, 88vw); margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(36px, 4.8vw, 72px); line-height: 0.98; letter-spacing: -0.045em; color: #fff; text-wrap: balance; }
+.es-tag { position: absolute; left: 0; top: 0; margin: 0; font-size: 16px; font-weight: 600; line-height: 1; white-space: nowrap; color: var(--c); opacity: 0; }
+.es-out { position: absolute; height: 2px; pointer-events: none; }
+.es-steps { position: absolute; left: max(32px, calc((100% - 1240px) / 2 + 32px)); bottom: clamp(24px, 6vh, 60px); display: flex; gap: 8px; }
+.es-steps button { min-height: 46px; padding: 0 20px; border: 1.5px solid currentColor; border-radius: 99px; background: none; color: #fff; font: 500 16px var(--display); cursor: pointer; opacity: 0.6; transition: background-color 0.4s, color 0.4s, border-color 0.4s, opacity 0.4s; }
+.es-steps button.is-on { background: var(--c); border-color: var(--c); color: #07111f; opacity: 1; }
+@media (hover: hover) { .es-steps button:hover { opacity: 1; } }
+.es-caption { position: absolute; left: max(32px, calc((100% - 1240px) / 2 + 32px)); bottom: calc(clamp(24px, 6vh, 60px) + 62px); margin: 0; max-width: 24em; font-size: 16px; color: var(--body); }
+@media (max-width: 760px) { .es-title, .es-steps, .es-caption { left: 20px; } .es-steps button { padding: 0 14px; font-size: 15px; } .es-tag { font-size: 13px; } .es-caption { display: none; } }
+
+/* ---------- who we serve ---------- */
+.cur .cur-sectors .sectors { position: relative; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 160px; }
+.cur .sector { flex-direction: row; gap: 28px; align-items: center; border-top-color: var(--line); padding: 36px 0 36px 0; opacity: 0.5; }
+.cur .sector.is-active { background: transparent; opacity: 1; }
+.cur .sector::before { display: none; }
+.cur-sector-art { flex: 0 0 44%; }
+.cur .powers-word { color: var(--c); background: none; }
+.cur .sector-list { border-bottom-color: var(--line); }
+@media (max-width: 959px) {
+  .cur .cur-sectors .sectors { grid-template-columns: 1fr; gap: 40px; }
+  .cur .sector { flex-direction: column; align-items: stretch; opacity: 1; }
+  .cur-sector-art { flex: none; max-width: 360px; }
+}
+
+/* ---------- why CNG: 2 x 2, cable on the right ---------- */
+.cur .cur-company .reasons { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 72%; border-top: 0; gap: 0 48px; }
+.cur .reason, .cur .reason + .reason { padding: 32px 0 40px; border-left: 0; border-top: 1px solid var(--line); opacity: 0.45; transition: opacity 0.8s ease; }
+.cur .reason.is-on { opacity: 1; }
+.cur .reason-rule, .cur .reason + .reason .reason-rule { left: 0; right: auto; width: 96px; }
+
+/* ---------- footprint ---------- */
+.cur .hub-figure { background: transparent; box-shadow: none; }
+.cur .cur-footprint .split { align-items: start; }
+
+/* ---------- night band ---------- */
+.cur .cur-night img { z-index: -1; }
+.cur .cur-night .night-band-shade { z-index: -1; background:
+  linear-gradient(180deg, #080d26 0%, rgba(8, 13, 38, 0) 30%, rgba(6, 12, 30, 0.1) 50%, rgba(6, 12, 30, 0.7) 78%, #061020 100%),
+  linear-gradient(90deg, rgba(6, 12, 30, 0.5) 0%, rgba(6, 12, 30, 0) 62%); }
+
+/* ---------- contact: the cable draws the next site ---------- */
+.cur .cur-cta { background: none; padding-bottom: 0; }
+.cur .cur-cta::after { display: none; }
+.cur .cur-cta .cta-row { flex-direction: column; align-items: flex-start; padding-bottom: 230px; }
+.cur .cur-cta .cta-row::before { flex: none; width: 100%; }
+.cur .cur-cta .cta-copy { flex: none; max-width: 72%; }
+@media (max-width: 760px) { .cur .cur-cta .cta-row { padding-right: 52px; padding-bottom: 170px; } .cur .cur-cta .cta-copy { max-width: none; } }
+.cur-finale { position: relative; margin-left: 24%; width: 72%; height: 52vh; min-height: 360px; max-height: 560px; }
+@media (max-width: 760px) { .cur-finale { margin-left: 20%; width: 76%; height: 40vh; min-height: 260px; } }
+.cur .footer { background: transparent; }
+
+/* ---------- phones: the cable runs down the left edge, content steps right of it ---------- */
+@media (max-width: 760px) {
+  .cur-rows { margin-top: 56px; gap: 64px; padding: 24px 0 24px 0; }
+  .cur-row, .cur-row.is-flip { grid-template-columns: 1fr; gap: 20px; padding-left: 40px; }
+  .cur-row .cur-art, .cur-row.is-flip .cur-art, .cur-row .cur-copy, .cur-row.is-flip .cur-copy { grid-column: 1; grid-row: auto; }
+  .cur-how-grid, .cur-sectors .sectors { padding-left: 60px; }
+  .cur .cur-company .reasons { max-width: none; grid-template-columns: 1fr; padding-right: 36px; }
+  .cur .cur-company .h2 { padding-right: 36px; }
+}
+/* phones: Footprint copy keeps clear of the cable coming down the right edge */
+@media (max-width: 760px) { .cur .cur-footprint .split-left { padding-right: 36px; } }
+
+/* the rolling word drops below its mask: keep the lead paragraph clear of it */
+.cur .cur-hero .hero-title { margin-bottom: 40px; }

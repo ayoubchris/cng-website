@@ -162,7 +162,7 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>) {
             gsap.from('.cycle-line', { ...(desktop ? { scaleX: 0, transformOrigin: '0 50%' } : { scaleY: 0, transformOrigin: '50% 0' }), duration: 1.4, ease: 'power2.inOut', scrollTrigger: { trigger: '.cycle', start: 'top 80%', once: true } });
           }
 
-          if (!has('.hero3d')) return;
+          if (!has('.hero3d') && !has('.cur-hero')) return;
 
           // ---- Hero: headline settles while the 3D site switches on behind it ----
           gsap
@@ -194,7 +194,7 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>) {
           }
 
           // the hero film eases in slightly as you scroll away from it
-          gsap.to('.hero-video', {
+          if (has('.hero-video')) gsap.to('.hero-video', {
             scale: 1.06,
             yPercent: 3,
             ease: 'none',
@@ -213,7 +213,7 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>) {
           // Desktop: the section locks and the five stage renders build the site up as you scroll.
           // Phones: no locking (it fought the scroll); each stage is its own card that settles in as it arrives.
           const how = q('.how')[0] as HTMLElement | undefined;
-          if (!how) return;
+          if (how) {
           const chapterEls = q('.chapter');
           const shots = q('.how-shot');
           const stageNum = q('.stage-num')[0] as HTMLElement | undefined;
@@ -277,6 +277,8 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>) {
             tl.fromTo('.how-fill', { scaleX: 0 }, { scaleX: 1, ease: 'none', duration: tl.duration() }, 0);
           }
 
+          }
+
           // ---- Why CNG: rules draw across ----
           if (has('.reason-rule')) gsap.from('.reason-rule', {
             scaleX: 0,
@@ -294,7 +296,7 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>) {
             scrollTrigger: { trigger: '.night-band', start: 'top bottom', end: 'bottom top', scrub: true }
           });
 
-          return () => how.classList.remove('is-pinned');
+          return () => how?.classList.remove('is-pinned');
         }
       );
 

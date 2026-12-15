@@ -17,9 +17,9 @@ const SANS = "'Inter Variable', Inter, system-ui, sans-serif";
 const HUB = { x: 260, y: 236 };
 const sites = [
   { x: 108, y: 106, color: '#ff9a2e', ly: -22 },
-  { x: 418, y: 92, color: '#3d9bff', ly: -22 },
-  { x: 446, y: 318, color: '#59d6ff', ly: 34 },
-  { x: 112, y: 362, color: '#ffd23f', ly: 34 },
+  { x: 418, y: 92, color: '#ffd23f', ly: -22 },
+  { x: 446, y: 318, color: '#1fe0c0', ly: 34 },
+  { x: 112, y: 362, color: '#ff9a2e', ly: 34 },
   { x: 292, y: 428, color: '#1fe0c0', ly: 34 }
 ];
 
