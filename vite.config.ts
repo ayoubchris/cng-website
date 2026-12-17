@@ -38,5 +38,9 @@ function renderStudio(): Plugin {
 export default defineConfig({
   base: './',
   plugins: [react(), renderStudio()],
-  build: process.env.PREVIEW ? { outDir: 'dist-preview', assetsInlineLimit: 1_000_000 } : {},
+  build: {
+    ...(process.env.PREVIEW ? { outDir: 'dist-preview', assetsInlineLimit: 1_000_000 } : {}),
+    // night.html: the "Night falls" concept test page, built alongside the homepage
+    rollupOptions: { input: { main: resolve(__dirname, 'index.html'), night: resolve(__dirname, 'night.html') } },
+  },
 })
