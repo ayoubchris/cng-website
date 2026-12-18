@@ -127,13 +127,20 @@ export function battery(g: G, o: Box, p: number, z: number) {
 const rise = (x: number, p: number) => smooth((p - 0.62 - x * 0.14) / 0.24);
 export const bandY = (sky: Sky, q: Strand, z: number) => sky.y + 8 * z + q.x * sky.band;
 
+/**
+ * End the stroke here and carry on from the same spot. A long line that runs both across and down costs the graphics chip
+ * its whole bounding box, so strands are drawn in short pieces (with butt ends and added light, the joints don't show).
+ */
+export const PIECE = 6;
+export const cut = (g: G, x: number, y: number) => { g.stroke(); g.beginPath(); g.moveTo(x, y); };
+
 /** Carry a strand on from the end of its ribbon: along the ground, round the corner and up into its building. */
 export function runUp(g: G, sky: Sky, q: Strand, p: number, z: number) {
   const by = bandY(sky, q, z), tx = sky.x + q.x * sky.w, r = Math.min(Math.max(5, 13 * z), q.x * sky.w), front = (p - 0.56) / 0.24;
   if (front <= 0) return;
   const fx = sky.x + clamp(front) * sky.w;
   if (fx < tx - r) { g.lineTo(fx, by); return; }
-  g.lineTo(tx - r, by); g.quadraticCurveTo(tx, by, tx, by - r); g.lineTo(tx, sky.y - q.h * sky.h * rise(q.x, p));
+  g.lineTo(tx - r, by); cut(g, tx - r, by); g.quadraticCurveTo(tx, by, tx, by - r); g.lineTo(tx, sky.y - q.h * sky.h * rise(q.x, p));
 }
 
 export function buildings(g: G, sky: Sky, prog: number[], t: number, z: number) {
@@ -153,12 +160,15 @@ export function buildings(g: G, sky: Sky, prog: number[], t: number, z: number) 
     }
     if (s.t === 'flat' || s.t === 'step') { // lit windows
       const cols = Math.max(4, Math.round((x1 - x0) / 22)), pitch = (x1 - x0) / cols, ww = pitch * 0.5, rows = Math.floor((s.h * sky.h * (s.t === 'step' ? 0.72 : 1)) / (pitch * 1.25)) - 1;
-      for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
-        const lit = ((i * 7 + j * 5 + s.a * 100) | 0) % 4 !== 0, wx = x0 + pitch * (i + 0.5) - ww / 2, wy = sky.y - (j + 1.1) * pitch * 1.25 * gr - ww * 0.6;
-        g.globalCompositeOperation = 'source-over'; g.fillStyle = DEEP; g.fillRect(wx - 1.5, wy - 1.5, ww + 3, ww * 1.15 + 3);
-        if (lit) { g.fillStyle = rgba(mix(COL[s.k], WHITE, 0.72), 0.95 * gr); g.fillRect(wx, wy, ww, ww * 1.15); }
-        g.globalCompositeOperation = 'lighter';
+      g.globalCompositeOperation = 'source-over';
+      for (const light of [false, true]) { // all the dark openings, then all the lights: one colour at a time is quicker to draw
+        g.fillStyle = light ? rgba(mix(COL[s.k], WHITE, 0.72), 0.95 * gr) : DEEP; const m = light ? 0 : 1.5;
+        for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
+          if (light && ((i * 7 + j * 5 + s.a * 100) | 0) % 4 === 0) continue;
+          g.fillRect(x0 + pitch * (i + 0.5) - ww / 2 - m, sky.y - (j + 1.1) * pitch * 1.25 * gr - ww * 0.6 - m, ww + m * 2, ww * 1.15 + m * 2);
+        }
       }
+      g.globalCompositeOperation = 'lighter';
     }
   });
 }
@@ -172,6 +182,23 @@ export function skyGlow(g: G, sky: Sky, prog: number[]) {
 /** A small light travelling along a strand. */
 export function spark(g: G, x: number, y: number, r: number, c: RGB, a: number) {
   halo(g, x, y, r, mix(c, WHITE, 0.4), 0.95 * a); g.fillStyle = rgba(WHITE, a); g.beginPath(); g.arc(x, y, r * 0.17, 0, 7); g.fill();
+}
+
+/**
+ * How often the ribbons are redrawn (ms between drawings). Every strand is drawn again each time, so this is what the
+ * page costs to run: full rate only while something is being drawn in; after that the slow drift needs few drawings.
+ * The travelling lights are the one quick thing left, so they sit on a small layer of their own (sparkLayer).
+ */
+export const PACE = { draw: 14, rest: 83, sparks: 30 };
+
+/** A canvas that only holds the travelling lights: it wipes just the spots it drew last time. */
+export function sparkLayer(cv: HTMLCanvasElement) {
+  const g = cv.getContext('2d')!; let old: number[][] = [];
+  return {
+    size(w: number, h: number) { if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; old = []; } },
+    start(d: number, top = 0) { for (const r of old) g.clearRect(r[0], r[1], r[2], r[3]); old = []; g.setTransform(d, 0, 0, d, 0, -top * d); g.globalCompositeOperation = 'lighter'; },
+    dot(x: number, y: number, r: number, c: RGB, a: number) { spark(g, x, y, r, c, a); old.push([x - r - 2, y - r - 2, r * 2 + 4, r * 2 + 4]); },
+  };
 }
 
 export const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;

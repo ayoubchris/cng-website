@@ -29,8 +29,8 @@ const en = {
   heroLabel: 'Power & water infrastructure',
   heroLead: 'CNG powers',
   heroTagline: 'CNG powers progress.',
-  // "CNG powers ___." The first word is the tagline and the one it settles back on.
-  heroWords: ['progress', 'cities', 'mines', 'business', 'industry'],
+  // "CNG powers ___." Opens on the sites and industries; the last word is the tagline, where it stops.
+  heroWords: ['cities', 'mines', 'industry', 'events', 'business', 'progress'],
   heroSub: "Containerized power plants, delivered, run and maintained by our own crews. Ready when the grid isn't.",
   requestPower: 'Request power',
   whatWeDo: 'What we do',
@@ -78,7 +78,7 @@ const en = {
     { title: 'Evolve', body: 'Solar and storage are added beside the gensets to cut fuel use as the site grows.' }
   ],
 
-  sectorsLead: 'One operator for the sites that can\'t afford to stop.',
+  sectorsLead: 'The plant is running.\nHere is who counts on it.',
   // the first three are the night scenes (Who we serve); the last two are listed below them
   sectors: [
     {
@@ -152,7 +152,7 @@ const en = {
 
   nightLabel: 'Day and night operation',
   nightAlt: 'A CNG plant running at night under its floodlights',
-  nightText: 'Day and night, our own crews keep the plant running.',
+  nightText: 'Day and night,\nour own crews keep the plant running.',
 
   contactLabel: 'Contact',
   contactHeading: 'What will CNG power next?',
@@ -299,7 +299,7 @@ const fr: Copy = {
   heroLabel: "Infrastructures d’énergie et d’eau",
   heroLead: 'CNG alimente',
   heroTagline: 'CNG alimente le progrès.',
-  heroWords: ['le progrès', 'les villes', 'les mines', 'les usines', "l’industrie"],
+  heroWords: ['les villes', 'les mines', "l’industrie", 'les festivals', 'les banques', 'le progrès'],
   heroSub:
     'Des centrales électriques conteneurisées, livrées, exploitées et entretenues par nos propres équipes. Prêtes quand le réseau fait défaut.',
   requestPower: 'Demander un devis',
@@ -347,7 +347,7 @@ const fr: Copy = {
     { title: 'Évolution', body: "Le solaire et le stockage s’ajoutent aux groupes électrogènes pour réduire la consommation de carburant à mesure que le site se développe." }
   ],
 
-  sectorsLead: "Un seul opérateur pour les sites qui ne peuvent pas se permettre de s’arrêter.",
+  sectorsLead: 'La centrale tourne.\nVoici qui compte sur elle.',
   sectors: [
     {
       name: 'Villes',
@@ -420,7 +420,7 @@ const fr: Copy = {
 
   nightLabel: 'Exploitation jour et nuit',
   nightAlt: 'Une centrale CNG en marche la nuit sous ses projecteurs',
-  nightText: 'Jour et nuit, nos propres équipes assurent la marche de la centrale.',
+  nightText: 'Jour et nuit,\nnos propres équipes font tourner la centrale.',
 
   contactLabel: 'Contact',
   contactHeading: `Que va alimenter CNG demain${N}?`,

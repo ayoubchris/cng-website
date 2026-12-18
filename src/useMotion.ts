@@ -172,15 +172,14 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>) {
             .from('.hero-sub, .hero-actions', { y: 16, autoAlpha: 0, stagger: 0.1, duration: 0.9 }, 0.8)
             .from('.hs-cell', { autoAlpha: 0, y: 12, duration: 0.7, stagger: 0.12 }, 1.4);
 
-          // "CNG powers ___.": a calm word roll, each word held a few seconds, looping back to "progress"
+          // "CNG powers ___.": a calm word roll through the sites and industries, each held a few seconds, that stops on "progress"
           const roll = q('.roll-word')[0] as HTMLElement | undefined;
           const words = roll?.dataset.words?.split(',') ?? [];
           const tints = roll?.dataset.colors?.split(',') ?? [];
           if (roll && words.length > 1) {
-            const loop = gsap.timeline({ repeat: -1, delay: 1.6 });
-            words.forEach((_, k) => {
-              const next = words[(k + 1) % words.length];
-              const tint = tints[(k + 1) % words.length];
+            const loop = gsap.timeline({ delay: 1.6 });
+            words.slice(1).forEach((next, k) => {
+              const tint = tints[k + 1];
               loop
                 .to(roll, { yPercent: -110, autoAlpha: 0, duration: 0.45, ease: 'power2.in' }, '+=2.4')
                 .add(() => {

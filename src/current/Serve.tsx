@@ -2,18 +2,16 @@ import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
 import { COLORS } from '../hero3d/state';
 import { Heading, Label } from '../components/Chrome';
 import { t } from '../i18n';
-import { Pt } from './parts';
+import { Handoff } from './Handoff';
 import { mountScene, type SceneKind } from './serveArt';
 import { reducedMotion } from './kit';
 
 /**
  * Who we serve: a night scene for each of cities, mines and events, where the plant's cable runs underground and
- * each place lights up as it passes (serveArt.ts). The page's own cable runs down the left edge and plugs each
- * sector's copy in. The other two audiences (businesses, investors) are listed below the scenes.
+ * each place lights up as it passes (serveArt.ts). The other two audiences (businesses, investors) are listed below the scenes.
  */
 const KINDS: SceneKind[] = ['city', 'mine', 'event'];
 const TONES = [COLORS.solar, COLORS.diesel, COLORS.storage];
-const TAPS = ['1', '0', '2'];
 
 function Scene({ kind, children }: { kind: SceneKind; children: ReactNode }) {
   const host = useRef<HTMLDivElement>(null);
@@ -25,7 +23,7 @@ export function Serve() {
   const scenes = t.sectors.slice(0, 3), others = t.sectors.slice(3);
   return (
     <section id="sectors" className="section cur-serve" data-dark>
-      <Pt f="b" x="var(--rail)" y="0%" w={30} mx="22px" my="0%" mw={12} />
+      <Handoff phone />
       <div className="container sv-head">
         <Label color={COLORS.solar} light>{t.nav.sectors}</Label>
         <Heading text={t.sectorsLead} light />
@@ -40,7 +38,7 @@ export function Serve() {
             </div>
           </Scene>
           <div className="container">
-            <div className="sv-info" data-tap={TAPS[i]}>
+            <div className="sv-info" data-power>
               <p className="sv-name">{s.title}</p>
               <p className="body">{s.body}</p>
               <ul>{s.points.map(p => <li key={p}>{p}</li>)}</ul>
@@ -50,7 +48,7 @@ export function Serve() {
       ))}
 
       <div className="container">
-        <div className="sv-others" data-tap="0,1,2">
+        <div className="sv-others" data-power>
           {others.map((s, i) => (
             <div key={s.word} className="sv-other" style={{ '--c': [COLORS.diesel, COLORS.storage][i] } as CSSProperties}>
               <p className="sv-name">{s.title}</p>
@@ -59,7 +57,6 @@ export function Serve() {
           ))}
         </div>
       </div>
-      <Pt f="b" x="var(--rail)" y="calc(100% - 90px)" w={30} mx="22px" my="calc(100% - 40px)" mw={12} />
     </section>
   );
 }

@@ -113,7 +113,7 @@ export default function Contact() {
 
         <section className="section contact-body cur-contact" data-dark>
           <div className="container contact-grid">
-            <Pt x="var(--gut)" y="0%" w={30} mx="22px" my="0%" mw={12} />
+            <Pt x="var(--gut)" y="16px" w={24} mx="20px" my="20px" mw={11} />
             <form className="contact-form" data-power onSubmit={submit} noValidate aria-labelledby="form-title" data-reveal>
               <h2 className="h3 form-title" id="form-title">{copy.formTitle}</h2>
               <div className="field-row">

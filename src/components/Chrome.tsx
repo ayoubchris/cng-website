@@ -50,8 +50,7 @@ const navLinks: NavLink[] = [
   { to: href.services, text: t.nav.services, current: page === 'services' },
   { to: href.section('how'), text: t.nav.how },
   { to: href.section('sectors'), text: t.nav.sectors },
-  { to: href.section('company'), text: t.nav.company },
-  { to: href.section('footprint'), text: t.nav.footprint }
+  { to: href.section('company'), text: t.nav.company }
 ];
 
 export function Header() {
@@ -124,7 +123,6 @@ export function Footer() {
             <a href={href.section('company')}>{t.nav.company}</a>
             <a href={href.section('how')}>{t.nav.how}</a>
             <a href={href.section('sectors')}>{t.nav.sectors}</a>
-            <a href={href.section('footprint')}>{t.nav.footprint}</a>
           </nav>
           <div className="footer-col">
             <div className="footer-title">{t.contactLabel}</div>

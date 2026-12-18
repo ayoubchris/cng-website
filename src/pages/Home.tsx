@@ -3,28 +3,31 @@ import ScrollReveal from '../components/reactbits/ScrollReveal';
 import { Check, Arrow } from '../components/Icons';
 import { COLORS } from '../hero3d/state';
 import { Footer, Header, Heading, Label } from '../components/Chrome';
-import { HubMap } from '../components/HubMap';
 import { Flow } from '../current/Flow';
-import { EvolveScene } from '../current/EvolveScene';
 import { PlantArt, ServiceArt } from '../current/LightArt';
 import { Serve } from '../current/Serve';
+import { Handoff } from '../current/Handoff';
+import { reducedMotion } from '../current/kit';
 import { Machines, PowerContact, Pt } from '../current/parts';
 import { usePageMotion, useSmoothScroll } from '../useMotion';
 import { t } from '../i18n';
-import { href, render, renderSet } from '../site';
+import { href } from '../site';
+import { DayNight } from '../current/DayNight';
 import '../current/current.css';
 
 /**
- * Concept "Current" (branch concept/current): the whole home page is powered by one cable of light.
+ * Concept "Current" (branch concept/current): the first half of the home page is powered by one cable of light.
  * Three ribbons (gensets amber, solar gold, storage teal) leave the machines in the hero, run down the page and
- * switch each section on as you scroll; at the end they draw the site that CNG powers next.
+ * end on the finished plant in How it works. The sections after it stand on their own.
  * The cable is drawn by <Flow>; the markers below (Pt) only say where it runs at each breakpoint.
  */
 
 const SVC_TAPS = ['0', '1', '1,2', '2'];
 const STAGE_TAPS = ['1', '0', '1', '0', '1,2'];
 const heroWords = t.heroWords;
-const heroColors = ['#FFC72C', COLORS.diesel, COLORS.solar, COLORS.storage, '#FFC72C'];
+// cities, mines and events keep the colours they have in Who we serve
+const heroColors = [COLORS.solar, COLORS.diesel, COLORS.solar, COLORS.storage, COLORS.diesel, '#FFC72C'];
+const heroFirst = reducedMotion() ? heroWords.length - 1 : 0; // less motion: the tagline, still
 const reasonColors = [COLORS.diesel, COLORS.solar, COLORS.storage, '#FFC72C'];
 
 export default function Home() {
@@ -35,14 +38,18 @@ export default function Home() {
 
   // How it works (desktop): the plant on the right builds up to the chapter that has reached the middle of the screen
   useEffect(() => {
+    if (reducedMotion()) { setStage(5); return; } // less motion: the finished plant, still
     const chapters = [...document.querySelectorAll<HTMLElement>('.cur-chapter')];
-    const io = new IntersectionObserver(() => {
+    const update = () => {
       const mid = window.innerHeight * 0.55;
       const n = chapters.filter(c => c.getBoundingClientRect().top < mid).length;
       setStage(Math.max(1, n));
-    }, { rootMargin: '-45% 0px -45% 0px', threshold: [0, 1] });
+    };
+    const io = new IntersectionObserver(update, { rootMargin: '-45% 0px -45% 0px', threshold: [0, 1] });
     chapters.forEach(c => io.observe(c));
-    return () => io.disconnect();
+    const arrive = new IntersectionObserver(update); // a jump down the page can land past every chapter
+    arrive.observe(document.getElementById('how')!);
+    return () => { io.disconnect(); arrive.disconnect(); };
   }, []);
 
   return (
@@ -63,7 +70,7 @@ export default function Home() {
                 <span className="hero-line" aria-hidden="true">{t.heroLead}</span>
                 <span className="hero-line hero-roll" aria-hidden="true">
                   <span className="roll-mask">
-                    <span className="roll-word" data-words={heroWords.join(',')} data-colors={heroColors.join(',')} style={{ color: heroColors[0] }}>{heroWords[0]}</span>
+                    <span className="roll-word" data-words={heroWords.join(',')} data-colors={heroColors.join(',')} style={{ color: heroColors[heroFirst] }}>{heroWords[heroFirst]}</span>
                   </span>
                 </span>
               </h1>
@@ -79,6 +86,7 @@ export default function Home() {
 
         <section className="statement cur-statement" data-dark>
           <Pt x="84%" y="34%" w={64} mx="calc(100% - 22px)" my="22%" mw={14} />
+          <Pt only="phone" x="calc(100% - 22px)" y="calc(100% - 20px)" w={14} />
           <div className="container">
             <ScrollReveal baseOpacity={0.14} enableBlur={false} baseRotation={0} containerClassName="statement-text" wordAnimationEnd="bottom 60%">
               {t.statement}
@@ -88,13 +96,18 @@ export default function Home() {
 
         {/* Services: the cable runs down the middle and plugs each service in */}
         <section id="services" className="section cur-services" data-dark>
-          <Pt x="84%" y="6%" w={60} mx="calc(100% - 22px)" my="4%" mw={14} />
+          <Pt x="84%" y="130px" w={48} mx="calc(100% - 10px)" my="80px" mw={6} />
           <div className="container">
             <Label color={COLORS.diesel} light>{t.nav.services}</Label>
             <Heading text={t.servicesHeading} light />
             <p className="lead on-dark narrow" data-reveal>{t.servicesLead}</p>
             <div className="cur-rows">
-              <Pt x="50%" y="0%" w={40} mx="22px" my="0%" mw={12} />
+              {/* phones: down the right margin past the heading, then across the gap above the first service */}
+              <Pt only="phone" x="calc(100% + 10px)" y="-62px" w={6} />
+              <Pt only="phone" d="h" x="50%" y="-14px" w={8} />
+              <Pt only="tablet" x="90%" y="-80px" w={14} />
+              <Pt only="tablet" d="h" x="66%" y="-20px" w={16} />
+              <Pt x="50%" y="70px" w={40} mx="3px" my="44px" mw={11} />
               {t.services.map((s, i) => (
                 <article key={s.title} className={`cur-row${i % 2 ? ' is-flip' : ''}`} style={{ '--c': [COLORS.diesel, COLORS.solar, COLORS.storage, COLORS.storage][i] } as CSSProperties}>
                   <div className="cur-art" data-tap={SVC_TAPS[i]}><ServiceArt kind={i} /></div>
@@ -107,7 +120,9 @@ export default function Home() {
                   </div>
                 </article>
               ))}
-              <Pt x="50%" y="100%" w={40} mx="22px" my="100%" mw={12} />
+              {/* desktop: round the left of the All services button */}
+              <Pt x="50%" y="calc(100% - 130px)" w={40} mx="3px" my="100%" mw={11} />
+              <Pt only="desk" x="calc(50% - 170px)" y="calc(100% + 66px)" w={22} />
             </div>
             <div className="section-more" data-reveal>
               <a href={href.services} className="btn btn-signal">{t.allServices}<Arrow className="btn-arrow" /></a>
@@ -118,7 +133,7 @@ export default function Home() {
         {/* How it works: the cable reaches each step, and the plant on the right builds up with it */}
         <section id="how" className="section cur-how" data-dark>
           <div className="container cur-how-grid">
-            <Pt x="42%" y="0%" w={34} mx="22px" my="0%" mw={12} />
+            <Pt x="42%" y="0%" w={34} mx="23px" my="0%" mw={11} />
             <div className="cur-how-text">
               <Label color={COLORS.solar} light>{t.nav.how}</Label>
               <h2 className="h2 on-dark how-title">{t.howTitle}</h2>
@@ -140,22 +155,16 @@ export default function Home() {
                 <PlantArt stage={stage} />
                 <p className="how-badge"><i />{t.stageOf[0]} {stage} {t.stageOf[1]}</p>
               </div>
-              <i className="cur-how-end" data-flow="a-end" />
+              <div className="cur-how-end"><i data-flow="a-end" /><Handoff /></div>
             </div>
           </div>
         </section>
 
-        {/* Built to evolve: the approved scene, full width */}
-        <section id="evolve" className="cur-evolve" data-dark aria-label={t.evolve.label}>
-          <EvolveScene />
-        </section>
-
-        {/* Who we serve: a night scene per sector, each lit by the plant's cable */}
+        {/* Who we serve: a night scene per sector. From here down the page has no ribbon (owner, 17 Dec 2026) */}
         <Serve />
 
-        {/* Why CNG: four reasons, each plugged in from the cable on the right */}
+        {/* Why CNG: four reasons */}
         <section id="company" className="section cur-company" data-dark>
-          <Pt f="b" x="88%" y="18%" w={44} mx="calc(100% - 22px)" my="8%" mw={14} />
           <div className="container">
             <Label color={COLORS.diesel} light>{t.nav.company}</Label>
             <Heading text={t.companyHeading} light />
@@ -169,44 +178,13 @@ export default function Home() {
               ))}
             </div>
           </div>
-          <Pt f="b" x="88%" y="96%" w={44} mx="calc(100% - 22px)" my="98%" mw={14} />
         </section>
 
-        {/* Footprint: the cable feeds the hub, and the hub reaches every site */}
-        <section id="footprint" className="section evening cur-footprint" data-dark>
-          <div className="container split">
-            <div className="split-left">
-              <Label color={COLORS.storage} light>{t.footprintLabel}</Label>
-              <Heading text={t.footprintHeading} light />
-              <p className="lead on-dark" data-reveal>{t.footprintLead}</p>
-              <dl className="facts">
-                {t.hubFacts.map(([k, v]) => (
-                  <div key={k} className="fact" data-reveal><dt>{k}</dt><dd>{v}</dd></div>
-                ))}
-              </dl>
-            </div>
-            <figure className="hub-figure" data-power>
-              <Pt f="b" x="50%" y="0%" w={20} mx="calc(100% - 22px)" my="0%" mw={12} />
-              <Pt f="b" x="50%" y="43%" w={8} mx="50%" my="40%" mw={6} />
-              <figcaption className="sr-only">{t.hubCaption}</figcaption>
-              <HubMap />
-              <Pt f="b" x="calc(100% + 24px)" y="78%" w={30} mx="calc(100% - 2px)" my="104%" mw={12} />
-            </figure>
-          </div>
-        </section>
+        {/* Day and night: the sun sets and the moon comes up over a plant that keeps running */}
+        <DayNight />
 
-        {/* Night band: the one real photograph, the plant after dark */}
-        <section className="night-band cur-night" aria-label={t.nightLabel} data-dark>
-          <img src={render('night')} srcSet={renderSet('night', 1920)} sizes="100vw" alt={t.nightAlt} loading="lazy" decoding="async" width={1920} height={1080} />
-          <div className="night-band-shade" aria-hidden="true" />
-          <Pt f="b" x="80%" y="60%" w={56} mx="calc(100% - 26px)" my="60%" mw={16} />
-          <div className="container night-band-copy">
-            <p className="night-band-text" data-reveal>{t.nightText}</p>
-          </div>
-        </section>
-
-        {/* Contact: the cable draws the next site */}
-        <PowerContact heading={t.contactHeading} lead={t.contactLead} />
+        {/* Contact */}
+        <PowerContact ribbon={false} heading={t.contactHeading} lead={t.contactLead} />
       </main>
 
       <Footer />

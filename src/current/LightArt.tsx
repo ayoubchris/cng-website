@@ -5,7 +5,7 @@ import type { CSSProperties, ReactNode } from 'react';
  * when its card switches on (.is-on). Decorative: every one is aria-hidden; the card's own text says what it shows.
  */
 const AMBER = '#ff9a2e', GOLD = '#ffd23f', TEAL = '#1fe0c0', WHITE = '#eaf1ff';
-type P = number[];
+export type P = number[];
 const pts = (a: P[]) => a.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join('');
 const poly = (a: P[]) => `${pts(a)}Z`;
 const S = ({ d, w = 1.6, o = 1, dash }: { d: string; w?: number; o?: number; dash?: boolean }) => (
@@ -15,9 +15,11 @@ const F = ({ d, o = 0.14 }: { d: string; o?: number }) => <path d={d} className=
 const Part = ({ c, i = 0, children }: { c: string; i?: number; children: ReactNode }) => (
   <g className="la-part" style={{ '--c': c, '--i': i } as CSSProperties}>{children}</g>
 );
-const Svg = ({ w, h, className = '', children }: { w: number; h: number; className?: string; children: ReactNode }) => (
-  <svg className={`la ${className}`} viewBox={`0 0 ${w} ${h}`} aria-hidden="true" focusable="false">{children}</svg>
-);
+/** l and r: where a cable coming from that side plugs in, in the drawing's own units (read by Flow) */
+const Svg = ({ w, h, className = '', l, r, children }: { w: number; h: number; className?: string; l?: P; r?: P; children: ReactNode }) => {
+  const at = (p?: P) => p && `${(p[0] / w).toFixed(4)},${(p[1] / h).toFixed(4)}`;
+  return <svg className={`la ${className}`} viewBox={`0 0 ${w} ${h}`} data-plug-l={at(l)} data-plug-r={at(r)} aria-hidden="true" focusable="false">{children}</svg>;
+};
 
 /* ---------- oblique container: front face, roof and left end, as on the evolve scene ---------- */
 function crate(x: number, y: number, w: number, h: number) {
@@ -27,7 +29,7 @@ function crate(x: number, y: number, w: number, h: number) {
     dx, dy
   };
 }
-const Genset = ({ x, y, w, h, i = 0 }: { x: number; y: number; w: number; h: number; i?: number }) => {
+export const Genset = ({ x, y, w, h, i = 0 }: { x: number; y: number; w: number; h: number; i?: number }) => {
   const { faces, dx, dy } = crate(x, y, w, h);
   const fans = [0.5, 0.68, 0.86].map(f => `M${x + w * f + dx / 2 + w * 0.07} ${y + dy / 2}a${w * 0.07} ${h * 0.085} 0 1 0 0 0.01`).join('');
   const louv = Array.from({ length: 9 }, (_, j) => pts([[x + w * 0.44, y + h * (0.12 + j * 0.095)], [x + w * 0.96, y + h * (0.12 + j * 0.095)]])).join('');
@@ -43,7 +45,7 @@ const Genset = ({ x, y, w, h, i = 0 }: { x: number; y: number; w: number; h: num
     </Part>
   );
 };
-const Battery = ({ x, y, w, h, i = 0 }: { x: number; y: number; w: number; h: number; i?: number }) => {
+export const Battery = ({ x, y, w, h, i = 0 }: { x: number; y: number; w: number; h: number; i?: number }) => {
   const { faces } = crate(x, y, w, h), n = 4, pad = w * 0.05, cw = (w - pad * (n + 1)) / n;
   return (
     <Part c={TEAL} i={i}>
@@ -61,7 +63,7 @@ const Battery = ({ x, y, w, h, i = 0 }: { x: number; y: number; w: number; h: nu
     </Part>
   );
 };
-const Solar = ({ x, y, w, h, sun = true, i = 0 }: { x: number; y: number; w: number; h: number; sun?: boolean; i?: number }) => {
+export const Solar = ({ x, y, w, h, sun = true, i = 0 }: { x: number; y: number; w: number; h: number; sun?: boolean; i?: number }) => {
   const X = (f: number, v: number) => x + w * f + (1 - v) * (w * 0.1 + (0.5 - f) * w * 0.2), Y = (v: number) => y + h * v;
   const grid = [1, 2, 3, 4, 5].map(k => pts([[X(k / 6, 0), Y(0)], [X(k / 6, 1), Y(1)]])).join('') + [0.33, 0.66].map(v => pts([[X(0, v), Y(v)], [X(1, v), Y(v)]])).join('');
   const sx = x + w * 0.82, sy = y - h * 0.75, r = h * 0.24;
@@ -89,7 +91,7 @@ const Tank = ({ x, y, r, h, i = 0 }: { x: number; y: number; r: number; h: numbe
 /* ---------- services ---------- */
 export function ServiceArt({ kind }: { kind: number }) {
   if (kind === 0) return (
-    <Svg w={520} h={340}>
+    <Svg w={520} h={340} l={[30, 224]} r={[470, 240]}>
       <Genset x={318} y={86} w={150} h={64} i={0} />
       <Genset x={196} y={128} w={210} h={90} i={1} />
       <Genset x={56} y={186} w={280} h={120} i={2} />
@@ -97,7 +99,7 @@ export function ServiceArt({ kind }: { kind: number }) {
     </Svg>
   );
   if (kind === 1) return (
-    <Svg w={520} h={340}>
+    <Svg w={520} h={340} l={[80, 144]} r={[440, 144]}>
       <Part c={GOLD} i={0}>
         <F d="M96 40H424Q440 40 440 56V232Q440 248 424 248H96Q80 248 80 232V56Q80 40 96 40Z" o={0.1} />
         <S d="M96 40H424Q440 40 440 56V232Q440 248 424 248H96Q80 248 80 232V56Q80 40 96 40Z" w={1.8} />
@@ -114,14 +116,14 @@ export function ServiceArt({ kind }: { kind: number }) {
     </Svg>
   );
   if (kind === 2) return (
-    <Svg w={520} h={340}>
+    <Svg w={520} h={340} l={[58, 206]} r={[488, 232]}>
       <Solar x={40} y={150} w={250} h={96} i={0} />
       <Battery x={312} y={190} w={176} h={84} i={1} />
       <Part c={TEAL} i={2}><S d={pts([[165, 290], [165, 310], [400, 310], [400, 274]])} w={2} o={0.8} /></Part>
     </Svg>
   );
   return (
-    <Svg w={520} h={340}>
+    <Svg w={520} h={340} l={[68, 167]} r={[480, 235]}>
       <Tank x={120} y={92} r={52} h={150} i={0} />
       <Tank x={232} y={122} r={40} h={120} i={1} />
       <Part c={TEAL} i={2}>
@@ -136,7 +138,7 @@ export function ServiceArt({ kind }: { kind: number }) {
 
 /* ---------- the plant, stage by stage (How it works) ---------- */
 const U = 26, CX = 355, CY = 150;
-const iso = (x: number, y: number, z = 0): P => [CX + (x - y) * 0.866 * U, CY + (x + y) * 0.5 * U - z * U];
+export const iso = (x: number, y: number, z = 0): P => [CX + (x - y) * 0.866 * U, CY + (x + y) * 0.5 * U - z * U];
 const isoBox = (x: number, y: number, w: number, d: number, h: number) => ({
   top: poly([iso(x, y, h), iso(x + w, y, h), iso(x + w, y + d, h), iso(x, y + d, h)]),
   left: poly([iso(x, y + d, 0), iso(x + w, y + d, 0), iso(x + w, y + d, h), iso(x, y + d, h)]),
@@ -157,7 +159,7 @@ export function PlantArt({ stage }: { stage: number }) {
   const at = (s: number) => `pa-s${stage >= s ? ' is-on' : ''}`;
   const tables = [1.2, 3.4, 5.6];
   return (
-    <Svg w={860} h={620} className="plant-art">
+    <Svg w={860} h={620} className="plant-art" l={iso(2, 12.9)}>
       <g className={at(1)}>
         <Part c={WHITE} i={0}>
           <S d={poly([iso(0, 0), iso(20, 0), iso(20, 14), iso(0, 14)])} w={1.5} o={0.8} dash />

@@ -75,7 +75,7 @@ export default function Services() {
         <section className="section cur-services cur-svc-page" data-dark>
           <div className="container">
             <div className="cur-rows">
-              <Pt x="50%" y="0%" w={40} mx="22px" my="0%" mw={12} />
+              <Pt x="50%" y="30px" w={40} mx="3px" my="20px" mw={11} />
               {services.map(({ id, icon: Icon, color, title, body, tagline, included, fit }, i) => (
                 <article key={id} id={id} className={`cur-row cur-svc${i % 2 ? ' is-flip' : ''}`} style={{ '--c': color } as CSSProperties}>
                   <div className="cur-art" data-tap={SVC_TAPS[i]}><ServiceArt kind={i} /></div>
@@ -97,7 +97,9 @@ export default function Services() {
                   </div>
                 </article>
               ))}
-              <Pt x="50%" y="100%" w={40} mx="22px" my="100%" mw={12} />
+              {/* phones: out to the very edge while the next heading passes */}
+              <Pt x="50%" y="100%" w={40} mx="3px" my="calc(100% - 30px)" mw={11} />
+              <Pt only="phone" x="-11px" y="calc(100% + 90px)" w={5} />
             </div>
           </div>
         </section>
@@ -108,7 +110,9 @@ export default function Services() {
             <Label color={COLORS.solar} light>{copy.lifecycleLabel}</Label>
             <Heading text={t.howTitle} light />
             <div className="cur-life-grid">
-              <Pt x="42%" y="0%" w={34} mx="22px" my="0%" mw={12} />
+              <Pt only="phone" x="-11px" y="-40px" w={5} />
+              <Pt only="desk" x="var(--life-x)" y="-60px" w={28} />
+              <Pt x="42%" y="110px" w={34} mx="3px" my="60px" mw={11} />
               <ol className="cur-life-steps" ref={steps}>
                 {t.chapters.map((c, i) => (
                   <li key={c.title} className="cur-chapter" data-tap={STAGE_TAPS[i]}>
@@ -132,7 +136,7 @@ export default function Services() {
         {/* What helps us prepare a proposal */}
         <section className="section brief cur-brief" data-dark>
           <div className="container brief-grid">
-            <Pt f="b" x="var(--gut)" y="0%" w={30} mx="22px" my="0%" mw={12} />
+            <Pt f="b" x="var(--gut)" y="20px" w={26} mx="22px" my="0%" mw={11} />
             <div>
               <Label color={COLORS.diesel} light>{copy.briefLabel}</Label>
               <Heading text={copy.briefHeading} light />
@@ -175,8 +179,9 @@ export default function Services() {
                 </details>
               ))}
             </div>
-            <Pt f="b" x="var(--gut)" y="100%" w={30} mx="22px" my="100%" mw={12} />
+            <Pt f="b" x="var(--gut)" y="calc(100% - 50px)" w={26} mx="22px" my="calc(100% - 20px)" mw={11} />
           </div>
+          <Pt f="b" d="h" x="75%" y="calc(100% - 62px)" w={26} my="calc(100% - 42px)" mw={10} />
         </section>
 
         <PowerContact heading={copy.ctaHeading} lead={copy.ctaLead} />

@@ -456,7 +456,8 @@ const SplitText = ({
         visibility: ready ? undefined : 'hidden'
       }}
     >
-      {text}
+      {/* a newline in the copy is a line break */}
+      {text.split('\n').flatMap((line, i) => (i ? [' ', <br key={i} />, line] : [line]))}
     </Tag>
   );
 };
