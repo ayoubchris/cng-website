@@ -25,35 +25,47 @@
     <meta name="twitter:title" content="CNG — CNG alimente le progrès." />
     <meta name="twitter:description" content="Infrastructures d’énergie et d’eau sur site : conventionnelles, hybrides et renouvelables." />
     <meta name="twitter:image" content="https://cngpowers.com/og-image.jpg" />
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "CNG",
-        "url": "https://cngpowers.com/fr/",
-        "logo": "https://cngpowers.com/icon-512.png",
-        "slogan": "CNG alimente le progrès.",
-        "description": "CNG livre, exploite et entretient des centrales électriques conteneurisées, des solutions hybrides solaire et stockage, et des systèmes d’eau pour les sociétés d’électricité, les mines et l’industrie.",
-        "email": "info@cngpowers.com",
-        "contactPoint": { "@type": "ContactPoint", "contactType": "sales", "availableLanguage": ["French", "English"], "email": "info@cngpowers.com" }
-      }
-    </script>
     <!-- French page, served at /fr/: relative paths step back up one folder. Keep in step with index.html. -->
     <link rel="preload" as="image" href="../media/hero-dawn-first.webp?v=3" fetchpriority="high" />
     <link rel="icon" href="../favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
     <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
     <link rel="manifest" href="../site.webmanifest" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "@id": "https://cngpowers.com/#organization",
+        "name": "CNG",
+        "alternateName": "CNG Powers",
+        "url": "https://cngpowers.com",
+        "logo": "https://cngpowers.com/icon-512.png",
+        "slogan": "CNG alimente le progrès.",
+        "description": "CNG livre, exploite et entretient des centrales électriques conteneurisées, des solutions hybrides solaire et stockage, et des systèmes d’eau pour les sociétés d’électricité, les mines et l’industrie.",
+        "email": "info@cngpowers.com",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "sales",
+          "availableLanguage": [
+            "English",
+            "French"
+          ],
+          "email": "info@cngpowers.com"
+        }
+      }
+    </script>
+    <!-- what is in #root shows only without JavaScript; React replaces it. Its H1 is the page's one H1 -->
+    <style>.pre{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}</style>
+    <noscript><style>.pre{position:static;width:auto;height:auto;clip-path:none;max-width:640px;margin:64px auto;padding:0 24px;font-family:system-ui,sans-serif;color:#0b1b2f;line-height:1.6}</style></noscript>
   </head>
   <body>
-    <div id="root"></div>
-    <noscript>
-      <main style="max-width:640px;margin:64px auto;padding:0 24px;font-family:system-ui,sans-serif;color:#0b1b2f;line-height:1.6">
+    <div id="root">
+      <main class="pre">
         <h1>CNG alimente le progrès.</h1>
         <p>Des centrales électriques conteneurisées, livrées, exploitées et entretenues par nos propres équipes. Location d’énergie, exploitation et maintenance, hybride solaire et stockage, et technologies de l’eau pour les sociétés d’électricité, les mines et l’industrie.</p>
         <p>Contact&nbsp;: <a href="mailto:info@cngpowers.com">info@cngpowers.com</a></p>
       </main>
-    </noscript>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

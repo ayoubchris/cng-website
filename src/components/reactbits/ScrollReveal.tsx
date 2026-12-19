@@ -122,7 +122,7 @@ const ScrollReveal: React.FC<ScrollRevealProps> = ({
   rotationEnd = 'bottom bottom',
   wordAnimationEnd = 'bottom bottom'
 }) => {
-  const containerRef = useRef<HTMLHeadingElement>(null);
+  const containerRef = useRef<HTMLParagraphElement>(null);
   const textRef = useRef<HTMLSpanElement>(null);
 
   const text = useMemo(() => {
@@ -333,15 +333,15 @@ const ScrollReveal: React.FC<ScrollRevealProps> = ({
   ]);
 
   return (
-    <h2 ref={containerRef} className={`scroll-reveal ${containerClassName}`} aria-label={text ?? undefined}>
+    // a paragraph, not a heading (site choice); the words stay plain text, so screen readers read them as one sentence
+    <p ref={containerRef} className={`scroll-reveal ${containerClassName}`}>
       <span
         ref={textRef}
         className={`scroll-reveal-text ${textClassName}`}
-        aria-hidden={text === null ? undefined : true}
       >
         {splitText ?? children}
       </span>
-    </h2>
+    </p>
   );
 };
 

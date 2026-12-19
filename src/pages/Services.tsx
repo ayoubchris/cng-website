@@ -78,7 +78,7 @@ export default function Services() {
               <Pt x="50%" y="30px" w={40} mx="3px" my="20px" mw={11} />
               {services.map(({ id, icon: Icon, color, title, body, tagline, included, fit }, i) => (
                 <article key={id} id={id} className={`cur-row cur-svc${i % 2 ? ' is-flip' : ''}`} style={{ '--c': color } as CSSProperties}>
-                  <div className="cur-art" data-tap={SVC_TAPS[i]}><ServiceArt kind={i} /></div>
+                  <div className="cur-art" data-tap={SVC_TAPS[i]} data-out><ServiceArt kind={i} /></div>
                   <div className="cur-copy">
                     <div className="label svc-label" data-reveal>
                       <span className="service-icon"><Icon width={18} height={18} /></span>
@@ -108,13 +108,13 @@ export default function Services() {
         <section className="section cur-life" data-dark>
           <div className="container">
             <Label color={COLORS.solar} light>{copy.lifecycleLabel}</Label>
-            <Heading text={t.howTitle} light />
+            <Heading text={copy.lifecycleHeading} light />
             <div className="cur-life-grid">
               <Pt only="phone" x="-11px" y="-40px" w={5} />
               <Pt only="desk" x="var(--life-x)" y="-60px" w={28} />
               <Pt x="42%" y="110px" w={34} mx="3px" my="60px" mw={11} />
               <ol className="cur-life-steps" ref={steps}>
-                {t.chapters.map((c, i) => (
+                {copy.steps.map((c, i) => (
                   <li key={c.title} className="cur-chapter" data-tap={STAGE_TAPS[i]}>
                     <span className="chapter-num">{i + 1}</span>
                     <div>
@@ -124,7 +124,7 @@ export default function Services() {
                   </li>
                 ))}
               </ol>
-              <div className="cur-life-plant" role="img" aria-label={t.stageAlt(5, t.chapters[4].title, t.chapters[4].body)}>
+              <div className="cur-life-plant" role="img" aria-label={t.stageAlt(5, copy.steps[4].title, copy.steps[4].body)}>
                 <PlantArt stage={stage} />
                 <i className="cur-life-plug" data-flow="a-end" />
                 <i className="cur-life-out" data-flow="b-start" />

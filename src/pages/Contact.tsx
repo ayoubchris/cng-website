@@ -182,7 +182,7 @@ export default function Contact() {
 
             <aside className="contact-aside">
               <div className="aside-block" data-tap="0" data-reveal>
-                <Label color={COLORS.diesel} light>{copy.nextTitle}</Label>
+                <Label tag="h2" color={COLORS.diesel} light>{copy.nextTitle}</Label>
                 <ol className="next-steps">
                   {copy.next.map((n, i) => (
                     <li key={n.title}>
@@ -196,7 +196,7 @@ export default function Contact() {
                 </ol>
               </div>
               <div className="aside-block" data-tap="1" data-reveal>
-                <Label color={COLORS.solar} light>{copy.directTitle}</Label>
+                <Label tag="h2" color={COLORS.solar} light>{copy.directTitle}</Label>
                 <div className="direct">
                   <a className="direct-mail" href={`mailto:${EMAIL}`}><Mail width={20} height={20} />{EMAIL}</a>
                   <button type="button" className="btn btn-ghost btn-sm" onClick={copyAddress}>
@@ -207,7 +207,7 @@ export default function Contact() {
               </div>
               <div className="aside-block cur-plugged" data-power data-reveal>
                 <i className="cur-plug" data-flow="a-end" />
-                <Label color={COLORS.storage} light>{copy.investorsTitle}</Label>
+                <Label tag="h2" color={COLORS.storage} light>{copy.investorsTitle}</Label>
                 <p className="body">{copy.investorsBody}</p>
               </div>
             </aside>

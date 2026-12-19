@@ -155,6 +155,7 @@ html:has(.cur) { background: #050a1a; }
 @media (max-width: 1100px) { .sv-head .h2 { max-width: 9.8em; } } /* clear of the pylons */
 @media (max-width: 760px) { .sv-head .h2 { max-width: none; text-wrap: balance; } }
 .sv-sector { position: relative; margin-bottom: 104px; }
+.sv-sector:last-child { margin-bottom: 0; }
 .sv-scene { position: relative; z-index: -1; height: min(50vw, 780px); min-height: 440px; overflow: hidden; background: #03071a;
   /* the scene melts into the page above and below, so it never meets a hard line */
   -webkit-mask-image: linear-gradient(transparent, #000 var(--sv-fade, 64px), #000 calc(100% - 72px), transparent); mask-image: linear-gradient(transparent, #000 var(--sv-fade, 64px), #000 calc(100% - 72px), transparent); }
@@ -166,13 +167,11 @@ html:has(.cur) { background: #050a1a; }
 .sv-h em { font-style: normal; color: var(--c); text-shadow: 0 0 40px color-mix(in srgb, var(--c) 45%, transparent); }
 .sv-info { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr); gap: 40px; margin-top: 8px; padding-top: 24px; border-top: 1px solid var(--line); }
 .sv-name { margin: 0; font: 500 22px/1.2 var(--display); letter-spacing: -0.02em; color: var(--ink); }
-.sv-info .body, .sv-other .body { margin: 0; }
+.sv-info .body { margin: 0; }
 .sv-info ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; align-content: start; }
 .sv-info li { display: flex; gap: 10px; align-items: center; font-size: 15px; color: #e2e9f2; }
 .sv-info li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); flex: none; }
-.sv-others { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; }
-.sv-other { display: grid; gap: 10px; align-content: start; padding-top: 24px; border-top: 1px solid var(--line); }
-.sv-other .sv-name::before { content: ''; display: inline-block; width: 8px; height: 8px; margin: 0 12px 3px 0; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); }
+.sv-h.is-long { font-size: clamp(40px, 5.7vw, 82px); } /* one line, clear of the winding wheel */
 
 /* scene pieces: everything starts dark; .on is set as the scene's cable passes, .live once the scene is powered */
 .sv-star { fill: #fff; }
@@ -222,7 +221,6 @@ html:has(.cur) { background: #050a1a; }
   .sv-scene { height: 440px; min-height: 0; --sv-fade: 24px; }
   .sv-title { top: 24px; }
   .sv-info { grid-template-columns: 1fr; gap: 14px; }
-  .sv-others { grid-template-columns: 1fr; gap: 32px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .sv-scene.live .sv-flow, .sv-scene.live .sv-beam, .sv-scene.live .sv-wheel, .sv-scene.live .sv-belt, .sv-scene.live .sv-blink { animation: none; }
@@ -231,6 +229,7 @@ html:has(.cur) { background: #050a1a; }
 }
 
 /* ---------- why CNG: 2 x 2 ---------- */
+.cur .cur-company { padding-bottom: 48px; } /* the closing frame below brings its own space */
 .cur .cur-company .reasons { grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 0; gap: 0 48px; }
 .cur .reason, .cur .reason + .reason { padding: 32px 0 40px; border-left: 0; border-top: 1px solid var(--line); opacity: 0.45; transition: opacity 0.8s ease; }
 .cur .reason.is-on { opacity: 1; }

@@ -17,6 +17,8 @@ import { COL, PACE, PIECE, RIBBON, battery, bandY, bez, buildings, clamp, cut, d
  *   [data-finale]           the box cable B draws the finished site into
  *   [data-tap="0,1"]        a card the cable reaches with a short branch of those colours: it ends on the card's
  *                           drawing, or on the rule above its text. Also gets .is-on, like data-power
+ *   [data-out]              on a data-tap: its equipment makes power, so the branch starts at the drawing and runs down into
+ *                           the cable, with lights travelling out along it
  *   [data-power]            switches on (.is-on) once about 15% of it is on screen, wherever the cable is
  * Reduced motion: everything is drawn and switched on from the start, and nothing moves.
  */
@@ -25,7 +27,7 @@ type Pt = { x: number; y: number; w: number; d?: Dir };
 type Seg = { p: number[]; q: number[]; w0: number; w1: number };
 type Track = { x: Float32Array; y: Float32Array; tx: Float32Array; ty: Float32Array; w: Float32Array; s: Float32Array; n: number };
 type Path = { tracks: Track[]; start: number[]; S: number; kind: 'a' | 'b'; half: number[]; sky?: Sky; front: number; target: number };
-type Tap = { el: HTMLElement; path: Path; i0: number; ks: number[]; ex: number; ty: number; dir: number; spread: number; t: number };
+type Tap = { el: HTMLElement; path: Path; i0: number; ks: number[]; ex: number; ty: number; dir: number; spread: number; t: number; out: boolean };
 
 const vseg = (a: Pt, b: Pt): Seg => { const dy = b.y - a.y; return { p: [a.x, a.x, b.x, b.x], q: [a.y, a.y + dy * 0.5, b.y - dy * 0.5, b.y], w0: a.w, w1: b.w }; };
 /** From one waypoint to the next. Two the same way make an S; down-then-across (or back) is a straight run and one round corner. */
@@ -126,8 +128,9 @@ export function Flow({ root }: { root: RefObject<HTMLElement | null> }) {
       taps = all('[data-tap]').flatMap(n => {
         const b = box(n), mid = b.y + b.h * 0.5, p = pathAt(mid); if (!p) return [];
         const tr = p.tracks[0], right = tr.x[seek(tr.y, tr.n, mid)] < b.x + b.w / 2, art = plug(n, right ? 'l' : 'r'), at = art ?? { x: right ? b.x : b.x + b.w, y: b.y + 1 };
-        const i0 = seek(tr.y, tr.n, at.y - (narrow ? 80 : 170)); if (n.querySelector('[data-flow]') || (!art && n.matches('.cur-chapter'))) return []; // the cable itself ends there, or there is nothing to plug into
-        return [{ el: n, path: p, i0, ks: (n.dataset.tap ?? '0').split(',').map(Number), ex: at.x, ty: at.y, dir: right ? 1 : -1, spread: narrow ? 9 : 22 * z, t: oldTaps.get(n) ?? (still ? 0 : -1) }];
+        const out = n.hasAttribute('data-out'), i0 = seek(tr.y, tr.n, at.y + (out ? (narrow ? 64 : 120) : narrow ? -80 : -170)); // it leaves the cable above the drawing, or joins it below
+         if (n.querySelector('[data-flow]') || (!art && n.matches('.cur-chapter'))) return []; // the cable itself ends there, or there is nothing to plug into
+        return [{ el: n, path: p, i0, ks: (n.dataset.tap ?? '0').split(',').map(Number), ex: at.x, ty: at.y, dir: right ? 1 : -1, spread: narrow ? 9 : 22 * z, t: oldTaps.get(n) ?? (still ? 0 : -1), out }];
       });
       ch = Math.min(el.scrollHeight, Math.round(vh * 1.5));
       const d = Math.min(devicePixelRatio || 1, 1.5);
@@ -171,6 +174,14 @@ export function Flow({ root }: { root: RefObject<HTMLElement | null> }) {
       const lead = p.kind === 'a' && !still ? p.start[k] + Math.max(0, (performance.now() - boot) / 1000 - 0.9 - k * 1.3) * 900 + ahead : Infinity, lag = [80, 0, 40][k] * z * smooth((p.S - p.front) / 120);
       return { lead, lag, front: Math.min(p.front - lag, lead) };
     };
+    /** a branch's middle line, in the direction its power runs: from the cable to the card, or out of the equipment into the cable */
+    const branch = (tp: Tap) => {
+      const tr = tp.path.tracks[0], sx = tr.x[tp.i0], sy = tr.y[tp.i0], { ex, ty: ey } = tp;
+      const bend = ex - tp.dir * Math.min(90, Math.abs(ex - sx) * 0.5);
+      if (!tp.out) return { P: [sx, sx, bend, ex], Q: [sy, sy + (ey - sy) * 0.7, ey, ey], sy, ey };
+      const l = (sy - ey) * 0.65; // it arrives running the way the cable runs there, so it merges and never crosses
+      return { P: [ex, bend, sx - tr.tx[tp.i0] * l, sx], Q: [ey, ey, sy - tr.ty[tp.i0] * l, sy], sy, ey };
+    };
     /** slow lights carried along the strands */
     const drawLights = (sy: number) => {
       sparks.start(cv.width / W, top);
@@ -183,6 +194,15 @@ export function Flow({ root }: { root: RefObject<HTMLElement | null> }) {
           const b = at(p, k, i, q.u, q.x, by, front), a = i ? at(p, k, i - 1, q.u, q.x, by, front) : b; // between two points, so it glides
           sparks.dot(lerp(a[0], b[0], f), lerp(a[1], b[1], f), 15 * z, COL[k], clamp((s - p.start[k]) / 200));
         }
+      }
+      // and out of the equipment, into the cable
+      for (const tp of taps) {
+        if (!tp.out || tp.t < 0 || time - tp.t < 1.1 || tp.ty < Math.max(top, sy - 260) || tp.ty > Math.min(top + ch, sy + vh + 60)) continue;
+        const { P, Q } = branch(tp), trip = (Math.abs(P[3] - P[0]) + Math.abs(Q[3] - Q[0])) / 105;
+        tp.ks.forEach((k, ki) => {
+          const v = ((time - tp.t - 1.1 + ki * 1.7) % (trip + 1.6)) / trip; if (v > 1) return;
+          sparks.dot(bez(P[0], P[1], P[2], P[3], v), bez(Q[0], Q[1], Q[2], Q[3], v), 13 * z, COL[k], Math.min(1, v / 0.12, (1 - v) / 0.2));
+        });
       }
     };
     const draw = () => {
@@ -235,19 +255,19 @@ export function Flow({ root }: { root: RefObject<HTMLElement | null> }) {
       // the branches that plug each card in
       for (const tp of taps) {
         if (tp.t < 0) continue;
-        const pr = still ? 1 : smooth((time - tp.t) / 1.1), tr = tp.path.tracks[0];
+        const pr = still ? 1 : smooth((time - tp.t) / 1.1);
         if (pr <= 0 || tp.ty < y0 - 200 || tp.ty > y1 + 200) continue;
+        const { P, Q, sy, ey } = branch(tp);
         tp.ks.forEach((k, ki) => {
-          const lane = (ki - (tp.ks.length - 1) / 2) * (narrow ? 4 : 8), sx = tr.x[tp.i0], sy = tr.y[tp.i0], ex = tp.ex, ey = tp.ty;
-          const P = [sx, sx, ex - tp.dir * Math.min(90, Math.abs(ex - sx) * 0.5), ex], Q = [sy, sy + (ey - sy) * 0.7, ey, ey];
-          // it fades in out of the cable and closes to a point on the drawing
+          const lane = (ki - (tp.ks.length - 1) / 2) * (narrow ? 4 : 8);
+          // it melts into the cable at one end and closes to a point on the drawing at the other
           const ink = (a: number) => { const f = g.createLinearGradient(0, sy, 0, sy + (ey - sy) * 0.6); f.addColorStop(0, rgba(RIBBON[k], 0)); f.addColorStop(1, rgba(RIBBON[k], a)); return f; }, hard = ink(0.95), soft = ink(0.5);
           for (let j = 0; j < 12; j++) {
             const v = j / 11 - 0.5, outer = j === 0 || j === 11;
             g.strokeStyle = outer ? hard : soft; g.lineWidth = (outer ? 1.6 : 1) * Math.max(0.75, z);
             g.beginPath();
             for (let m = 0; m <= 28; m++) {
-              const q = (m / 28) * pr, n = (v * tp.spread + lane) * Math.min(smooth(q / 0.35), smooth((pr - q) / (0.65 * pr))) + v * 1.5;
+              const q = (m / 28) * pr, n = (v * tp.spread + lane) * Math.min(smooth(q / (tp.out ? 0.65 : 0.35)), smooth((pr - q) / ((tp.out ? 0.35 : 0.65) * pr))) + v * 1.5;
               let tx = dbez(P[0], P[1], P[2], P[3], q), ty = dbez(Q[0], Q[1], Q[2], Q[3], q); const len = Math.hypot(tx, ty) || 1; tx /= len; ty /= len;
               const x = bez(P[0], P[1], P[2], P[3], q) - ty * n, y = bez(Q[0], Q[1], Q[2], Q[3], q) + tx * n;
               if (m) g.lineTo(x, y); else g.moveTo(x, y);

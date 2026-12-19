@@ -26,7 +26,7 @@ const en = {
   nav: { services: 'Services', how: 'How it works', sectors: 'Who we serve', company: 'Why CNG', footprint: 'Footprint', contact: 'Contact' },
   allServices: 'All services',
 
-  heroLabel: 'Power & water infrastructure',
+  heroLabel: 'Power plants and water systems',
   heroLead: 'CNG powers',
   heroTagline: 'CNG powers progress.',
   // "CNG powers ___." Opens on the sites and industries; the last word is the tagline, where it stops.
@@ -36,33 +36,33 @@ const en = {
   whatWeDo: 'What we do',
 
   statement:
-    "We don't just rent generators. We run the plant: deliver it, connect it, operate it and keep it running, until your site is ready for what comes next.",
+    'Renting a generator is easy. Keeping a plant running is the job. We deliver it, connect it and run it for as long as your site needs power.',
 
-  servicesHeading: 'Power that arrives ready to run, and stays that way',
+  servicesHeading: 'Everything it takes to keep a site powered',
   servicesLead: 'Rental and operations are our core. Hybrid and water extend what a site can do.',
   services: [
     {
       title: 'Power rental',
       alt: 'A row of containerized generator sets at sunrise, cabled to the plant bus',
-      body: 'Containerized generator sets, synchronized into complete plants with transformers, switchgear and fuel storage. Delivered, installed and commissioned by CNG.',
-      points: ['Prime and standby power', 'Utility and grid support', 'Fast mobilization from our hub']
+      body: 'Containerized generators linked into one complete plant, with the transformers and fuel storage to run it. Delivered and commissioned by CNG.',
+      points: ['Main or backup power', 'Utility and grid support', 'Fast mobilization from our hub']
     },
     {
       title: 'Operations & maintenance',
       alt: 'Generator sets running at night under the site floodlights',
       body: 'Our own crews run the plant and keep it available, with preventive maintenance and spares held close to your site.',
-      points: ['Day-and-night operation', 'Spares and crews on call', 'One point of accountability']
+      points: ['Day-and-night operation', 'Crews on call', 'One point of accountability']
     },
     {
       title: 'Hybrid solar + storage',
       alt: 'Battery storage containers beside a solar field',
-      body: 'Solar and batteries alongside the gensets to cut fuel use and fuel-truck dependence, without giving up reliability.',
-      points: ['Added to existing plants', 'Lower fuel consumption', 'Controls that balance every source']
+      body: 'Solar and batteries beside the generators, cutting fuel use and fuel deliveries without giving up reliability.',
+      points: ['Added to existing plants', 'Sized to the site', 'Controls that balance every source']
     },
     {
       title: 'Water technology',
       alt: 'A containerized water treatment plant and storage tanks beyond a solar field',
-      body: 'Reverse osmosis, wastewater treatment and water-from-air systems for sites and critical public services.',
+      body: 'Water treatment, wastewater and water-from-air systems for remote sites and critical public services.',
       points: ['Treatment for remote sites', 'Wastewater systems', 'Supply for public services']
     }
   ],
@@ -71,15 +71,15 @@ const en = {
   stageAlt: (n: number, title: string, body: string) => `Stage ${n}, ${title}: ${body}`,
   stageOf: ['Stage', 'of 5'],
   chapters: [
-    { title: 'Survey', body: 'Load study and site survey: where the plant goes, what it must carry and how it ties in.' },
-    { title: 'Deploy', body: 'Generator sets and fuel storage arrive from our regional hub and are set on prepared pads.' },
-    { title: 'Connect', body: 'Units are synchronized, then tied in through switchgear, transformers and lines.' },
-    { title: 'Operate', body: 'Our own crews run and maintain the plant, day and night, with spares close at hand.' },
-    { title: 'Evolve', body: 'Solar and storage are added beside the gensets to cut fuel use as the site grows.' }
+    { title: 'Survey', body: 'We study your load and site, then size the plant to fit.' },
+    { title: 'Deploy', body: 'Generators and fuel storage arrive and are set in place.' },
+    { title: 'Connect', body: 'We link the units and connect the plant to your site or the grid.' },
+    { title: 'Operate', body: 'Our crews run and maintain it, around the clock.' },
+    { title: 'Evolve', body: 'Solar and batteries join the plant as the site grows.' }
   ],
 
-  sectorsLead: 'The plant is running.\nHere is who counts on it.',
-  // the first three are the night scenes (Who we serve); the last two are listed below them
+  sectorsLead: 'Different sites, one\u00a0job.\nKeep the power on.',
+  // one night scene each (Who we serve)
   sectors: [
     {
       name: 'Cities',
@@ -90,10 +90,10 @@ const en = {
     },
     {
       name: 'Mines',
-      word: 'mines',
+      word: 'mines and industry',
       title: 'Mining & industrial',
-      body: 'Prime and backup power for remote mines and plants, with a clear path to hybrid as operations grow.',
-      points: ['Off-grid prime power', 'Hybrid fuel savings', 'Site water & wastewater']
+      body: 'Main and backup power for remote mines and plants, with a path to hybrid as operations grow.',
+      points: ['Off-grid main power', 'Hybrid fuel savings', 'Site water & wastewater']
     },
     {
       name: 'Events',
@@ -101,29 +101,17 @@ const en = {
       title: 'Events & festivals',
       body: 'Temporary power for concerts, festivals and public events, in place before the doors open and running until the last light goes off.',
       points: ['Temporary power', 'Backup for every stage', 'Our crews on site throughout']
-    },
-    {
-      name: 'Business',
-      word: 'business',
-      title: 'Businesses & critical services',
-      body: 'Dependable power for banks, hotels, telecoms, factories and critical public services that cannot afford to go dark.',
-      points: ['Dedicated plants', 'Backup and peak support', 'Full O&M included']
-    },
-    {
-      name: 'Investors',
-      word: 'growth',
-      title: 'Investors & partners',
-      body: 'An operating platform, already on the ground, built to grow into long-term hybrid assets.',
-      points: ['Operating fleet and team', 'Hybrid transition', 'Room to expand']
     }
   ],
 
-  companyHeading: 'Built for the hardest sites',
+  companyHeading: 'Why the power stays on',
   reasons: [
-    { title: 'Already there', body: 'Our fleet, spares and people are already in place. No waiting on imports, ports or convoys.' },
-    { title: 'Proven under pressure', body: 'Our team has kept plants running through fuel shortages and grid crises.' },
+    // When the hub city is confirmed, use: Our fleet, spares and crews are based at our hub in [hub city]. No waiting on imports, ports or convoys.
+    { title: 'Already there', body: 'Our fleet, spares and crews are already in the country. No waiting on imports, ports or convoys.' },
+    // When the figure is confirmed, use: [X] years keeping plants running through fuel shortages and grid failures.
+    { title: 'Proven under pressure', body: 'Our team has kept plants running through fuel shortages and grid failures.' },
     { title: 'Our own crews', body: 'We operate and maintain what we install. One team, one point of accountability.' },
-    { title: 'Built to evolve', body: 'Start with gensets, add solar and storage when it makes sense. The plant grows with you.' }
+    { title: 'Built to evolve', body: 'Start with generators. Add solar and batteries when the numbers work. The plant grows with you.' }
   ],
 
   footprintLabel: 'Our footprint',
@@ -156,12 +144,12 @@ const en = {
 
   contactLabel: 'Contact',
   contactHeading: 'What will CNG power next?',
-  contactLead: 'Talk to our team about your site, tender or partnership.',
+  contactLead: 'Talk to us about a site, a tender, a partnership or an investment.',
   contactTeam: 'Contact our team',
   investors: 'Investor relations',
   investorsSubject: 'Investor relations',
 
-  footerLine: 'Power and water infrastructure, delivered and operated by our own crews.',
+  footerLine: 'Power plants and water systems, delivered and run by our own crews.',
   footerCompany: 'Company',
   rights: '© 2026 CNG. All rights reserved.',
   pages: 'Pages',
@@ -195,26 +183,38 @@ const en = {
     details: [
       {
         tagline: 'Complete plants, not just generators',
-        included: ['Containerized generator sets, synchronized into one plant', 'Transformers, switchgear and fuel storage', 'Delivery, installation and commissioning', 'Prime, standby and grid-support duty'],
+        body: 'Containerized generator sets, synchronized into complete plants with transformers, switchgear and fuel storage. Delivered, installed and commissioned by CNG.',
+        included: ['Containerized generator sets, synchronized into one plant', 'Transformers, switchgear and fuel storage', 'Delivery, installation and commissioning', 'Main, backup and grid-support power'],
         fit: 'Mines and industrial sites, utilities that need capacity fast, and businesses that cannot go dark.'
       },
       {
         tagline: 'Our crews keep it running, day and night',
-        included: ['Day-and-night operation by our own crews', 'Preventive maintenance', 'Spares held at our hub, close to your site', 'One point of accountability for the plant'],
+        body: 'Our own crews run the plant and keep it available, with preventive maintenance and spares held close to your site.',
+        included: ['Operation by our own crews', 'Preventive maintenance', 'Spares held close to your site', 'One point of accountability for the plant'],
         fit: 'Every plant we install, and any site that wants one team answerable for keeping the power on.'
       },
       {
         tagline: 'Less fuel, the same reliability',
+        body: 'Solar and batteries alongside the generators to cut fuel use and fuel-truck dependence, without giving up reliability.',
         included: ['Solar fields sized to the site', 'Battery storage in containers', 'Controls that balance gensets, solar and batteries', 'Added to new or existing plants'],
         fit: 'Sites that run long hours and depend on fuel deliveries.'
       },
       {
         tagline: "Clean water where the network doesn't reach",
+        body: 'Reverse osmosis, wastewater treatment and water-from-air systems for sites and critical public services.',
         included: ['Reverse osmosis treatment', 'Wastewater treatment', 'Water-from-air systems', 'Containerized units for remote sites'],
         fit: 'Remote sites and critical public services.'
       }
     ],
     lifecycleLabel: 'One team, start to finish',
+    lifecycleHeading: 'How a CNG plant comes together',
+    steps: [
+      { title: 'Survey', body: 'A load study and site survey show where the plant goes, what it must carry and how it ties in.' },
+      { title: 'Deploy', body: 'Generator sets and fuel storage arrive from our regional hub and are set on prepared pads.' },
+      { title: 'Connect', body: 'Units are synchronized, then tied in through switchgear, transformers and lines.' },
+      { title: 'Operate', body: 'Our crews run and maintain the plant, with spares close at hand.' },
+      { title: 'Evolve', body: 'Solar and batteries are added beside the generators as the site grows.' }
+    ],
     briefLabel: 'Planning a project',
     briefHeading: 'What helps us prepare a proposal',
     brief: [
@@ -225,11 +225,17 @@ const en = {
     ],
     faqLabel: 'Questions',
     faqHeading: 'Common questions',
+    // services/index.html repeats these questions and answers as FAQPage schema: change both together
     faq: [
-      { q: 'Do you only rent the equipment?', a: 'No. We deliver the plant, connect it, operate it and maintain it with our own crews, so one team is accountable for it.' },
+      { q: 'Do you only rent the equipment?', a: 'No. We deliver the plant, connect it, run it and maintain it, so one team answers for the power.' },
       { q: 'Can solar and storage be added to a plant that is already running?', a: 'Yes. Solar and batteries can be added beside existing generator sets to cut fuel use, without giving up reliability.' },
       { q: 'Do you work with utilities and public bodies?', a: 'Yes. We provide emergency and medium-term capacity when demand outruns the grid, and water systems for public services.' },
-      { q: 'What happens after we get in touch?', a: 'We come back with questions about your load, site and timeline, survey the site where needed, then propose a plant and the terms to run it.' }
+      { q: 'What happens after we get in touch?', a: 'We come back with questions about your load, site and timeline, survey the site where needed, then propose a plant and the terms to run it.' },
+      { q: 'Is CNG a natural gas company?', a: 'No. CNG is our company name. We supply containerized power plants and water systems, and run them for you.' }
+      // To add once the answers are confirmed:
+      // How fast can you deliver a plant? [Typical time from signed order to power on]
+      // Do you supply the fuel? [Yes or no, and how fuel is handled]
+      // Can you respond to tenders? [What CNG can submit with a bid]
     ],
     ctaHeading: 'Tell us about your site',
     ctaLead: 'Share what the site needs and when. We come back with questions, then a plan.',
@@ -239,7 +245,7 @@ const en = {
   contactPage: {
     label: 'Contact',
     title: 'Tell us about your site',
-    lead: 'Power for a site, a tender, a partnership or an investment: start here and the right person at CNG will pick it up.',
+    lead: 'Power for a site, a tender, a partnership or an investment. Start here and the right person at CNG will pick it up.',
     formTitle: 'Your request',
     name: 'Your name',
     org: 'Organization',
@@ -369,20 +375,6 @@ const fr: Copy = {
       title: 'Événements et festivals',
       body: "Une alimentation temporaire pour les concerts, les festivals et les événements publics, en place avant l’ouverture des portes et maintenue jusqu’à l’extinction des dernières lumières.",
       points: ['Alimentation temporaire', 'Secours pour chaque scène', 'Nos équipes sur place du début à la fin']
-    },
-    {
-      name: 'Entreprises',
-      word: 'les entreprises',
-      title: 'Entreprises et services essentiels',
-      body: 'Une énergie fiable pour les banques, les hôtels, les opérateurs télécoms, les usines et les services publics essentiels qui ne peuvent pas se permettre une coupure.',
-      points: ['Centrales dédiées', 'Secours et appoint en pointe', 'Exploitation et maintenance incluses']
-    },
-    {
-      name: 'Investisseurs',
-      word: 'la croissance',
-      title: 'Investisseurs et partenaires',
-      body: 'Une plateforme en exploitation, déjà présente sur le terrain, conçue pour évoluer vers des actifs hybrides de long terme.',
-      points: ['Parc et équipes en activité', "Transition vers l’hybride", 'Potentiel de croissance']
     }
   ],
 
@@ -462,26 +454,38 @@ const fr: Copy = {
     details: [
       {
         tagline: 'Des centrales complètes, pas seulement des groupes',
+        body: "Des groupes électrogènes conteneurisés, synchronisés en centrales complètes avec transformateurs, appareillage de commutation et stockage de carburant. Livrées, installées et mises en service par CNG.",
         included: ['Groupes électrogènes conteneurisés, synchronisés en une seule centrale', 'Transformateurs, appareillage de commutation et stockage de carburant', 'Livraison, installation et mise en service', 'Production principale, secours et appui au réseau'],
         fit: 'Les mines et sites industriels, les sociétés d’électricité qui ont besoin de capacité rapidement, et les entreprises qui ne peuvent pas se permettre une coupure.'
       },
       {
         tagline: 'Nos équipes la font tourner, jour et nuit',
+        body: 'Nos propres équipes exploitent la centrale et en assurent la disponibilité, avec une maintenance préventive et des pièces de rechange stockées au plus près de votre site.',
         included: ['Exploitation jour et nuit par nos propres équipes', 'Maintenance préventive', 'Pièces de rechange stockées à notre base, près de votre site', 'Un seul interlocuteur responsable de la centrale'],
         fit: 'Chaque centrale que nous installons, et tout site qui veut une seule équipe garante de la continuité de l’alimentation.'
       },
       {
         tagline: 'Moins de carburant, la même fiabilité',
+        body: 'Du solaire et des batteries aux côtés des groupes électrogènes, pour réduire la consommation de carburant et la dépendance aux camions-citernes, sans rien céder sur la fiabilité.',
         included: ['Champs solaires dimensionnés pour le site', 'Stockage par batteries en conteneurs', 'Un pilotage qui équilibre groupes, solaire et batteries', 'Ajouté aux centrales neuves ou existantes'],
         fit: 'Les sites qui tournent de longues heures et dépendent des livraisons de carburant.'
       },
       {
         tagline: 'De l’eau propre là où le réseau n’arrive pas',
+        body: "Osmose inverse, traitement des eaux usées et production d’eau à partir de l’air, pour les sites et les services publics essentiels.",
         included: ['Traitement par osmose inverse', 'Traitement des eaux usées', 'Production d’eau à partir de l’air', 'Unités conteneurisées pour sites isolés'],
         fit: 'Les sites isolés et les services publics essentiels.'
       }
     ],
     lifecycleLabel: 'Une seule équipe, du début à la fin',
+    lifecycleHeading: "De l’étude à une centrale en service",
+    steps: [
+      { title: 'Étude', body: `Étude de charge et visite du site${N}: où implanter la centrale, ce qu’elle doit alimenter et comment la raccorder.` },
+      { title: 'Déploiement', body: 'Les groupes électrogènes et le stockage de carburant arrivent de notre base régionale et sont posés sur des dalles préparées.' },
+      { title: 'Raccordement', body: "Les groupes sont synchronisés, puis raccordés par l’appareillage de commutation, les transformateurs et les lignes." },
+      { title: 'Exploitation', body: 'Nos propres équipes exploitent et entretiennent la centrale, jour et nuit, avec les pièces de rechange à portée de main.' },
+      { title: 'Évolution', body: "Le solaire et le stockage s’ajoutent aux groupes électrogènes pour réduire la consommation de carburant à mesure que le site se développe." }
+    ],
     briefLabel: 'Préparer un projet',
     briefHeading: 'Ce qui nous aide à préparer une offre',
     brief: [

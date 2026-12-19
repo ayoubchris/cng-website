@@ -16,7 +16,7 @@ const YOURS: Block[] = [[0.03, 0.07, 0.12], [0.08, 0.13, 0.18, 'gable'], [0.14, 
 const SCENES = [CITY, MINE, EVENT, YOURS];
 /** the same colours as Who we serve; your site takes all three */
 const TONES: (RGB | null)[] = [COL[1], COL[0], COL[2], null];
-const NAMES = [...t.sectors.slice(0, 3).map(s => s.name), t.evolve.yourSite];
+const NAMES = [...t.sectors.map(s => s.name), t.evolve.yourSite];
 const PLOT = [0.36, 0.64];
 /** beside the words there is less width: each place shows its middle (the left edge falls between two buildings) and stands a little lower */
 const ZOOM = [0.726, 1, 0.665, 0.62], LOW = [0.96, 0.82, 0.8, 0.78];

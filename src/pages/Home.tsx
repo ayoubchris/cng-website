@@ -65,15 +65,16 @@ export default function Home() {
           <div className="container cur-hero-inner">
             <div className="hero3d-copy">
               <div className="label on-dark hero-label">{t.heroLabel}</div>
-              <h1 className="hero-title">
-                <span className="sr-only">{t.heroTagline}</span>
-                <span className="hero-line" aria-hidden="true">{t.heroLead}</span>
-                <span className="hero-line hero-roll" aria-hidden="true">
+              {/* the H1 is the full sentence, as in the page's HTML; what you see is the rolling headline */}
+              <h1 className="sr-only">{t.heroTagline}</h1>
+              <div className="hero-title" aria-hidden="true">
+                <span className="hero-line">{t.heroLead}</span>
+                <span className="hero-line hero-roll">
                   <span className="roll-mask">
                     <span className="roll-word" data-words={heroWords.join(',')} data-colors={heroColors.join(',')} style={{ color: heroColors[heroFirst] }}>{heroWords[heroFirst]}</span>
                   </span>
                 </span>
-              </h1>
+              </div>
               <p className="lead on-dark hero-sub">{t.heroSub}</p>
               <div className="actions hero-actions">
                 <a href={href.contactAbout('power')} className="btn btn-signal">{t.requestPower}<Arrow className="btn-arrow" /></a>
@@ -110,7 +111,7 @@ export default function Home() {
               <Pt x="50%" y="70px" w={40} mx="3px" my="44px" mw={11} />
               {t.services.map((s, i) => (
                 <article key={s.title} className={`cur-row${i % 2 ? ' is-flip' : ''}`} style={{ '--c': [COLORS.diesel, COLORS.solar, COLORS.storage, COLORS.storage][i] } as CSSProperties}>
-                  <div className="cur-art" data-tap={SVC_TAPS[i]}><ServiceArt kind={i} /></div>
+                  <div className="cur-art" data-tap={SVC_TAPS[i]} data-out><ServiceArt kind={i} /></div>
                   <div className="cur-copy" data-reveal>
                     <h3 className="h3">{s.title}</h3>
                     <p className="body">{s.body}</p>
@@ -163,6 +164,9 @@ export default function Home() {
         {/* Who we serve: a night scene per sector. From here down the page has no ribbon (owner, 17 Dec 2026) */}
         <Serve />
 
+        {/* Day and night: the sun sets and the moon comes up over a plant that keeps running */}
+        <DayNight />
+
         {/* Why CNG: four reasons */}
         <section id="company" className="section cur-company" data-dark>
           <div className="container">
@@ -179,9 +183,6 @@ export default function Home() {
             </div>
           </div>
         </section>
-
-        {/* Day and night: the sun sets and the moon comes up over a plant that keeps running */}
-        <DayNight />
 
         {/* Contact */}
         <PowerContact ribbon={false} heading={t.contactHeading} lead={t.contactLead} />

@@ -22,11 +22,11 @@ export const Heading = ({ text, light = false, tag = 'h2', className = '' }: { t
 );
 
 /** Section eyebrow: an energy-colour dot and a sentence-case label. */
-export const Label = ({ children, light = false, color }: { children: ReactNode; light?: boolean; color?: string }) => (
-  <div className={`label${light ? ' on-dark' : ''}`} data-reveal>
+export const Label = ({ children, light = false, color, tag: Tag = 'div' }: { children: ReactNode; light?: boolean; color?: string; tag?: 'div' | 'h2' }) => (
+  <Tag className={`label${light ? ' on-dark' : ''}`} data-reveal>
     <i className="label-dot" style={color ? { background: color } : undefined} />
     {children}
-  </div>
+  </Tag>
 );
 
 /** Link to the same page in the other language. */

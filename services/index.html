@@ -3,14 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Services | CNG power rental, operations, hybrid and water</title>
+    <title>Power Rental, O&amp;M, Hybrid Solar &amp; Water | CNG Powers</title>
     <meta name="description" content="Power rental, operations and maintenance, hybrid solar and storage, and water technology. Delivered, run and maintained by one CNG team." />
     <meta name="theme-color" content="#0A2540" />
     <link rel="canonical" href="https://cngpowers.com/services/" />
     <link rel="alternate" hreflang="en" href="https://cngpowers.com/services/" />
     <link rel="alternate" hreflang="fr" href="https://cngpowers.com/fr/services/" />
     <link rel="alternate" hreflang="x-default" href="https://cngpowers.com/services/" />
-    <meta property="og:title" content="Services | CNG power rental, operations, hybrid and water" />
+    <meta property="og:title" content="Power Rental, O&amp;M, Hybrid Solar &amp; Water | CNG Powers" />
     <meta property="og:description" content="Power rental, operations and maintenance, hybrid solar and storage, and water technology. Delivered, run and maintained by one CNG team." />
     <meta property="og:url" content="https://cngpowers.com/services/" />
     <meta property="og:type" content="website" />
@@ -22,7 +22,7 @@
     <meta property="og:locale" content="en_US" />
     <meta property="og:locale:alternate" content="fr_FR" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Services | CNG power rental, operations, hybrid and water" />
+    <meta name="twitter:title" content="Power Rental, O&amp;M, Hybrid Solar &amp; Water | CNG Powers" />
     <meta name="twitter:description" content="Power rental, operations and maintenance, hybrid solar and storage, and water technology. Delivered, run and maintained by one CNG team." />
     <meta name="twitter:image" content="https://cngpowers.com/og-image.jpg" />
     <!-- inner page, served at /services/: relative paths step back up. Keep in step with index.html. -->
@@ -30,16 +30,90 @@
     <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
     <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
     <link rel="manifest" href="../site.webmanifest" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "@id": "https://cngpowers.com/#organization",
+        "name": "CNG",
+        "alternateName": "CNG Powers",
+        "url": "https://cngpowers.com",
+        "logo": "https://cngpowers.com/icon-512.png",
+        "slogan": "CNG powers progress.",
+        "description": "CNG delivers, operates and maintains containerized power plants, hybrid solar and storage, and water systems for utilities, mining and industry.",
+        "email": "info@cngpowers.com",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "sales",
+          "availableLanguage": [
+            "English",
+            "French"
+          ],
+          "email": "info@cngpowers.com"
+        }
+      }
+    </script>
+    <!-- the five live questions of the page: keep word for word in step with servicesPage.faq in src/i18n.ts -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do you only rent the equipment?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. We deliver the plant, connect it, run it and maintain it, so one team answers for the power."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can solar and storage be added to a plant that is already running?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Solar and batteries can be added beside existing generator sets to cut fuel use, without giving up reliability."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you work with utilities and public bodies?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. We provide emergency and medium-term capacity when demand outruns the grid, and water systems for public services."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens after we get in touch?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "We come back with questions about your load, site and timeline, survey the site where needed, then propose a plant and the terms to run it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is CNG a natural gas company?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. CNG is our company name. We supply containerized power plants and water systems, and run them for you."
+            }
+          }
+        ]
+      }
+    </script>
+    <!-- what is in #root shows only without JavaScript; React replaces it. Its H1 is the page's one H1 -->
+    <style>.pre{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}</style>
+    <noscript><style>.pre{position:static;width:auto;height:auto;clip-path:none;max-width:640px;margin:64px auto;padding:0 24px;font-family:system-ui,sans-serif;color:#0b1b2f;line-height:1.6}</style></noscript>
   </head>
   <body>
-    <div id="root"></div>
-    <noscript>
-      <main style="max-width:640px;margin:64px auto;padding:0 24px;font-family:system-ui,sans-serif;color:#0b1b2f;line-height:1.6">
+    <div id="root">
+      <main class="pre">
         <h1>Power and water, delivered and run by one team</h1>
         <p>Power rental, operations and maintenance, hybrid solar and storage, and water technology for utilities, mining and industry.</p>
         <p>Contact: <a href="mailto:info@cngpowers.com">info@cngpowers.com</a></p>
       </main>
-    </noscript>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

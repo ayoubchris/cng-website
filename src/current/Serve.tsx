@@ -8,7 +8,7 @@ import { reducedMotion } from './kit';
 
 /**
  * Who we serve: a night scene for each of cities, mines and events, where the plant's cable runs underground and
- * each place lights up as it passes (serveArt.ts). The other two audiences (businesses, investors) are listed below the scenes.
+ * each place lights up as it passes (serveArt.ts).
  */
 const KINDS: SceneKind[] = ['city', 'mine', 'event'];
 const TONES = [COLORS.solar, COLORS.diesel, COLORS.storage];
@@ -20,7 +20,6 @@ function Scene({ kind, children }: { kind: SceneKind; children: ReactNode }) {
 }
 
 export function Serve() {
-  const scenes = t.sectors.slice(0, 3), others = t.sectors.slice(3);
   return (
     <section id="sectors" className="section cur-serve" data-dark>
       <Handoff phone />
@@ -29,12 +28,12 @@ export function Serve() {
         <Heading text={t.sectorsLead} light />
       </div>
 
-      {scenes.map((s, i) => (
+      {t.sectors.map((s, i) => (
         <article key={s.word} className="sv-sector" style={{ '--c': TONES[i] } as CSSProperties}>
           <Scene kind={KINDS[i]}>
             <div className="container sv-title">
               <p className="sv-num">{String(i + 1).padStart(2, '0')} · {s.name}</p>
-              <h3 className="sv-h">{t.heroLead} <em>{s.word}.</em></h3>
+              <h3 className={`sv-h${s.word.length > 14 ? ' is-long' : ''}`}>{t.heroLead} <em>{s.word}.</em></h3>
             </div>
           </Scene>
           <div className="container">
@@ -46,17 +45,6 @@ export function Serve() {
           </div>
         </article>
       ))}
-
-      <div className="container">
-        <div className="sv-others" data-power>
-          {others.map((s, i) => (
-            <div key={s.word} className="sv-other" style={{ '--c': [COLORS.diesel, COLORS.storage][i] } as CSSProperties}>
-              <p className="sv-name">{s.title}</p>
-              <p className="body">{s.body}</p>
-            </div>
-          ))}
-        </div>
-      </div>
     </section>
   );
 }
